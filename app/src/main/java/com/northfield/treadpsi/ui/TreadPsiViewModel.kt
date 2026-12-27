@@ -823,4 +823,6 @@ private fun DrivetrainGearEntity.toSpec(): DrivetrainSpec = DrivetrainSpec(
     cadenceRpm = defaultCadenceRpm,
 )
 
-private inline fun <reified T : Enum<T>> enumOrDefault(raw: String, fallback: T): T = runCatching { enumValueOf<T>(raw) }.getOrDefault(fallback)
+private inline fun <reified T : Enum<T>> enumOrDefault(raw: String, fallback: T): T {
+    return runCatching { enumValueOf<T>(raw) }.getOrDefault(fallback)
+}
