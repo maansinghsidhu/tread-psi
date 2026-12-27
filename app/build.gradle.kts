@@ -201,8 +201,8 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
 
-    implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play-services-auth)
+    implementation(libs.credentials.core)
+    implementation(libs.credentials.play.auth)
     implementation(libs.googleid)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
