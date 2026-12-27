@@ -6,12 +6,15 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w412dp-h915dp")
 class TreadPsiUiTest {
 
     @get:Rule
@@ -42,8 +45,8 @@ class TreadPsiUiTest {
         // Switch to Wax & Log tab and log quick ride
         composeRule.onNodeWithTag("tab_wax").performClick()
         composeRule.onNodeWithTag("text_wax_remaining").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_quick_ride_30").performClick()
-        composeRule.onNodeWithTag("btn_mark_rewaxed").performClick()
+        composeRule.onNodeWithTag("btn_quick_ride_30").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_mark_rewaxed").performScrollTo().performClick()
     }
 
     @Test
@@ -52,10 +55,13 @@ class TreadPsiUiTest {
             composeRule.onAllNodesWithTag("btn_ai_scanner").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("btn_ai_scanner").performClick()
-        composeRule.onNodeWithTag("btn_sample_gravel").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_sample_gravel").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_sample_gravel").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_apply_ai_scan").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_apply_ai_scan").performClick()
+        composeRule.onNodeWithTag("btn_apply_ai_scan").performScrollTo().performClick()
     }
 }

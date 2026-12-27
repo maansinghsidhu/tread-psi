@@ -19,7 +19,7 @@ object TirePressureEngine {
     const val HOOKLESS_MIN_TIRE_WIDTH_MM = 28.0
     const val KG_PER_LB = 0.45359237
 
-    private const val WIDTH_CALIBRATION_CONSTANT = 342.0
+    private const val WIDTH_CALIBRATION_CONSTANT = 540.0
     private const val WIDTH_EXPONENT = 1.72
     private const val RIM_EXPANSION_SLOPE = 0.38
 
@@ -48,7 +48,7 @@ object TirePressureEngine {
         val rawIdealRear = computeWheelPsi(rearLoadKg, measuredWidth) * combinedMultiplier
 
         // Pinch-flat & sidewall-stability floor scaled to tire volume.
-        val minSafePsi = (1650.0 / measuredWidth.pow(1.05)).coerceIn(12.0, 58.0)
+        val minSafePsi = (950.0 / measuredWidth.pow(1.05)).coerceIn(11.0, 45.0)
 
         val flooredFront = rawIdealFront.coerceAtLeast(minSafePsi)
         val flooredRear = rawIdealRear.coerceAtLeast(minSafePsi)

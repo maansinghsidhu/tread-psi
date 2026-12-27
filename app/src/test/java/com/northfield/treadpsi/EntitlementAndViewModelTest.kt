@@ -68,7 +68,7 @@ class EntitlementAndViewModelTest {
     }
 
     @Test
-    fun entitlementRepoTracksSubsInAppPendingAndReleasePreviewGuard() = runTest {
+    fun entitlementRepoTracksSubsInAppPendingAndReleasePreviewGuard() = runTest(testDispatcher) {
         val releaseRepo = EntitlementRepository(
             context = app,
             allowDebugPreview = false,
@@ -92,7 +92,7 @@ class EntitlementAndViewModelTest {
     }
 
     @Test
-    fun viewModelEnforcesFreeBikeLimitAndUnlocksWithProPreview() = runTest {
+    fun viewModelEnforcesFreeBikeLimitAndUnlocksWithProPreview() = runTest(testDispatcher) {
         val fakeGarage = FakeGarageDataSource()
         val fakePrefs = FakeUserPrefsStore()
         val entitlements = EntitlementRepository(

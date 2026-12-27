@@ -305,7 +305,18 @@ class TreadPsiViewModel @JvmOverloads constructor(
                 mutateActiveBikeDebounced { it.copy(rimInternalWidthMm = event.mm.coerceIn(13.0, 40.0)) }
             is BikeTuningEvent.WaxInterval ->
                 mutateActiveBikeDebounced { it.copy(waxIntervalKm = event.km.coerceIn(50.0, 1200.0)) }
-            BikeTuningEvent.RotateChain -> handleRotateChain()
+            BikeTuningEvent.RotateChain -> {
+                if (!uiState.value.entitlement.isPro) {
+                    sheetState.update { it.copy(paywall = true) }
+                } else {
+                    val currentBike = uiState.value.activeBike
+                    if (currentBike != null) {
+                        val currentSlot = enumOrDefault(currentBike.activeChainSlot, ChainSlot.CHAIN_A)
+                        val nextSlot = if (currentSlot == ChainSlot.CHAIN_A) ChainSlot.CHAIN_B else ChainSlot.CHAIN_A
+                        mutateActiveBike { it.copy(activeChainSlot = nextSlot.name) }
+                    }
+                }
+            }
         }
     }
 
@@ -387,11 +398,29 @@ class TreadPsiViewModel @JvmOverloads constructor(
             SyncProEvent.ExportJsonBackup -> exportGarageJsonBackup()
             is SyncProEvent.ImportJsonBackup -> importGarageJsonBackup(event.uri)
             is SyncProEvent.AnalyzePhoto -> analyzePhotoWithAi(event.uri)
-            is SyncProEvent.AnalyzePreset -> analyzePresetWithAi(event.sampleIndex)
+            is SyncProEvent.AnalyzePreset -> {
+                aiState.update { it.copy(inProgress = true) }
+                viewModelScope.launch {
+                    val result = resolvedDeps.aiScanner.analyzePresetSample(event.sampleIndex)
+                    aiState.update { it.copy(inProgress = false, latestResult = result) }
+                }
+            }
             SyncProEvent.ApplyAiScan -> applyAiScanToActiveBike()
             is SyncProEvent.Purchase -> resolvedDeps.entitlements.launchPurchase(event.activity, event.productId)
             SyncProEvent.RestorePurchases -> resolvedDeps.entitlements.restorePurchases()
-            is SyncProEvent.SignIn -> handleSignIn(event.activity)
+            is SyncProEvent.SignIn -> {
+                if (!uiState.value.entitlement.isPro) {
+                    sheetState.update { it.copy(settings = false, paywall = true) }
+                } else {
+                    viewModelScope.launch {
+                        resolvedDeps.cloudSync.signInWithGoogle(event.activity)
+                            .onSuccess { email -> _effects.emit(UiEffect.ShowMessage("Signed in: $email")) }
+                            .onFailure { err ->
+                                _effects.emit(UiEffect.ShowMessage(err.message ?: "Google Sign-In failed"))
+                            }
+                    }
+                }
+            }
             SyncProEvent.SignOut -> viewModelScope.launch { resolvedDeps.cloudSync.signOut() }
             SyncProEvent.SyncNow -> handleSyncNow()
         }
@@ -427,17 +456,6 @@ class TreadPsiViewModel @JvmOverloads constructor(
                 resolvedDeps.prefs.setActiveBikeId(fallback.id)
             }
         }
-    }
-
-    private fun handleRotateChain() {
-        if (!uiState.value.entitlement.isPro) {
-            sheetState.update { it.copy(paywall = true) }
-            return
-        }
-        val currentBike = uiState.value.activeBike ?: return
-        val currentSlot = enumOrDefault(currentBike.activeChainSlot, ChainSlot.CHAIN_A)
-        val nextSlot = if (currentSlot == ChainSlot.CHAIN_A) ChainSlot.CHAIN_B else ChainSlot.CHAIN_A
-        mutateActiveBike { it.copy(activeChainSlot = nextSlot.name) }
     }
 
     private fun saveDrivetrain(
@@ -591,14 +609,6 @@ class TreadPsiViewModel @JvmOverloads constructor(
         }
     }
 
-    private fun analyzePresetWithAi(sampleIndex: Int) {
-        aiState.update { it.copy(inProgress = true) }
-        viewModelScope.launch {
-            val result = resolvedDeps.aiScanner.analyzePresetSample(sampleIndex)
-            aiState.update { it.copy(inProgress = false, latestResult = result) }
-        }
-    }
-
     private fun applyAiScanToActiveBike() {
         val scan = aiState.value.latestResult ?: return
         val bike = uiState.value.activeBike ?: return
@@ -624,18 +634,6 @@ class TreadPsiViewModel @JvmOverloads constructor(
             )
             sheetState.update { it.copy(aiScanner = false) }
             _effects.emit(UiEffect.ShowMessage(appContext.getString(R.string.msg_ai_applied)))
-        }
-    }
-
-    private fun handleSignIn(activity: Activity) {
-        if (!uiState.value.entitlement.isPro) {
-            sheetState.update { it.copy(settings = false, paywall = true) }
-            return
-        }
-        viewModelScope.launch {
-            resolvedDeps.cloudSync.signInWithGoogle(activity)
-                .onSuccess { email -> _effects.emit(UiEffect.ShowMessage("Signed in: $email")) }
-                .onFailure { err -> _effects.emit(UiEffect.ShowMessage(err.message ?: "Google Sign-In failed")) }
         }
     }
 
@@ -688,88 +686,88 @@ class TreadPsiViewModel @JvmOverloads constructor(
             draftBikeOverlay.value = null
         }
     }
+}
 
-    private data class SheetVisibility(
-        val garage: Boolean = false,
-        val paywall: Boolean = false,
-        val settings: Boolean = false,
-        val aiScanner: Boolean = false,
-        val customRideDialog: Boolean = false,
-    )
+private data class SheetVisibility(
+    val garage: Boolean = false,
+    val paywall: Boolean = false,
+    val settings: Boolean = false,
+    val aiScanner: Boolean = false,
+    val customRideDialog: Boolean = false,
+)
 
-    private data class AiScannerState(
-        val inProgress: Boolean = false,
-        val latestResult: SidewallScanResult? = null,
-    )
+private data class AiScannerState(
+    val inProgress: Boolean = false,
+    val latestResult: SidewallScanResult? = null,
+)
 
-    private fun buildUiState(
-        bikes: List<BikeProfileEntity>,
-        drivetrains: List<DrivetrainGearEntity>,
-        logs: List<ChainWearLogEntity>,
-        prefs: UserPreferences,
-        entitlement: EntitlementState,
-        cloudSync: CloudSyncState,
-        tab: WorkbenchTab,
-        rideCondition: WearCondition,
-        sheets: SheetVisibility,
-        ai: AiScannerState,
-        draftBike: BikeProfileEntity?,
-    ): TreadPsiUiState {
-        val selectedBase = bikes.firstOrNull { it.id == prefs.activeBikeId } ?: bikes.firstOrNull()
-        val activeBike = if (draftBike != null && selectedBase != null && draftBike.id == selectedBase.id) {
-            draftBike
-        } else {
-            selectedBase
-        }
-        val input = activeBike?.toPressureInput() ?: TirePressureInput()
-        val pressureResult = TirePressureEngine.calculate(input)
-        val gearEntity = activeBike?.let { bike -> drivetrains.firstOrNull { it.bikeId == bike.id } }
-        val drivetrainSpec = gearEntity?.toSpec() ?: DrivetrainSpec()
-        val matrix = DrivetrainEngine.calculateMatrix(
-            spec = drivetrainSpec,
-            wheelSize = input.wheelSize,
-            measuredTireWidthMm = pressureResult.measuredTireWidthMm,
-        )
-        val bikeLogs = if (activeBike == null) emptyList() else logs.filter { it.bikeId == activeBike.id }
-        val waxSummary = WaxTrackerEngine.summarize(
-            activeChainSlot = activeBike?.let { enumOrDefault(it.activeChainSlot, ChainSlot.CHAIN_A) }
-                ?: ChainSlot.CHAIN_A,
-            serviceIntervalKm = activeBike?.waxIntervalKm ?: 300.0,
-            logsChronologicalAsc = bikeLogs.map {
-                WaxLogEntrySnapshot(
-                    chainSlot = enumOrDefault(it.chainSlot, ChainSlot.CHAIN_A),
-                    eventType = enumOrDefault(it.eventType, WaxEventType.RIDE),
-                    rawKm = it.rawKm,
-                    effectiveKm = it.effectiveKm,
-                    chainElongationPct = it.chainElongationPct,
-                    timestampEpochMs = it.timestampEpochMs,
-                )
-            },
-        )
-        return TreadPsiUiState(
-            isLoading = bikes.isEmpty(),
-            selectedTab = tab,
-            bikes = bikes,
-            activeBike = activeBike,
-            pressureInput = input,
-            pressureResult = pressureResult,
-            drivetrainSpec = drivetrainSpec,
-            drivetrainMatrix = matrix,
-            waxSummary = waxSummary,
-            activeBikeLogs = bikeLogs.sortedByDescending { it.timestampEpochMs },
-            preferences = prefs,
-            entitlement = entitlement,
-            cloudSync = cloudSync,
-            selectedRideCondition = rideCondition,
-            showGarageSheet = sheets.garage,
-            showPaywallSheet = sheets.paywall,
-            showSettingsSheet = sheets.settings,
-            showAiScannerSheet = sheets.aiScanner,
-            showCustomRideDialog = sheets.customRideDialog,
-            aiScanInProgress = ai.inProgress,
-            latestAiScan = ai.latestResult,
-        )
+private fun buildUiState(
+    bikes: List<BikeProfileEntity>,
+    drivetrains: List<DrivetrainGearEntity>,
+    logs: List<ChainWearLogEntity>,
+    prefs: UserPreferences,
+    entitlement: EntitlementState,
+    cloudSync: CloudSyncState,
+    tab: WorkbenchTab,
+    rideCondition: WearCondition,
+    sheets: SheetVisibility,
+    ai: AiScannerState,
+    draftBike: BikeProfileEntity?,
+): TreadPsiUiState {
+    val selectedBase = bikes.firstOrNull { it.id == prefs.activeBikeId } ?: bikes.firstOrNull()
+    val activeBike = if (draftBike != null && selectedBase != null && draftBike.id == selectedBase.id) {
+        draftBike
+    } else {
+        selectedBase
     }
+    val input = activeBike?.toPressureInput() ?: TirePressureInput()
+    val pressureResult = TirePressureEngine.calculate(input)
+    val gearEntity = activeBike?.let { bike -> drivetrains.firstOrNull { it.bikeId == bike.id } }
+    val drivetrainSpec = gearEntity?.toSpec() ?: DrivetrainSpec()
+    val matrix = DrivetrainEngine.calculateMatrix(
+        spec = drivetrainSpec,
+        wheelSize = input.wheelSize,
+        measuredTireWidthMm = pressureResult.measuredTireWidthMm,
+    )
+    val bikeLogs = if (activeBike == null) emptyList() else logs.filter { it.bikeId == activeBike.id }
+    val waxSummary = WaxTrackerEngine.summarize(
+        activeChainSlot = activeBike?.let { enumOrDefault(it.activeChainSlot, ChainSlot.CHAIN_A) }
+            ?: ChainSlot.CHAIN_A,
+        serviceIntervalKm = activeBike?.waxIntervalKm ?: 300.0,
+        logsChronologicalAsc = bikeLogs.map {
+            WaxLogEntrySnapshot(
+                chainSlot = enumOrDefault(it.chainSlot, ChainSlot.CHAIN_A),
+                eventType = enumOrDefault(it.eventType, WaxEventType.RIDE),
+                rawKm = it.rawKm,
+                effectiveKm = it.effectiveKm,
+                chainElongationPct = it.chainElongationPct,
+                timestampEpochMs = it.timestampEpochMs,
+            )
+        },
+    )
+    return TreadPsiUiState(
+        isLoading = bikes.isEmpty(),
+        selectedTab = tab,
+        bikes = bikes,
+        activeBike = activeBike,
+        pressureInput = input,
+        pressureResult = pressureResult,
+        drivetrainSpec = drivetrainSpec,
+        drivetrainMatrix = matrix,
+        waxSummary = waxSummary,
+        activeBikeLogs = bikeLogs.sortedByDescending { it.timestampEpochMs },
+        preferences = prefs,
+        entitlement = entitlement,
+        cloudSync = cloudSync,
+        selectedRideCondition = rideCondition,
+        showGarageSheet = sheets.garage,
+        showPaywallSheet = sheets.paywall,
+        showSettingsSheet = sheets.settings,
+        showAiScannerSheet = sheets.aiScanner,
+        showCustomRideDialog = sheets.customRideDialog,
+        aiScanInProgress = ai.inProgress,
+        latestAiScan = ai.latestResult,
+    )
 }
 
 private fun buildBikeEntityForDiscipline(
