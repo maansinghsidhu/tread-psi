@@ -33,7 +33,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,7 +69,7 @@ fun DrivetrainMatrixScreen(
     val spec = state.drivetrainSpec
     val matrix = state.drivetrainMatrix
     val imperial = state.preferences.useImperialWeightDistance
-    var showEditDialog by remember { mutableStateOf(false) }
+    var showEditDialog by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
         modifier = modifier
@@ -325,22 +325,17 @@ private fun CustomDrivetrainDialog(
     onDismiss: () -> Unit,
     onSave: (String, String) -> Unit,
 ) {
-    var ringsText by remember { mutableStateOf(initialRings) }
-    var cogsText by remember { mutableStateOf(initialCogs) }
+    var ringsText by rememberSaveable { mutableStateOf(initialRings) }
+    var cogsText by rememberSaveable { mutableStateOf(initialCogs) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
-            Text(
-                text = stringResource(R.string.drivetrain_dialog_title),
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-            )
+            Text(text = stringResource(R.string.drivetrain_dialog_title))
         },
         text = {
-            Column(
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = ringsText,
                     onValueChange = { ringsText = it },

@@ -74,7 +74,7 @@ fun AiScannerSheet(
                 Text(
                     text = stringResource(R.string.ai_pro_gate_banner),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.secondary,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))

@@ -1,0 +1,57 @@
+appId: com.northfield.treadpsi
+---
+- launchApp:
+    appId: com.northfield.treadpsi
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tab_wax"
+    timeout: 15000
+- tapOn:
+    id: "tab_wax"
+- extendedWaitUntil:
+    visible:
+      id: "text_wax_remaining"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "btn_quick_ride_30"
+    direction: DOWN
+- tapOn:
+    id: "btn_quick_ride_30"
+- scrollUntilVisible:
+    element:
+      id: "btn_mark_rewaxed"
+    direction: DOWN
+- tapOn:
+    id: "btn_mark_rewaxed"
+- tapOn:
+    id: "btn_settings"
+- extendedWaitUntil:
+    visible:
+      id: "switch_use_bar"
+    timeout: 5000
+- scrollUntilVisible:
+    element:
+      id: "switch_settings_debug_pro"
+    direction: DOWN
+- tapOn:
+    id: "switch_settings_debug_pro"
+- back
+- tapOn:
+    id: "btn_ai_scanner"
+- extendedWaitUntil:
+    visible:
+      id: "btn_sample_gravel"
+    timeout: 5000
+- tapOn:
+    id: "btn_sample_gravel"
+- scrollUntilVisible:
+    element:
+      id: "btn_apply_ai_scan"
+    direction: DOWN
+- tapOn:
+    id: "btn_apply_ai_scan"
+- assertVisible:
+    id: "text_wax_remaining"
+- takeScreenshot: "03-wax-pro-ai-sync"

@@ -1,0 +1,40 @@
+appId: com.northfield.treadpsi
+---
+- launchApp:
+    appId: com.northfield.treadpsi
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "text_front_psi"
+    timeout: 15000
+- assertVisible:
+    id: "canvas_contact_patch"
+- assertVisible:
+    text: ".*PSI.*"
+- tapOn:
+    id: "btn_unit_toggle"
+- assertVisible:
+    text: ".*BAR.*"
+- tapOn:
+    id: "btn_unit_toggle"
+- assertVisible:
+    text: ".*PSI.*"
+- scrollUntilVisible:
+    element:
+      id: "chip_wheel_W20"
+    direction: DOWN
+- tapOn:
+    id: "chip_wheel_W20"
+- scrollUntilVisible:
+    element:
+      id: "switch_hookless_rim"
+    direction: DOWN
+- tapOn:
+    id: "switch_hookless_rim"
+- scrollUntilVisible:
+    element:
+      id: "banner_etrto_alert"
+    direction: UP
+- assertVisible:
+    id: "banner_etrto_alert"
+- takeScreenshot: "01-pressure-hookless-workbench"
