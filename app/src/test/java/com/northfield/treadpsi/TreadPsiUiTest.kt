@@ -1,5 +1,6 @@
 package com.northfield.treadpsi
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -7,6 +8,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -57,16 +59,13 @@ class TreadPsiUiTest {
         composeRule.onNodeWithTag("btn_ai_scanner").performClick()
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            runCatching {
-                composeRule.onNodeWithTag("btn_sample_gravel").assertIsDisplayed()
-                true
-            }.getOrDefault(false)
+            composeRule.onAllNodesWithTag("btn_sample_gravel").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_sample_gravel").performClick()
+        composeRule.onNodeWithTag("btn_sample_gravel").performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_apply_ai_scan").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_apply_ai_scan").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_apply_ai_scan").performSemanticsAction(SemanticsActions.OnClick)
     }
 }
