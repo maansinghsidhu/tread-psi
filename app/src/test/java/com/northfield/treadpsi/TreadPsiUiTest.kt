@@ -55,10 +55,15 @@ class TreadPsiUiTest {
             composeRule.onAllNodesWithTag("btn_ai_scanner").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("btn_ai_scanner").performClick()
+        composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("btn_sample_gravel").fetchSemanticsNodes().isNotEmpty()
+            runCatching {
+                composeRule.onNodeWithTag("btn_sample_gravel").assertIsDisplayed()
+                true
+            }.getOrDefault(false)
         }
-        composeRule.onNodeWithTag("btn_sample_gravel").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_sample_gravel").performClick()
+        composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_apply_ai_scan").fetchSemanticsNodes().isNotEmpty()
         }

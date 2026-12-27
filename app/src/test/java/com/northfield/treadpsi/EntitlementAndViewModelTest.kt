@@ -127,6 +127,7 @@ class EntitlementAndViewModelTest {
             // Enable debug Pro preview -> adding 2nd bike succeeds
             viewModel.onSyncProEvent(SyncProEvent.SetDebugProPreview(true))
             viewModel.setSheetVisible(SheetKind.PAYWALL, false)
+            advanceUntilIdle()
             viewModel.onBikeEvent(BikeTuningEvent.AddBike("Gravel Rig", BikeDiscipline.GRAVEL))
             advanceUntilIdle()
             val afterProAdd = expectMostRecentItem()
