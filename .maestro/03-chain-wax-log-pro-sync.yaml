@@ -52,6 +52,10 @@ appId: com.northfield.treadpsi
     direction: DOWN
 - tapOn:
     id: "btn_apply_ai_scan"
+- scrollUntilVisible:
+    element:
+      id: "text_wax_remaining"
+    direction: UP
 - assertVisible:
     id: "text_wax_remaining"
 - takeScreenshot: "03-wax-pro-ai-sync"
