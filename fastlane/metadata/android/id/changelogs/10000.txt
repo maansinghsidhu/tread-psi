@@ -1,0 +1,6 @@
+Rilis komersial awal TreadPsi:
+- Kanvas pengukur tekanan hookless ETRTO & tapak kontak dua roda taktil
+- Fisika tekanan road, gravel, MTB & roda kecil offline (650b/20")
+- Matriks kecepatan inch-gir, gain-ratio & cadence 1x/2x
+- Odometer wax rantai hot-melt, ekspor CSV & widget beranda Jetpack Glance
+- Pro opsional: pemindai dinding ban AI, garasi multi-sepeda, PDF top-tube & sinkronisasi cloud

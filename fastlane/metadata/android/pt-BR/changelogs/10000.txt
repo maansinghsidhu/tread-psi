@@ -1,0 +1,6 @@
+Lançamento inicial do TreadPsi:
+- Medidor tátil de contato e pressão hookless ETRTO
+- Física de pressão offline para speed, gravel, MTB e roda pequena
+- Matriz de marchas 1x/2x e velocidade por cadência
+- Odômetro de cera de corrente, exportação CSV e widget Glance
+- Pro opcional: scanner IA, garagem multi-bike, PDF para tubo e sync na nuvem

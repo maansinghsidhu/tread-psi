@@ -1,0 +1,22 @@
+TreadPsi è un banco di lavoro ciclistico di precisione per la fisica della pressione delle pneumatici, matrici di sviluppo metrico e cadenza, e il monitoraggio della manutenzione della catena con cera a caldo.
+
+BANCO DI LAVORO FISICA PRESSIONE PNEUMATICI
+- Ricorda peso del ciclista, peso della bici, larghezza interna del cerchio e dimensioni delle ruote in locale, senza pubblicità o accessi obbligatori.
+- Supporta tutte le dimensioni di ruote tra cui 700c, 650b, 29", 27.5", 26" e 20" pieghevoli/BMX.
+- Calcola l'espansione della carcassa in base alla larghezza interna del cerchio, configurazione tubeless/TPU/butile e rugosità del fondo stradale.
+- Applica i limiti di sicurezza ETRTO per cerchi hookless (72.5 PSI / 5.0 Bar max) e avvisi sulla larghezza minima del pneumatico con manometro a doppia ruota in tempo reale.
+
+MATRICE RAPPORTO E CADENZA
+- Tabelle immediate 1x, 2x e corone/cassette personalizzate con rapporto di trasmissione, pollici di sviluppo, rapporto di guadagno Sheldon Brown e velocità in base alla cadenza (km/h e mph).
+- Evidenziazione chiara degli incroci di catena per preservare l'efficienza della trasmissione.
+
+REGISTRO CERA A CALDO E TRASMISSIONE
+- Registrazione del chilometraggio in un sol tocco (+15, +30, +50, +100 km) con moltiplicatori di usura per asciutto, polveroso, bagnato e fango.
+- Monitora la distanza rimanente fino alla prossima immersione in cera a caldo, registra l'allungamento percentuale con il calibro catena ed esporta log CSV sicuri per fogli di calcolo.
+- Include un widget per la schermata iniziale Jetpack Glance e una scorciatoia rapida per le uscite.
+
+TREADPSI PRO
+- Scanner IA per fianco pneumatico e cassetta (Gemini 2.5 Flash) tramite selettore foto senza permessi.
+- Garage multi-bici illimitato e rotazione a doppia catena (Catena A / Catena B).
+- PDF stampabile con promemoria dei rapporti di trasmissione e pressioni per tubo orizzontale.
+- Backup cloud opzionale del garage multi-dispositivo e preset per asfalto bagnato/fango.

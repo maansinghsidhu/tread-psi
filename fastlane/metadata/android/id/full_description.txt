@@ -1,0 +1,22 @@
+TreadPsi adalah workbench balap sepeda offline presisi untuk fisika tekanan ban sepeda, matriks kecepatan inch-gir & cadence drivetrain, serta pelacakan pemeliharaan wax rantai hot-melt.
+
+WORKBENCH FISIKA TEKANAN BAN
+- Mengingat berat pengendara, berat sepeda, lebar internal velg, dan ukuran roda Anda secara lokal dengan nol iklan dan nol keharusan masuk akun.
+- Mendukung semua ukuran roda termasuk 700c, 650b, 29", 27.5", 26", dan roda lipat/BMX 20".
+- Memperhitungkan ekspansi casing lebar internal velg, setup tubeless/TPU/butyl, dan kekasaran permukaan.
+- Menegakkan batas keamanan velg hookless ETRTO (maks 72.5 PSI / 5.0 Bar) dan peringatan lebar minimum ban dengan pengukur tapak kontak dua roda langsung.
+
+MATRIKS INCH-GIR & CADENCE
+- Tabel chainring & kaset 1x, 2x, dan kustom instan yang menunjukkan rasio gir, inch-gir, rasio gain Sheldon Brown, serta kecepatan pada cadence (km/jam & mph).
+- Sorotan cross-chaining yang jelas untuk melindungi efisiensi rantai.
+
+WAX HOT-MELT & LOG DRIVETRAIN
+- Pencatatan jarak tempuh ride sekali ketuk (+15, +30, +50, +100 km) dengan pengali keausan kering, berdebu, basah, dan lumpur.
+- Lacak jarak tersisa hingga celupan wax hot-melt berikutnya, catat % pemanjangan chain checker, dan ekspor log CSV yang aman untuk formula.
+- Mencakup widget layar beranda Jetpack Glance dan pintasan aplikasi Quick Ride.
+
+TREADPSI PRO
+- Pemindai Dinding Ban & Kaset AI (Gemini 2.5 Flash) melalui pemilih foto tanpa izin.
+- Garasi multi-sepeda tak terbatas & rotasi wax rantai ganda (Rantai A / Rantai B).
+- PDF Cheat-Sheet Rasio Gir & PSI Permukaan Top-Tube yang dapat dicetak.
+- Cadangan cloud garasi multi-perangkat opsional & preset permukaan basah/lumpur.

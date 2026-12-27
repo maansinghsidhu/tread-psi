@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TreadPsi</string>
+    <string name="app_tagline">ضغط الإطار دون connection، مصفوفة التروس وسجل الشمع</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="tab_pressure">الضغط</string>
+    <string name="tab_drivetrain">نقل الحركة</string>
+    <string name="tab_wax">الشمع والسجل</string>
+    <string name="cd_garage_switcher">فتح محول كراج الدراجات</string>
+    <string name="cd_ai_scanner">فتح ماسح جدار الإطار ونقل الحركة بالذكاء الاصطناعي</string>
+    <string name="cd_settings_sync">فتح الإعدادات، الإصدار الاحترافي، والزامن السحابي</string>
+    <string name="cd_pro_badge">الإصدار الاحترافي مفعل</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_bar">BAR</string>
+    <string name="pro_pill">PRO</string>
+
+    <!-- Widget & Shortcut -->
+    <string name="widget_name">دراجة TreadPsi النشطة</string>
+    <string name="widget_description">يعرض ضغط PSI/Bar المستهدف الأمامي والخلفي لدراجتك النشطة وعد التنازلي لإعادة شمع السلسلة.</string>
+    <string name="widget_wax_in_fmt">الشمع خلال %1$s</string>
+    <string name="widget_rewax_due_now">موعد إعادة الشمع مستحق الآن</string>
+    <string name="widget_wax_due_soon_fallback">قياسات الشمع جاهزة</string>
+    <string name="shortcut_quick_ride_short">تسجيل جول</string>
+    <string name="shortcut_quick_ride_long">سجل مسافة الجولة السريعة</string>
+
+    <!-- Pressure Workbench -->
+    <string name="pressure_front_label">الأمام</string>
+    <string name="pressure_rear_label">الخلف</string>
+    <string name="pressure_canvas_cd_fmt">مقياس رقعة الاتصال بالعجلتين: الأمام %1$s، الخلف %2$s، العرض المقاس %3$.1f مم</string>
+    <string name="pressure_weight_split_fmt">تقسيم %1$d%% أمامي / %2$d%% خلفي</string>
+    <string name="pressure_measured_width_fmt">المثبت %1$.1f مم (%2$+.1f مم)</string>
+    <string name="pressure_deformation_fmt">الهبوط المستهدف ~%1$.1f%%</string>
+    <string name="pressure_discipline_section">النوع والحمولة</string>
+    <string name="pressure_wheel_tire_section">هندسة العجلة والإطار</string>
+    <string name="pressure_casing_surface_section">الغلاف والسطح</string>
+    <string name="pressure_rider_weight_kg_fmt">وزن الراكب: %1$.1f كجم</string>
+    <string name="pressure_rider_weight_lb_fmt">وزن الراكب: %1$.0f رطل</string>
+    <string name="pressure_bike_weight_kg_fmt">الدراجة + المعدات: %1$.1f كجم</string>
+    <string name="pressure_bike_weight_lb_fmt">الدراجة + المعدات: %1$.0f رطل</string>
+    <string name="pressure_tire_width_fmt">عرض الإطار الاسمي: %1$.0f مم</string>
+    <string name="pressure_rim_width_fmt">العرض الداخلي للحافة: %1$.0f مم</string>
+    <string name="pressure_hookless_label">حافة بدون خطاف (ETRTO 72.5 PSI / 5.0 Bar كحد أقصى)</string>
+    <string name="pressure_hookless_sub">يطبق حد ISO/ETRTO بدون خطاف وفحص الحد الأدنى لعرض الإطار 28 مم</string>
+    <string name="etrto_safe">ضغط ETRTO ضمن حدود الحافة الآمنة</string>
+    <string name="etrto_near_ceiling">قريب من الحد الأقصى بدون خطاف 72.5 PSI (5.0 Bar)</string>
+    <string name="etrto_clamped_fmt">تم التثبيت عند حد 72.5 PSI بدون خطاف (المثالي %1$.1f PSI)</string>
+    <string name="etrto_narrow_tire">تنبيه ETRTO: الإطارات التي تقل عن 28 مم غير آمنة على الحواف بدون خطاف</string>
+    <string name="pro_surface_locked_hint">إعدادات الأسفلت المبلل والطين تتطلب الإصدار الاحترافي</string>
+
+    <!-- Discipline / Wheel / Casing / Surface labels -->
+    <string name="discipline_road">طريق</string>
+    <string name="discipline_gravel">حصى</string>
+    <string name="discipline_mtb">جبلي</string>
+    <string name="discipline_commuter">تنقل</string>
+    <string name="casing_tubeless">بدون أنبوب</string>
+    <string name="casing_latex_tpu">TPU / لاتكس</string>
+    <string name="casing_butyl">أنبوب بيوتيل</string>
+    <string name="casing_reinforced">دراجة كهربائية / ثقيل</string>
+    <string name="surface_smooth_tarmac">أسفلت أملس</string>
+    <string name="surface_worn_asphalt">أسفلت مهترئ</string>
+    <string name="surface_wet_tarmac">أسفلت مبلل</string>
+    <string name="surface_fine_gravel">حصى ناعم</string>
+    <string name="surface_chunky_gravel">حصى خشن</string>
+    <string name="surface_mud_trail">طين / مسار</string>
+
+    <!-- Drivetrain Matrix -->
+    <string name="drivetrain_title">مصفوفة بوصة التروس والإيقاع</string>
+    <string name="drivetrain_preset_section">إعدادات نقل الحركة المسبقة</string>
+    <string name="drivetrain_cadence_fmt">الإيقاع المستهدف: %1$d دورة في الدقيقة</string>
+    <string name="drivetrain_crank_fmt">طول الذراع: %1$.1f مم</string>
+    <string name="drivetrain_range_summary_fmt">النسبة %1$.2f – %2$.2f · %3$.1f – %4$.1f كم/ساعة</string>
+    <string name="drivetrain_cross_chain_badge">تقاطع</string>
+    <string name="drivetrain_edit_custom">تعديل الأسنان المخصصة</string>
+    <string name="drivetrain_export_pdf">PDF الأنبوب العلوي (احترافي)</string>
+    <string name="drivetrain_export_pdf_ready">PDF ورقة الغش للأنبوب العلوي</string>
+    <string name="drivetrain_col_gear">ترس</string>
+    <string name="drivetrain_col_ratio">النسبة</string>
+    <string name="drivetrain_col_inches">بوصة"</string>
+    <string name="drivetrain_col_gain">المكسب</string>
+    <string name="drivetrain_col_speed">السرعة</string>
+    <string name="drivetrain_dialog_title">حلقات السلسلة والترسبات المخصصة</string>
+    <string name="drivetrain_chainrings_label">حلقات السلسلة (فصل بفاصلة، مثل 50,34)</string>
+    <string name="drivetrain_cassette_label">تروس الكسيت (فصل بفاصلة)</string>
+
+    <!-- Wax & Log -->
+    <string name="wax_title">عداد كيلومترات شمع الصهر الساخن</string>
+    <string name="wax_remaining_km_fmt">%1$.0f كم حتى إعادة الشمع</string>
+    <string name="wax_remaining_mi_fmt">%1$.0f ميل حتى إعادة الشمع</string>
+    <string name="wax_overdue_label">إعادة الشمع متأخرة — نظف واغمس السلسلة</string>
+    <string name="wax_due_soon_label">مستحق قريباً — جهز وعاء الشمع</string>
+    <string name="wax_fresh_label">طبقة الشمع سليمة</string>
+    <string name="wax_effective_vs_interval_fmt">%1$.0f / %2$.0f كم فعلي (%3$.0f كم خام)</string>
+    <string name="wax_total_bike_km_fmt">المجموع المسجل: %1$.0f كم</string>
+    <string name="wax_chain_slot_a">السلسلة A</string>
+    <string name="wax_chain_slot_b">السلسلة B</string>
+    <string name="wax_swap_chain_pro">تدوير السلسلة (احترافي)</string>
+    <string name="wax_quick_ride_section">سجل مسافة الجولة السريعة</string>
+    <string name="wax_condition_dry">جاف</string>
+    <string name="wax_condition_dusty">مغبر (1.25x)</string>
+    <string name="wax_condition_wet">مبلل (1.65x)</string>
+    <string name="wax_condition_mud">طين (2.1x)</string>
+    <string name="wax_btn_custom_ride">+ جولة مخصصة</string>
+    <string name="wax_btn_mark_rewaxed">تمييز كمعاد تشميع</string>
+    <string name="wax_btn_wear_check" formatted="false">تسجيل نسبة التآكل %</string>
+    <string name="wax_btn_export_csv">تصدير CSV</string>
+    <string name="wax_history_section">سجل الخدمة والجولات</string>
+    <string name="wax_history_empty">لم يتم تسجيل أي جولات أو غمس شمع حتى الآن. اضغط على رقاقة المسافة أعلاه لتسجيل جولتك الأولى.</string>
+    <string name="wax_custom_ride_title">تسجيل مسافة الجولة</string>
+    <string name="wax_distance_input_label">المسافة</string>
+    <string name="wax_note_input_label">ملاحظة الجولة أو الخدمة (اختياري)</string>
+    <string name="wax_wear_check_title">تسجيل قراءة فحص السلسلة</string>
+    <string name="wax_wear_pct_label" formatted="false">نسبة الاستطالة % (0.50% = استبدال 11/12s)</string>
+    <string name="wax_interval_fmt">فترة الشمع: %1$.0f كم</string>
+
+    <!-- Garage Sheet -->
+    <string name="garage_title">كراج متعدد الدراجات</string>
+    <string name="garage_subtitle_free">النسخة المجانية تشمل دراجة نشطة واحدة. قم بالترقية إلى الإصدار الاحترافي لدراجات غير محدودة وتدوير سلسلتين.</string>
+    <string name="garage_subtitle_pro">الكراج الاحترافي مفعل — تبديل أو إضافة دراجات بلا حدود.</string>
+    <string name="garage_add_bike">إضافة دراجة</string>
+    <string name="garage_bike_name_label">اسم الدراجة (مثل Checkpoint Gravel)</string>
+    <string name="garage_delete_bike_cd">حذف الدراجة</string>
+    <string name="garage_delete_confirm_title">حذف الدراجة؟</string>
+    <string name="garage_delete_confirm_body_fmt">إزالة %1$s وسجلاتها لنقل الحركة والشمع من هذا الجهاز؟</string>
+
+    <!-- AI Sidewall Scanner Sheet -->
+    <string name="ai_scanner_title">قارئ جدار الإطار ونقل الحركة بالذكاء الاصطناعي</string>
+    <string name="ai_scanner_subtitle">مدعوم بواسطة Gemini 2.5 Flash — استورد صورة لجدار الإطار أو التروس لملء عرض ETRTO، الأمان بدون خطاف، وأسنان التروس تلقائياً.</string>
+    <string name="ai_pick_photo">اختر صورة جدار الإطار / التروس</string>
+    <string name="ai_offline_samples">إعدادات الورشة السريعة / بدون إنترنت</string>
+    <string name="ai_sample_road">طريق 700x28c</string>
+    <string name="ai_sample_gravel">حصى 700x40c</string>
+    <string name="ai_sample_mtb">جبلي 29x2.35\"</string>
+    <string name="ai_scanning_progress">جاري تحليل جدار الإطار ونقل الحركة...</string>
+    <string name="ai_apply_to_bike">تطبيق المواصفات على الدراجة النشطة</string>
+    <string name="ai_pro_gate_banner">مسح الذكاء الاصطناعي بالكاميرا/الصورة مباشرة هو ميزة احترافية. جرب الإعدادات أدناه أو افتح الإصدار الاحترافي.</string>
+
+    <!-- Pro Paywall Sheet -->
+    <string name="paywall_title">الترقية إلى TreadPsi Pro</string>
+    <string name="paywall_subtitle" formatted="false">بدون إعلانات، نواة تعمل 100% بدون إنترنت للأبد. افتح أدوات الورشة الاحترافية:</string>
+    <string name="paywall_benefit_ai">قارئ مواصفات جدار الإطار والتروس بالذكاء الاصطناعي (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_garage">كراج متعدد الدراجات بلا حدود وتدوير شمع السلسلتين</string>
+    <string name="paywall_benefit_pdf">PDF ورقة غش نسبة تروس الأنبوب العلوي وضغط السطح القابلة للطباعة</string>
+    <string name="paywall_benefit_sync">مزامنة سحابية لكراج الأجهزة المتعددة وإعدادات الأسطح المبللة/الطينية</string>
+    <string name="paywall_best_value">أفضل قيمة</string>
+    <string name="paywall_restore">استعادة المشتريات</string>
+    <string name="paywall_active_pro">TreadPsi Pro مفعل</string>
+    <string name="paywall_debug_preview">معاينة تصحيح الأخطاء/الاختبار الاحترافي (QA بدون إنترنت)</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">الإعدادات والمزامنة السحابية</string>
+    <string name="settings_units_section">الوحدات والمظهر</string>
+    <string name="settings_use_bar">الضغط بـ BAR (بدلاً من PSI)</string>
+    <string name="settings_use_imperial">الوزن والمسافة بالرطل / الميل</string>
+    <string name="settings_dynamic_color">اللون الديناميكي لـ Material You</string>
+    <string name="settings_pro_section">الاشتراك والحقوق</string>
+    <string name="settings_manage_pro">إدارة TreadPsi Pro</string>
+    <string name="settings_sync_section">المزامنة السحابية الاختيارية (احترافي)</string>
+    <string name="settings_sync_offline_note" formatted="false">الحاسبات والسجلات الأساسية تعمل 100% بدون إنترنت وبدون حساب.</string>
+    <string name="settings_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sync_now">مزامنة الكراج الآن</string>
+    <string name="settings_backup_section">النسخ الاحتياطي المحلي والخصوصية</string>
+    <string name="settings_export_json">تصدير نسخة احتياطية JSON</string>
+    <string name="settings_import_json">استيراد نسخة احتياطية JSON</string>
+    <string name="settings_privacy_note">صحر تتبع التحليلات، صفر إعلانات، وصفر أذونات حساسة.</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_apply">تطبيق</string>
+    <string name="action_close">إغلاق</string>
+    <string name="msg_ride_logged_fmt">تم تسجيل جولة مسافة %1$.1f كم</string>
+    <string name="msg_rewax_logged">تم تمييز السلسلة كمعاد تشميعها (0 كم)</string>
+    <string name="msg_wear_logged_fmt">تم تسجيل استطالة السلسلة %1$.2f%%</string>
+    <string name="msg_csv_exported">سجل صيانة CSV جاهز للمشاركة</string>
+    <string name="msg_pdf_exported">ورقة غش PDF للأنبوب العلوي جاهزة</string>
+    <string name="msg_backup_exported">نسخة احتياطية للكراج JSON جاهزة</string>
+    <string name="msg_backup_restored_fmt">تم استعادة %1$d دراجة من النسخة الاحتياطية</string>
+    <string name="msg_ai_applied">تم تطبيق المواصفات الممسوحة على الدراجة النشطة</string>
+</resources>

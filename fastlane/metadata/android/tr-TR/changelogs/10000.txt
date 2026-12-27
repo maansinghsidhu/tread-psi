@@ -1,0 +1,6 @@
+TreadPsi'nin ilk ticari sürümü:
+- Dokunsal çift tekerlek temas yaması ve ETRTO hookless basınç ölçer tuvali
+- Çevrimdışı yol, gravel, MTB ve küçük tekerlek (650b/20") basınç fiziği
+- 1x/2x dişli inçi, kazanç oranı ve kadans hız matrisi
+- Sıcak wax zincir kilometre sayacı, CSV dışa aktarımı ve Jetpack Glance ana ekran bileşeni
+- İsteğe bağlı Pro: yapay zeka yanak tarayıcısı, çoklu bisiklet garajı, üst boru PDF'i ve bulut senkronizasyonu

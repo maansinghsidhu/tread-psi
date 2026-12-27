@@ -1,0 +1,22 @@
+TreadPsi est un instrument cycliste de précision hors ligne pour la physique de pression des pneus, les matrices de braquets et de cadence, et l'entretien de chaîne à la cire fondue.
+
+BANCO DE PRESSION DE PNEUS
+- Mémorise votre poids, celui du vélo, la largeur de jante et la taille de roue localement sans publicité ni connexion obligatoire.
+- Compatible avec toutes les tailles de roues (700c, 650b, 29", 27.5", 26" et pliables/BMX).
+- Calcule l'expansion de la carcasse, le montage tubeless/TPU/butyle et l'état de la surface.
+- Applique les limites de sécurité ISO/ETRTO pour jantes hookless (max 72,5 PSI / 5,0 Bar) et alertes de largeur min.
+
+MATRICE DE BRAQUETS ET CADENCE
+- Tables instantanées 1x et 2x montrant le ratio, le développement en pouces, le gain Sheldon Brown et la vitesse par cadence.
+- Alertes claires de croisement de chaîne.
+
+ODOMÈTRE DE CIRE ET JOURNAL
+- Enregistrement rapide de kilométrage avec multiplicateurs d'usure (sec, poussière, mouillé, boue).
+- Suivez la distance restante avant le prochain bain de cire et exportez des CSV sécurisés.
+- Widget d'écran d'accueil et raccourci inclus.
+
+TREADPSI PRO
+- Lecteur IA de flanc et cassette (Gemini 2.5 Flash) via sélecteur de photos sans permission.
+- Garage multi-vélo illimité et rotation de double chaîne (Chaîne A / Chaîne B).
+- PDF imprimable pour tube horizontal avec pressions et braquets.
+- Synchro cloud optionnelle et préréglages avancés.

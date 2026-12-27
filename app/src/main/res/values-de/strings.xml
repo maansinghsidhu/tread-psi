@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TreadPsi</string>
+    <string name="app_tagline">Reifendruck, Übersetzung &amp; Kettenwachs-Log</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="tab_pressure">Druck</string>
+    <string name="tab_drivetrain">Antrieb</string>
+    <string name="tab_wax">Wachs &amp; Log</string>
+    <string name="cd_garage_switcher">Fahrrad-Garage öffnen</string>
+    <string name="cd_ai_scanner">KI-Flanken- und Antriebsscanner öffnen</string>
+    <string name="cd_settings_sync">Einstellungen, Pro &amp; Cloud-Sync öffnen</string>
+    <string name="cd_pro_badge">Pro freigeschaltet</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_bar">BAR</string>
+    <string name="pro_pill">PRO</string>
+
+    <!-- Widget & Shortcut -->
+    <string name="widget_name">TreadPsi Aktives Rad</string>
+    <string name="widget_description">Zeigt Ziel-Luftdruck vorne/hinten und den Countdown zum Wachsen der Ketten.</string>
+    <string name="widget_wax_in_fmt">Wachsen in %1$s</string>
+    <string name="widget_rewax_due_now">Wachsen jetzt fällig</string>
+    <string name="widget_wax_due_soon_fallback">Wachs-Telemetrie bereit</string>
+    <string name="shortcut_quick_ride_short">Fahrt protokollieren</string>
+    <string name="shortcut_quick_ride_long">Schnelles Kilometer-Log</string>
+
+    <!-- Pressure Workbench -->
+    <string name="pressure_front_label">VORNE</string>
+    <string name="pressure_rear_label">HINTEN</string>
+    <string name="pressure_canvas_cd_fmt">Zweirad-Aufstandsfläche-Anzeige: vorne %1$s, hinten %2$s, gemessene Breite %3$.1f mm</string>
+    <string name="pressure_weight_split_fmt">Gewichtsverteilung %1$d%% V / %2$d%% H</string>
+    <string name="pressure_measured_width_fmt">Montiert %1$.1f mm (%2$+.1f mm)</string>
+    <string name="pressure_deformation_fmt">Ziel-Einsinken ~%1$.1f%%</string>
+    <string name="pressure_discipline_section">Disziplin &amp; Gewicht</string>
+    <string name="pressure_wheel_tire_section">Laufrad- &amp; Felgengeometrie</string>
+    <string name="pressure_casing_surface_section">Karkasse &amp; Untergrund</string>
+    <string name="pressure_rider_weight_kg_fmt">Fahrergewicht: %1$.1f kg</string>
+    <string name="pressure_rider_weight_lb_fmt">Fahrergewicht: %1$.0f lb</string>
+    <string name="pressure_bike_weight_kg_fmt">Rad + Gepäck: %1$.1f kg</string>
+    <string name="pressure_bike_weight_lb_fmt">Rad + Gepäck: %1$.0f lb</string>
+    <string name="pressure_tire_width_fmt">Nominale Reifenbreite: %1$.0f mm</string>
+    <string name="pressure_rim_width_fmt">Felgenmaulweite: %1$.0f mm</string>
+    <string name="pressure_hookless_label">Hookless-Felge (max. ETRTO 72,5 PSI / 5,0 Bar)</string>
+    <string name="pressure_hookless_sub">Erzwingt ISO/ETRTO Hookless-Limit und Min.-Reifenbreite von 28 mm</string>
+    <string name="etrto_safe">ETRTO-Druck innerhalb des sicheren Felgenlimits</string>
+    <string name="etrto_near_ceiling">Nahe dem Hookless-Limit von 72,5 PSI (5,0 Bar)</string>
+    <string name="etrto_clamped_fmt">Auf Hookless-Limit 72,5 PSI begrenzt (ideal %1$.1f PSI)</string>
+    <string name="etrto_narrow_tire">ETRTO-Warnung: Reifen unter 28 mm sind auf Hookless-Felgen unsicher</string>
+    <string name="pro_surface_locked_hint">Nasser Asphalt &amp; Schlamm erfordern Pro</string>
+
+    <!-- Discipline / Wheel / Casing / Surface labels -->
+    <string name="discipline_road">Rennrad</string>
+    <string name="discipline_gravel">Gravel</string>
+    <string name="discipline_mtb">MTB</string>
+    <string name="discipline_commuter">Pendler</string>
+    <string name="casing_tubeless">Tubeless</string>
+    <string name="casing_latex_tpu">TPU / Latex</string>
+    <string name="casing_butyl">Butylschlauch</string>
+    <string name="casing_reinforced">E-Bike / Schwer</string>
+    <string name="surface_smooth_tarmac">Glatter Asphalt</string>
+    <string name="surface_worn_asphalt">Rauher Asphalt</string>
+    <string name="surface_wet_tarmac">Nasser Asphalt</string>
+    <string name="surface_fine_gravel">Feiner Schotter</string>
+    <string name="surface_chunky_gravel">Grober Schotter</string>
+    <string name="surface_mud_trail">Schlamm / Trail</string>
+
+    <!-- Drivetrain Matrix -->
+    <string name="drivetrain_title">Übersetzungs- &amp; Trittfrequenz-Matrix</string>
+    <string name="drivetrain_preset_section">Antriebs-Voreinstellungen</string>
+    <string name="drivetrain_cadence_fmt">Ziel-Trittfrequenz: %1$d RPM</string>
+    <string name="drivetrain_crank_fmt">Kurbelarmlänge: %1$.1f mm</string>
+    <string name="drivetrain_range_summary_fmt">Verhältnis %1$.2f – %2$.2f · %3$.1f – %4$.1f km/h</string>
+    <string name="drivetrain_cross_chain_badge">KREUZ</string>
+    <string name="drivetrain_edit_custom">Benutzerdefinierte Zähne bearbeiten</string>
+    <string name="drivetrain_export_pdf">Oberrohr-PDF (Pro)</string>
+    <string name="drivetrain_export_pdf_ready">Oberrohr-Spickzettel-PDF</string>
+    <string name="drivetrain_col_gear">Gang</string>
+    <string name="drivetrain_col_ratio">Verhältnis</string>
+    <string name="drivetrain_col_inches">Zoll</string>
+    <string name="drivetrain_col_gain">Gain</string>
+    <string name="drivetrain_col_speed">Geschw.</string>
+    <string name="drivetrain_dialog_title">Benutzerdefinierte Kettenblätter &amp; Kassette</string>
+    <string name="drivetrain_chainrings_label">Kettenblätter (kommagetrennt, z. B. 50,34)</string>
+    <string name="drivetrain_cassette_label">Kassettenritzel (kommagetrennt)</string>
+
+    <!-- Wax & Log -->
+    <string name="wax_title">Heißwachs-Kilometerzähler</string>
+    <string name="wax_remaining_km_fmt">%1$.0f km bis zum Nachwachsen</string>
+    <string name="wax_remaining_mi_fmt">%1$.0f mi bis zum Nachwachsen</string>
+    <string name="wax_overdue_label">Nachwachsen überfällig — Kette reinigen &amp; wachsen</string>
+    <string name="wax_due_soon_label">Bald fällig — Wachstopf vorbereiten</string>
+    <string name="wax_fresh_label">Wachsfilm intakt</string>
+    <string name="wax_effective_vs_interval_fmt">%1$.0f / %2$.0f eff. km (%3$.0f echte km)</string>
+    <string name="wax_total_bike_km_fmt">Gesamt protokolliert: %1$.0f km</string>
+    <string name="wax_chain_slot_a">Kette A</string>
+    <string name="wax_chain_slot_b">Kette B</string>
+    <string name="wax_swap_chain_pro">Kette rotieren (Pro)</string>
+    <string name="wax_quick_ride_section">Schnelles Kilometer-Log</string>
+    <string name="wax_condition_dry">Trocken</string>
+    <string name="wax_condition_dusty">Staubig (1.25x)</string>
+    <string name="wax_condition_wet">Nass (1.65x)</string>
+    <string name="wax_condition_mud">Schlamm (2.1x)</string>
+    <string name="wax_btn_custom_ride">+ Eigene Fahrt</string>
+    <string name="wax_btn_mark_rewaxed">Als gewachst markieren</string>
+    <string name="wax_btn_wear_check" formatted="false">Verschleiß % loggen</string>
+    <string name="wax_btn_export_csv">CSV exportieren</string>
+    <string name="wax_history_section">Wartungs- &amp; Fahrhistorie</string>
+    <string name="wax_history_empty">Noch keine Fahrten oder Wachsbäder protokolliert. Tippe oben auf eine Distanz, um deine erste Fahrt zu erfassen.</string>
+    <string name="wax_custom_ride_title">Fahrstrecke protokollieren</string>
+    <string name="wax_distance_input_label">Entfernung</string>
+    <string name="wax_note_input_label">Fahr- oder Wartungsnotiz (optional)</string>
+    <string name="wax_wear_check_title">Kettenverschleiß-Lehre erfassen</string>
+    <string name="wax_wear_pct_label" formatted="false">Längung % (0,50% = 11/12s wechseln)</string>
+    <string name="wax_interval_fmt">Wachs-Intervall: %1$.0f km</string>
+
+    <!-- Garage Sheet -->
+    <string name="garage_title">Multi-Bike-Garage</string>
+    <string name="garage_subtitle_free">Die kostenlose Version enthält 1 aktives Rad. Upgrade auf Pro für unbegrenzte Räder &amp; Ketten-Rotation.</string>
+    <string name="garage_subtitle_pro">Pro-Garage freigeschaltet — unbegrenzte Räder verwalten.</string>
+    <string name="garage_add_bike">Fahrrad hinzufügen</string>
+    <string name="garage_bike_name_label">Fahrradname (z. B. Checkpoint Gravel)</string>
+    <string name="garage_delete_bike_cd">Fahrrad löschen</string>
+    <string name="garage_delete_confirm_title">Fahrrad löschen?</string>
+    <string name="garage_delete_confirm_body_fmt">%1$s und dessen Antriebs- und Wachshistorie von diesem Gerät entfernen?</string>
+
+    <!-- AI Sidewall Scanner Sheet -->
+    <string name="ai_scanner_title">KI-Reifen- &amp; Antriebsleser</string>
+    <string name="ai_scanner_subtitle">Powered by Gemini 2.5 Flash — importiere ein Reifenflanken- oder Kassettenfoto zur automatischen ETRTO- und Zahn-Erkennung.</string>
+    <string name="ai_pick_photo">Flanken- / Kassettenfoto wählen</string>
+    <string name="ai_offline_samples">Offline-Werkstatt-Voreinstellungen</string>
+    <string name="ai_sample_road">Rennrad 700x28c</string>
+    <string name="ai_sample_gravel">Gravel 700x40c</string>
+    <string name="ai_sample_mtb">MTB 29x2.35\"</string>
+    <string name="ai_scanning_progress">Analysiere Reifenflanke &amp; Antrieb...</string>
+    <string name="ai_apply_to_bike">Spezifikationen auf aktives Rad anwenden</string>
+    <string name="ai_pro_gate_banner">Der KI-Foto-Scan ist eine Pro-Funktion. Teste unten die Voreinstellungen oder schalte Pro frei.</string>
+
+    <!-- Pro Paywall Sheet -->
+    <string name="paywall_title">Auf TreadPsi Pro upgraden</string>
+    <string name="paywall_subtitle" formatted="false">Keine Werbung, 100% offline-fähiger Kern für immer. Pro-Werkstattwerkzeuge freischalten:</string>
+    <string name="paywall_benefit_ai">KI-Reifenflanken- &amp; Kassettenleser (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_garage">Unbegrenzte Multi-Bike-Garage &amp; Doppelketten-Rotation</string>
+    <string name="paywall_benefit_pdf">Druckbares Oberrohr-Übersetzungs- &amp; Druck-PDF</string>
+    <string name="paywall_benefit_sync">Multi-Device Cloud-Sync &amp; Schlechtwetter-Voreinstellungen</string>
+    <string name="paywall_best_value">BESTER WERT</string>
+    <string name="paywall_restore">Käufe wiederherstellen</string>
+    <string name="paywall_active_pro">TreadPsi Pro ist aktiv</string>
+    <string name="paywall_debug_preview">Pro-Vorschau debuggen/testen (Offline QA)</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Einstellungen &amp; Cloud-Sync</string>
+    <string name="settings_units_section">Einheiten &amp; Darstellung</string>
+    <string name="settings_use_bar">Druck in BAR (statt PSI)</string>
+    <string name="settings_use_imperial">Gewicht &amp; Distanz in lb / mi</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farben</string>
+    <string name="settings_pro_section">Abonnement &amp; Lizenz</string>
+    <string name="settings_manage_pro">TreadPsi Pro verwalten</string>
+    <string name="settings_sync_section">Optionale Cloud-Synchronisierung (Pro)</string>
+    <string name="settings_sync_offline_note" formatted="false">Rechner &amp; Logs funktionieren 100% offline ohne Konto.</string>
+    <string name="settings_sign_in_google">Mit Google anmelden</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sync_now">Garage jetzt synchronisieren</string>
+    <string name="settings_backup_section">Lokales Backup &amp; Datenschutz</string>
+    <string name="settings_export_json">JSON-Backup exportieren</string>
+    <string name="settings_import_json">JSON-Backup importieren</string>
+    <string name="settings_privacy_note">Keine Tracker, keine Werbung und keine sensiblen Berechtigungen.</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_apply">Anwenden</string>
+    <string name="action_close">Schließen</string>
+    <string name="msg_ride_logged_fmt">%1$.1f km Fahrt protokolliert</string>
+    <string name="msg_rewax_logged">Kette als gewachst markiert (0 km)</string>
+    <string name="msg_wear_logged_fmt">Kettenlängung %1$.2f%% protokolliert</string>
+    <string name="msg_csv_exported">CSV-Wartungslog bereit zum Teilen</string>
+    <string name="msg_pdf_exported">Oberrohr-PDF-Spickzettel bereit</string>
+    <string name="msg_backup_exported">JSON-Garagenbackup bereit</string>
+    <string name="msg_backup_restored_fmt">%1$d Fahrrad(-er) aus Backup wiederhergestellt</string>
+    <string name="msg_ai_applied">Gescannte Spezifikationen auf Rad angewendet</string>
+</resources>

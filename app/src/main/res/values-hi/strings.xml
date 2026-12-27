@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TreadPsi</string>
+    <string name="app_tagline">ऑफ़लाइन टायर प्रेशर, गियर मैट्रिक्स और वैक्स लॉग</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="tab_pressure">प्रेशर</string>
+    <string name="tab_drivetrain">ड्राइवट्रेन</string>
+    <string name="tab_wax">वैक्स और लॉग</string>
+    <string name="cd_garage_switcher">साइकिल गैराज स्विचर खोलें</string>
+    <string name="cd_ai_scanner">AI साइडवाल और ड्राइवट्रेन स्कैनर खोलें</string>
+    <string name="cd_settings_sync">सेटिंग्स, प्रो और क्लाउड सिंक खोलें</string>
+    <string name="cd_pro_badge">प्रो अनलॉक किया गया</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_bar">BAR</string>
+    <string name="pro_pill">PRO</string>
+
+    <!-- Widget & Shortcut -->
+    <string name="widget_name">TreadPsi सक्रिय साइकिल</string>
+    <string name="widget_description">आपकी सक्रिय साइकिल का आगे और पीछे का टारगेट PSI/Bar और चेन री-वैक्स काउंटडाउन दिखाता है।</string>
+    <string name="widget_wax_in_fmt">%1$s में वैक्स करें</string>
+    <string name="widget_rewax_due_now">री-वैक्स अब देय है</string>
+    <string name="widget_wax_due_soon_fallback">वैक्स टेलीमेट्री तैयार है</string>
+    <string name="shortcut_quick_ride_short">राइड लॉग करें</string>
+    <string name="shortcut_quick_ride_long">त्वरित राइड माइलेज लॉग</string>
+
+    <!-- Pressure Workbench -->
+    <string name="pressure_front_label">सामने</string>
+    <string name="pressure_rear_label">पीछे</string>
+    <string name="pressure_canvas_cd_fmt">डुअल व्हील कॉन्टैक्ट पैच गेज: फ्रंट %1$s, रियर %2$s, मापी गई चौड़ाई %3$.1f मिमी</string>
+    <string name="pressure_weight_split_fmt">स्प्लिट %1$d%% F / %2$d%% R</string>
+    <string name="pressure_measured_width_fmt">माउंटेड %1$.1f मिमी (%2$+.1f मिमी)</string>
+    <string name="pressure_deformation_fmt">टारगेट ड्रॉप ~%1$.1f%%</string>
+    <string name="pressure_discipline_section">डिसिप्लिन और लोड</string>
+    <string name="pressure_wheel_tire_section">व्हील और रिम जियोमेट्री</string>
+    <string name="pressure_casing_surface_section">केसिंग और सतह</string>
+    <string name="pressure_rider_weight_kg_fmt">राइडर का वजन: %1$.1f किग्रा</string>
+    <string name="pressure_rider_weight_lb_fmt">राइडर का वजन: %1$.0f पाउंड</string>
+    <string name="pressure_bike_weight_kg_fmt">साइकिल + गियर: %1$.1f किग्रा</string>
+    <string name="pressure_bike_weight_lb_fmt">साइकिल + गियर: %1$.0f पाउंड</string>
+    <string name="pressure_tire_width_fmt">नाममात्र टायर चौड़ाई: %1$.0f मिमी</string>
+    <string name="pressure_rim_width_fmt">रिम आंतरिक चौड़ाई: %1$.0f मिमी</string>
+    <string name="pressure_hookless_label">हुकलेस रिम (ETRTO 72.5 PSI / 5.0 Bar अधिकतम)</string>
+    <string name="pressure_hookless_sub">ISO/ETRTO हुकलेस सीमा और न्यूनतम 28 मिमी टायर जाँच लागू करता है</string>
+    <string name="etrto_safe">ETRTO प्रेशर सुरक्षित रिम सीमा के भीतर है</string>
+    <string name="etrto_near_ceiling">72.5 PSI (5.0 Bar) हुकलेस सीमा के करीब</string>
+    <string name="etrto_clamped_fmt">72.5 PSI हुकलेस सीमा पर क्लैंप किया गया (आदर्श %1$.1f PSI)</string>
+    <string name="etrto_narrow_tire">ETRTO चेतावनी: हुकलेस रिम पर 28 मिमी से कम के टायर असुरक्षित हैं</string>
+    <string name="pro_surface_locked_hint">गीली डामर सड़क और कीचड़ प्रीसेट के लिए प्रो आवश्यक है</string>
+
+    <!-- Discipline / Wheel / Casing / Surface labels -->
+    <string name="discipline_road">रोड</string>
+    <string name="discipline_gravel">ग्रेवल</string>
+    <string name="discipline_mtb">MTB</string>
+    <string name="discipline_commuter">कम्यूटर</string>
+    <string name="casing_tubeless">ट्यूबलेस</string>
+    <string name="casing_latex_tpu">TPU / लेटेक्स</string>
+    <string name="casing_butyl">ब्यूटाइल ट्यूब</string>
+    <string name="casing_reinforced">ई-बाइक / भारी</string>
+    <string name="surface_smooth_tarmac">चिकनी डामर सड़क</string>
+    <string name="surface_worn_asphalt">घिसा हुआ डामर</string>
+    <string name="surface_wet_tarmac">गीली डामर सड़क</string>
+    <string name="surface_fine_gravel">बारीक बजरी</string>
+    <string name="surface_chunky_gravel">मोटा बजरी</string>
+    <string name="surface_mud_trail">कीचड़ / ट्रेल</string>
+
+    <!-- Drivetrain Matrix -->
+    <string name="drivetrain_title">गियर-इंच और कैडेंस मैट्रिक्स</string>
+    <string name="drivetrain_preset_section">ड्राइवट्रेन प्रीसेट</string>
+    <string name="drivetrain_cadence_fmt">टारगेट कैडेंस: %1$d RPM</string>
+    <string name="drivetrain_crank_fmt">क्रैंक लंबाई: %1$.1f मिमी</string>
+    <string name="drivetrain_range_summary_fmt">अनुपात %1$.2f – %2$.2f · %3$.1f – %4$.1f किमी/घंटा</string>
+    <string name="drivetrain_cross_chain_badge">क्रॉस</string>
+    <string name="drivetrain_edit_custom">कस्टम दांत संपादित करें</string>
+    <string name="drivetrain_export_pdf">टॉप-ट्यूब PDF (प्रो)</string>
+    <string name="drivetrain_export_pdf_ready">टॉप-ट्यूब चीट-शीट PDF</string>
+    <string name="drivetrain_col_gear">गियर</string>
+    <string name="drivetrain_col_ratio">अनुपात</string>
+    <string name="drivetrain_col_inches">गियर"</string>
+    <string name="drivetrain_col_gain">गेन</string>
+    <string name="drivetrain_col_speed">गति</string>
+    <string name="drivetrain_dialog_title">कस्टम चेनरिंक्स और कैसेट</string>
+    <string name="drivetrain_chainrings_label">चेनरिंक्स (कोमा-अलग, जैसे 50,34)</string>
+    <string name="drivetrain_cassette_label">कैसेट कॉग्स (कोमा-अलग)</string>
+
+    <!-- Wax & Log -->
+    <string name="wax_title">हॉट-मेल्ट वैक्स ओडोमीटर</string>
+    <string name="wax_remaining_km_fmt">री-वैक्स तक %1$.0f किमी</string>
+    <string name="wax_remaining_mi_fmt">री-वैक्स तक %1$.0f मील</string>
+    <string name="wax_overdue_label">री-वैक्स की समय सीमा समाप्त — चेन साफ करें और डुबोएं</string>
+    <string name="wax_due_soon_label">शीघ्र देय — वैक्स पॉट तैयार करें</string>
+    <string name="wax_fresh_label">वैक्स फिल्म स्वस्थ है</string>
+    <string name="wax_effective_vs_interval_fmt">%1$.0f / %2$.0f प्रभावी किमी (%3$.0f कच्चे किमी)</string>
+    <string name="wax_total_bike_km_fmt">कुल लॉग किया गया: %1$.0f किमी</string>
+    <string name="wax_chain_slot_a">चेन A</string>
+    <string name="wax_chain_slot_b">चेन B</string>
+    <string name="wax_swap_chain_pro">चेन रोटेट करें (प्रो)</string>
+    <string name="wax_quick_ride_section">त्वरित राइड माइलेज लॉग</string>
+    <string name="wax_condition_dry">सूखा</string>
+    <string name="wax_condition_dusty">धूल भरा (1.25x)</string>
+    <string name="wax_condition_wet">गीला (1.65x)</string>
+    <string name="wax_condition_mud">कीचड़ (2.1x)</string>
+    <string name="wax_btn_custom_ride">+ कस्टम राइड</string>
+    <string name="wax_btn_mark_rewaxed">री-वैक्सड चिह्नित करें</string>
+    <string name="wax_btn_wear_check" formatted="false">घिसाव % लॉग करें</string>
+    <string name="wax_btn_export_csv">CSV निर्यात करें</string>
+    <string name="wax_history_section">सेवा और राइड इतिहास</string>
+    <string name="wax_history_empty">अभी तक कोई राइड या वैक्स डिप लॉग नहीं किया गया है। अपनी पहली राइड लॉग करने के लिए ऊपर दिए गए डिस्टेंस चिप पर टैप करें।</string>
+    <string name="wax_custom_ride_title">राइड की दूरी लॉग करें</string>
+    <string name="wax_distance_input_label">दूरी</string>
+    <string name="wax_note_input_label">राइड या सर्विस नोट (वैकल्पिक)</string>
+    <string name="wax_wear_check_title">चेन चेकर रीडिंग लॉग करें</string>
+    <string name="wax_wear_pct_label" formatted="false">बढ़ाव % (0.50% = 11/12s बदलें)</string>
+    <string name="wax_interval_fmt">वैक्स अंतराल: %1$.0f किमी</string>
+
+    <!-- Garage Sheet -->
+    <string name="garage_title">मल्टी-बाइक गैराज</string>
+    <string name="garage_subtitle_free">फ्री टियर में 1 सक्रिय साइकिल शामिल है। असीमित साइकिल और डुअल-चेन रोटेशन के लिए प्रो में अपग्रेड करें।</string>
+    <string name="garage_subtitle_pro">प्रो गैराज अनलॉक किया गया — असीमित साइकिलें स्विच करें या जोड़ें।</string>
+    <string name="garage_add_bike">साइकिल जोड़ें</string>
+    <string name="garage_bike_name_label">साइकिल का नाम (जैसे Checkpoint Gravel)</string>
+    <string name="garage_delete_bike_cd">साइकिल हटाएं</string>
+    <string name="garage_delete_confirm_title">साइकिल हटाएं?</string>
+    <string name="garage_delete_confirm_body_fmt">क्या इस डिवाइस से %1$s और इसके ड्राइवट्रेन तथा वैक्स लॉग हटाए जाएं?</string>
+
+    <!-- AI Sidewall Scanner Sheet -->
+    <string name="ai_scanner_title">AI टायर और ड्राइवट्रेन रीडर</string>
+    <string name="ai_scanner_subtitle">Gemini 2.5 Flash द्वारा संचालित — ETRTO चौड़ाई, हुकलेस सुरक्षा और गियर दांतों को भरने के लिए टायर साइडवाल या कैसेट फोटो आयात करें।</string>
+    <string name="ai_pick_photo">साइडवाल / कैसेट फोटो चुनें</string>
+    <string name="ai_offline_samples">ऑफ़लाइन / त्वरित वर्कशॉप प्रीसेट</string>
+    <string name="ai_sample_road">रोड 700x28c</string>
+    <string name="ai_sample_gravel">ग्रेवल 700x40c</string>
+    <string name="ai_sample_mtb">MTB 29x2.35\"</string>
+    <string name="ai_scanning_progress">टायर साइडवाल और ड्राइवट्रेन का विश्लेषण किया जा रहा है...</string>
+    <string name="ai_apply_to_bike">सक्रिय साइकिल पर स्पेसिफिकेशन लागू करें</string>
+    <string name="ai_pro_gate_banner">लाइव कैमरा/फोटो AI स्कैन एक प्रो फीचर है। नीचे दिए गए प्रीसेट का परीक्षण करें या प्रो अनलॉक करें।</string>
+
+    <!-- Pro Paywall Sheet -->
+    <string name="paywall_title">TreadPsi Pro में अपग्रेड करें</string>
+    <string name="paywall_subtitle" formatted="false">शून्य विज्ञापन, हमेशा के लिए 100% ऑफ़लाइन-सक्षम कोर। वर्कशॉप प्रो टूल अनलॉक करें:</string>
+    <string name="paywall_benefit_ai">AI टायर साइडवाल और कैसेट स्पेसिफिकेशन रीडर (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_garage">असीमित मल्टी-बाइक गैराज और डुअल-चेन वैक्स रोटेशन</string>
+    <string name="paywall_benefit_pdf">मुद्रण योग्य टॉप-ट्यूब गियर अनुपात और सरफेस PSI चीट-शीट PDF</string>
+    <string name="paywall_benefit_sync">मल्टी-डिफ़ाइस गैराज क्लाउड सिंक और गीला/कीचड़ सतह प्रीसेट</string>
+    <string name="paywall_best_value">सर्वश्रेष्ठ मूल्य</string>
+    <string name="paywall_restore">खरीद पुनर्स्थापित करें</string>
+    <string name="paywall_active_pro">TreadPsi Pro सक्रिय है</string>
+    <string name="paywall_debug_preview">डिबग/टेस्ट प्रो पूर्वावलोकन (ऑफ़लाइन QA)</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">सेटिंग्स और क्लाउड सिंक</string>
+    <string name="settings_units_section">इकाइयां और दिखावट</string>
+    <string name="settings_use_bar">प्रेशर BAR में (PSI के बजाय)</string>
+    <string name="settings_use_imperial">वजन और दूरी पाउंड/मील में</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_pro_section">सदस्यता और हकदारी</string>
+    <string name="settings_manage_pro">TreadPsi Pro प्रबंधित करें</string>
+    <string name="settings_sync_section">वैकल्पिक क्लाउड सिंक (प्रो)</string>
+    <string name="settings_sync_offline_note" formatted="false">कोर कैलकुलेटर और लॉग बिना खाते के 100% ऑफ़लाइन काम करते हैं।</string>
+    <string name="settings_sign_in_google">Google से साइन इन करें</string>
+    <string name="settings_sign_out">साइन आउट करें</string>
+    <string name="settings_sync_now">गैराज अभी सिंक करें</string>
+    <string name="settings_backup_section">स्थानीय बैकअप और गोपनीयता</string>
+    <string name="settings_export_json">JSON बैकअप निर्यात करें</string>
+    <string name="settings_import_json">JSON बैकअप आयात करें</string>
+    <string name="settings_privacy_note">शून्य एनालिटिक्स ट्रैकर्स, शून्य विज्ञापन, और शून्य संवेदनशील अनुमतियां।</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_apply">लागू करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="msg_ride_logged_fmt">%1$.1f किमी राइड लॉग की गई</string>
+    <string name="msg_rewax_logged">चेन री-वैक्सड चिह्नित की गई (0 किमी)</string>
+    <string name="msg_wear_logged_fmt">चेन का बढ़ाव %1$.2f%% लॉग किया गया</string>
+    <string name="msg_csv_exported">साझा करने के लिए CSV मेंटेनेंस लॉग तैयार है</string>
+    <string name="msg_pdf_exported">टॉप-ट्यूब PDF चीट-शीट तैयार है</string>
+    <string name="msg_backup_exported">JSON गैराज बैकअप तैयार है</string>
+    <string name="msg_backup_restored_fmt">बैकअप से %1$d साइकिल(साइकिल्स) पुनर्स्थापित की गईं</string>
+    <string name="msg_ai_applied">सक्रिय साइकिल पर स्कैन किए गए स्पेसिफिकेशन लागू किए गए</string>
+</resources>

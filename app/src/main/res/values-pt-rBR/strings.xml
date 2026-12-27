@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TreadPsi</string>
+    <string name="app_tagline">Pressão de pneus, relação e registro de cera</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="tab_pressure">Pressão</string>
+    <string name="tab_drivetrain">Transmissão</string>
+    <string name="tab_wax">Cera e histórico</string>
+    <string name="cd_garage_switcher">Abrir seletor de bicicletas da garagem</string>
+    <string name="cd_ai_scanner">Abrir scanner de flanco e transmissão por IA</string>
+    <string name="cd_settings_sync">Abrir ajustes, Pro e sincronização na nuvem</string>
+    <string name="cd_pro_badge">Pro desbloqueado</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_bar">BAR</string>
+    <string name="pro_pill">PRO</string>
+
+    <!-- Widget & Shortcut -->
+    <string name="widget_name">Bike ativa no TreadPsi</string>
+    <string name="widget_description">Mostra a pressão alvo dianteira e traseira e a contagem regressiva para encerar a corrente.</string>
+    <string name="widget_wax_in_fmt">Encerar em %1$s</string>
+    <string name="widget_rewax_due_now">ReenceraçãO necessária agora</string>
+    <string name="widget_wax_due_soon_fallback">Telemetria de cera pronta</string>
+    <string name="shortcut_quick_ride_short">Registrar pedal</string>
+    <string name="shortcut_quick_ride_long">Registro rápido de quilometragem</string>
+
+    <!-- Pressure Workbench -->
+    <string name="pressure_front_label">DIANTEIRA</string>
+    <string name="pressure_rear_label">TRASEIRA</string>
+    <string name="pressure_canvas_cd_fmt">Medidor de contato de roda dupla: dianteira %1$s, traseira %2$s, largura medida %3$.1f mm</string>
+    <string name="pressure_weight_split_fmt">Distribuição %1$d%% D / %2$d%% T</string>
+    <string name="pressure_measured_width_fmt">Montado %1$.1f mm (%2$+.1f mm)</string>
+    <string name="pressure_deformation_fmt">Queda alvo ~%1$.1f%%</string>
+    <string name="pressure_discipline_section">Modalidade e carga</string>
+    <string name="pressure_wheel_tire_section">Geometria de roda e aro</string>
+    <string name="pressure_casing_surface_section">Carcaça e superfície</string>
+    <string name="pressure_rider_weight_kg_fmt">Peso do ciclista: %1$.1f kg</string>
+    <string name="pressure_rider_weight_lb_fmt">Peso do ciclista: %1$.0f lb</string>
+    <string name="pressure_bike_weight_kg_fmt">Bike + equipamento: %1$.1f kg</string>
+    <string name="pressure_bike_weight_lb_fmt">Bike + equipamento: %1$.0f lb</string>
+    <string name="pressure_tire_width_fmt">Largura nominal do pneu: %1$.0f mm</string>
+    <string name="pressure_rim_width_fmt">Largura interna do aro: %1$.0f mm</string>
+    <string name="pressure_hookless_label">Aro Hookless (máx. ETRTO 72,5 PSI / 5,0 Bar)</string>
+    <string name="pressure_hookless_sub">Aplica limite hookless ISO/ETRTO e checagem mínima de 28 mm</string>
+    <string name="etrto_safe">Pressão ETRTO dentro do limite seguro do aro</string>
+    <string name="etrto_near_ceiling">Perto do limite hookless de 72,5 PSI (5,0 Bar)</string>
+    <string name="etrto_clamped_fmt">Limitado ao teto hookless de 72,5 PSI (ideal %1$.1f PSI)</string>
+    <string name="etrto_narrow_tire">Alerta ETRTO: Pneus abaixo de 28 mm são inseguros em aros hookless</string>
+    <string name="pro_surface_locked_hint">Asfalto molhado e lama exigem o Pro</string>
+
+    <!-- Discipline / Wheel / Casing / Surface labels -->
+    <string name="discipline_road">Speed</string>
+    <string name="discipline_gravel">Gravel</string>
+    <string name="discipline_mtb">MTB</string>
+    <string name="discipline_commuter">Urbana</string>
+    <string name="casing_tubeless">Tubeless</string>
+    <string name="casing_latex_tpu">TPU / Látex</string>
+    <string name="casing_butyl">Câmara de butil</string>
+    <string name="casing_reinforced">E-Bike / Pesada</string>
+    <string name="surface_smooth_tarmac">Asfalto liso</string>
+    <string name="surface_worn_asphalt">Asfalto desgastado</string>
+    <string name="surface_wet_tarmac">Asfalto molhado</string>
+    <string name="surface_fine_gravel">Cascalho fino</string>
+    <string name="surface_chunky_gravel">Cascalho grosso</string>
+    <string name="surface_mud_trail">Lama / Trilha</string>
+
+    <!-- Drivetrain Matrix -->
+    <string name="drivetrain_title">Matriz de marchas e cadência</string>
+    <string name="drivetrain_preset_section">Predefinições de transmissão</string>
+    <string name="drivetrain_cadence_fmt">Cadência alvo: %1$d RPM</string>
+    <string name="drivetrain_crank_fmt">Tamanho do pedivela: %1$.1f mm</string>
+    <string name="drivetrain_range_summary_fmt">Razão %1$.2f – %2$.2f · %3$.1f – %4$.1f km/h</string>
+    <string name="drivetrain_cross_chain_badge">CRUZ</string>
+    <string name="drivetrain_edit_custom">Editar dentes personalizados</string>
+    <string name="drivetrain_export_pdf">PDF para tubo superior (Pro)</string>
+    <string name="drivetrain_export_pdf_ready">PDF cola-pesquisa de tubo superior</string>
+    <string name="drivetrain_col_gear">Marcha</string>
+    <string name="drivetrain_col_ratio">Razão</string>
+    <string name="drivetrain_col_inches">Pol."</string>
+    <string name="drivetrain_col_gain">Ganho</string>
+    <string name="drivetrain_col_speed">Velocidade</string>
+    <string name="drivetrain_dialog_title">Coroas e cassete personalizados</string>
+    <string name="drivetrain_chainrings_label">Coroas (separadas por vírgula, ex. 50,34)</string>
+    <string name="drivetrain_cassette_label">Pinhões do cassete (separados por vírgula)</string>
+
+    <!-- Wax & Log -->
+    <string name="wax_title">Odômetro de cera quente</string>
+    <string name="wax_remaining_km_fmt">%1$.0f km até reencerar</string>
+    <string name="wax_remaining_mi_fmt">%1$.0f mi até reencerar</string>
+    <string name="wax_overdue_label">Reenceração atrasada — limpar e banhar corrente</string>
+    <string name="wax_due_soon_label">Vence logo — preparar panela de cera</string>
+    <string name="wax_fresh_label">Camada de cera saudável</string>
+    <string name="wax_effective_vs_interval_fmt">%1$.0f / %2$.0f km ef. (%3$.0f km reais)</string>
+    <string name="wax_total_bike_km_fmt">Total registrado: %1$.0f km</string>
+    <string name="wax_chain_slot_a">Corrente A</string>
+    <string name="wax_chain_slot_b">Corrente B</string>
+    <string name="wax_swap_chain_pro">Rodízio de corrente (Pro)</string>
+    <string name="wax_quick_ride_section">Registro rápido de pedal</string>
+    <string name="wax_condition_dry">Seco</string>
+    <string name="wax_condition_dusty">Poeira (1.25x)</string>
+    <string name="wax_condition_wet">Molhado (1.65x)</string>
+    <string name="wax_condition_mud">Lama (2.1x)</string>
+    <string name="wax_btn_custom_ride">+ Pedal personalizado</string>
+    <string name="wax_btn_mark_rewaxed">Marcar como reencerada</string>
+    <string name="wax_btn_wear_check" formatted="false">Registrar desgaste %</string>
+    <string name="wax_btn_export_csv">Exportar CSV</string>
+    <string name="wax_history_section">Histórico de manutenção e pedais</string>
+    <string name="wax_history_empty">Nenhum pedal ou banho de cera registrado ainda. Toque acima para registrar seu primeiro pedal.</string>
+    <string name="wax_custom_ride_title">Registrar distância do pedal</string>
+    <string name="wax_distance_input_label">Distância</string>
+    <string name="wax_note_input_label">Nota do pedal ou manutenção (opcional)</string>
+    <string name="wax_wear_check_title">Registrar leitura do medidor de corrente</string>
+    <string name="wax_wear_pct_label" formatted="false">% de alongamento (0,50% = trocar 11/12v)</string>
+    <string name="wax_interval_fmt">Intervalo de cera: %1$.0f km</string>
+
+    <!-- Garage Sheet -->
+    <string name="garage_title">Garagem multi-bike</string>
+    <string name="garage_subtitle_free">A versão gratuita inclui 1 bike ativa. Atualize para o Pro para bikes ilimitadas e rodízio de correntes.</string>
+    <string name="garage_subtitle_pro">Garagem Pro desbloqueada — alterne ou adicione bikes ilimitadas.</string>
+    <string name="garage_add_bike">Adicionar bicicleta</string>
+    <string name="garage_bike_name_label">Nome da bike (ex. Checkpoint Gravel)</string>
+    <string name="garage_delete_bike_cd">Excluir bicicleta</string>
+    <string name="garage_delete_confirm_title">Excluir bicicleta?</string>
+    <string name="garage_delete_confirm_body_fmt">Remover %1$s e sua transmissão e histórico de cera deste dispositivo?</string>
+
+    <!-- AI Sidewall Scanner Sheet -->
+    <string name="ai_scanner_title">Leitor IA de pneus e transmissão</string>
+    <string name="ai_scanner_subtitle">Desenvolvido com Gemini 2.5 Flash — importe uma foto do flanco ou cassete para preencher largura ETRTO, segurança hookless e dentes.</string>
+    <string name="ai_pick_photo">Escolher foto de flanco / cassete</string>
+    <string name="ai_offline_samples">Predefinições offline de oficina</string>
+    <string name="ai_sample_road">Speed 700x28c</string>
+    <string name="ai_sample_gravel">Gravel 700x40c</string>
+    <string name="ai_sample_mtb">MTB 29x2.35\"</string>
+    <string name="ai_scanning_progress">Analisando flanco e transmissão...</string>
+    <string name="ai_apply_to_bike">Aplicar especificações à bike ativa</string>
+    <string name="ai_pro_gate_banner">O escaneamento IA por câmera/foto é um recurso Pro. Teste as predefinições abaixo ou desbloqueie o Pro.</string>
+
+    <!-- Pro Paywall Sheet -->
+    <string name="paywall_title">Atualizar para o TreadPsi Pro</string>
+    <string name="paywall_subtitle" formatted="false">Sem anúncios, núcleo 100% offline para sempre. Desbloqueie ferramentas profissionais:</string>
+    <string name="paywall_benefit_ai">Leitor IA de flanco e cassete (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_garage">Garagem multi-bike ilimitada e rodízio de corrente</string>
+    <string name="paywall_benefit_pdf">PDF imprimível de relações e PSI para o tubo superior</string>
+    <string name="paywall_benefit_sync">Sincronização em nuvem e predefinições de lama/molhado</string>
+    <string name="paywall_best_value">MELHOR VALOR</string>
+    <string name="paywall_restore">Restaurar compras</string>
+    <string name="paywall_active_pro">TreadPsi Pro está ativo</string>
+    <string name="paywall_debug_preview">Depurar/Testar prévia Pro (QA offline)</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Ajustes e sincronização</string>
+    <string name="settings_units_section">Unidades e aparência</string>
+    <string name="settings_use_bar">Pressão em BAR (em vez de PSI)</string>
+    <string name="settings_use_imperial">Peso e distância em lb / mi</string>
+    <string name="settings_dynamic_color">Cores dinâmicas Material You</string>
+    <string name="settings_pro_section">Assinatura e direitos</string>
+    <string name="settings_manage_pro">Gerenciar TreadPsi Pro</string>
+    <string name="settings_sync_section">Sincronização em nuvem opcional (Pro)</string>
+    <string name="settings_sync_offline_note" formatted="false">Cálculos e registros funcionam 100% offline sem conta.</string>
+    <string name="settings_sign_in_google">Entrar com o Google</string>
+    <string name="settings_sign_out">Sair</string>
+    <string name="settings_sync_now">Sincronizar garagem agora</string>
+    <string name="settings_backup_section">Backup local e privacidade</string>
+    <string name="settings_export_json">Exportar backup JSON</string>
+    <string name="settings_import_json">Importar backup JSON</string>
+    <string name="settings_privacy_note">Zero rastreadores, zero anúncios e zero permissões sensíveis.</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_apply">Aplicar</string>
+    <string name="action_close">Fechar</string>
+    <string name="msg_ride_logged_fmt">Pedal de %1$.1f km registrado</string>
+    <string name="msg_rewax_logged">Corrente marcada como reencerada (0 km)</string>
+    <string name="msg_wear_logged_fmt">Alongamento de corrente de %1$.2f%% registrado</string>
+    <string name="msg_csv_exported">Relatório CSV pronto para compartilhar</string>
+    <string name="msg_pdf_exported">PDF do tubo superior pronto</string>
+    <string name="msg_backup_exported">Backup JSON pronto</string>
+    <string name="msg_backup_restored_fmt">%1$d bicicleta(s) restaurada(s) do backup</string>
+    <string name="msg_ai_applied">Especificações aplicadas à bike ativa</string>
+</resources>

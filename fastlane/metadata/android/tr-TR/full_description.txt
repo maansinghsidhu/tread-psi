@@ -1,0 +1,22 @@
+TreadPsi, bisiklet lastik basınç fiziği, aktarma organları dişli ve kadans hız matrisleri ile sıcak wax bakım takibi için hassas bir çevrimdışı bisiklet çalışma tezgahıdır.
+
+LASTİK BASINÇ FİZİĞİ TEZGAHI
+- Sıfır reklam ve sıfır zorunlu oturum açma ile sürücü ağırlığınızı, bisiklet ağırlığınızı, jant iç genişliğinizi ve tekerlek boyutunuzu yerel olarak hatırlar.
+- 700c, 650b, 29", 27.5", 26" ve 20" katlanır/BMX tekerlekler dahil tüm tekerlek boyutlarını destekler.
+- Jant iç genişliği karkas genleşmesini, tubeless/TPU/bütil kurulumunu ve zemin pürüzlülüğünü hesaba katar.
+- ETRTO hookless jant güvenlik tavanlarını (maks 72.5 PSI / 5.0 Bar) ve canlı çift tekerlek temas yaması ölçer ile minimum lastik genişliği uyarılarını uygular.
+
+DİŞLİ VE KADANS MATRİSİ
+- Vites oranını, dişli inçini, Sheldon Brown kazanç oranını ve kadansta hızı (km/s ve mil/s) gösteren anlık 1x, 2x ve özel ayna kol/ruble tablolari.
+- Zincir verimliliğini korumak için net çapraz zincir vurguları.
+
+SICAK WAX VE AKTARMA GÜNÜRLÜĞÜ
+- Kuru, tozlu, ıslak ve çamur aşınma çarpanlarıyla tek dokunuşla sürüş mesafe günlüğü (+15, +30, +50, +100 km).
+- Sonraki sıcak wax daldırmanıza kalan mesafeyi takip edin, zincir aşınma ölçer uzama %'sini kaydedin ve formül güvenli CSV günlükleri dışa aktarın.
+- Jetpack Glance ana ekran bileşeni ve Hızlı Sürüş uygulama kısayolu içerir.
+
+TREADPSI PRO
+- Sıfır izinli fotoğraf seçici aracılığıyla Yapay Zeka Lastik Yanağı ve Ruble Tarayıcı (Gemini 2.5 Flash).
+- Sınırsız çoklu bisiklet garajı ve çift zincir wax rotasyonu (Zincir A / Zincir B).
+- Yazdırılabilir Üst Boru Dişli Oranı ve Zemin PSI Kopya Kağıdı PDF'i.
+- İsteğe bağlı çoklu cihaz bulut garaj yedeği ve ıslak/çamur zemin ön ayarları.

@@ -1,0 +1,6 @@
+Prima release commerciale di TreadPsi:
+- Manometro canvas a doppia ruota e controllo pressione hookless ETRTO
+- Fisica della pressione per strada, gravel, MTB e ruote piccole (650b/20")
+- Matrice velocità a cadenza e sviluppo metrico 1x/2x
+- Odometro cera a caldo per catena, esportazione CSV e widget schermata home Jetpack Glance
+- Pro opzionale: scanner IA fianco pneumatico, garage multi-bici, PDF tubo orizzontale e sync cloud

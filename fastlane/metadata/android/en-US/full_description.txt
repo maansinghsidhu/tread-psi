@@ -1,0 +1,22 @@
+TreadPsi is a precision offline cycling workbench for bike tire pressure physics, drivetrain gear-inch & cadence speed matrices, and hot-melt chain wax maintenance tracking.
+
+TIRE PRESSURE PHYSICS WORKBENCH
+- Remembers your rider weight, bike weight, rim internal width, and wheel size locally with zero ads and zero forced sign-in.
+- Supports all wheel sizes including 700c, 650b, 29", 27.5", 26", and 20" folding/BMX wheels.
+- Accounts for rim-internal-width casing expansion, tubeless/TPU/butyl setup, and surface roughness.
+- Enforces ETRTO hookless rim safety ceilings (72.5 PSI / 5.0 Bar max) and minimum tire width alerts with a live dual-wheel contact patch gauge.
+
+GEAR-INCH & CADENCE MATRIX
+- Instant 1x, 2x, and custom chainring/cassette tables showing gear ratio, gear inches, Sheldon Brown gain ratio, and speed at cadence (km/h & mph).
+- Clear cross-chaining highlights to protect chain efficiency.
+
+HOT-MELT WAX & DRIVETRAIN LOG
+- One-tap ride mileage logging (+15, +30, +50, +100 km) with dry, dusty, wet, and mud wear multipliers.
+- Track remaining distance until your next hot-melt wax dip, log chain checker elongation %, and export formula-safe CSV logs.
+- Includes a Jetpack Glance home screen widget and Quick Ride app shortcut.
+
+TREADPSI PRO
+- AI Tire Sidewall & Cassette Scanner (Gemini 2.5 Flash) via zero-permission photo picker.
+- Unlimited multi-bike garage & dual-chain wax rotation (Chain A / Chain B).
+- Printable Top-Tube Gear Ratio & Surface PSI Cheat-Sheet PDF.
+- Optional multi-device cloud garage backup & wet/mud surface presets.
