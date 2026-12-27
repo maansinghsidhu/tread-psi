@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TreadPsi</string>
+    <string name="app_tagline">オフライン空気圧、ギア比・ケイデンス、チェーンワックス管理</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="tab_pressure">空気圧</string>
+    <string name="tab_drivetrain">駆動系</string>
+    <string name="tab_wax">ワックス＆ログ</string>
+    <string name="cd_garage_switcher">バイクガレージ切り替えを開く</string>
+    <string name="cd_ai_scanner">AIサイドウォールおよび駆動系スキャナーを開く</string>
+    <string name="cd_settings_sync">設定、Pro、クラウド同期を開く</string>
+    <string name="cd_pro_badge">Pro有効</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_bar">BAR</string>
+    <string name="pro_pill">PRO</string>
+
+    <!-- Widget & Shortcut -->
+    <string name="widget_name">TreadPsi アクティブバイク</string>
+    <string name="widget_description">アクティブなバイクの前後目標PSI/Barとチェーン再ワックスまでのカウントダウンを表示します。</string>
+    <string name="widget_wax_in_fmt">%1$s後にワックス</string>
+    <string name="widget_rewax_due_now">今すぐ再ワックスが必要です</string>
+    <string name="widget_wax_due_soon_fallback">ワックスの準備完了</string>
+    <string name="shortcut_quick_ride_short">ライド記録</string>
+    <string name="shortcut_quick_ride_long">クイックライド走行距離ログ</string>
+
+    <!-- Pressure Workbench -->
+    <string name="pressure_front_label">フロント</string>
+    <string name="pressure_rear_label">リア</string>
+    <string name="pressure_canvas_cd_fmt">前後コンタクトパッチゲージ: フロント %1$s、リア %2$s、実測幅 %3$.1f mm</string>
+    <string name="pressure_weight_split_fmt">荷重配分 %1$d%% F / %2$d%% R</string>
+    <string name="pressure_measured_width_fmt">装着幅 %1$.1f mm (%2$+.1f mm)</string>
+    <string name="pressure_deformation_fmt">目標沈み込み ~%1$.1f%%</string>
+    <string name="pressure_discipline_section">ジャンルと荷重</string>
+    <string name="pressure_wheel_tire_section">ホイールとリム形状</string>
+    <string name="pressure_casing_surface_section">ケーシングと路面</string>
+    <string name="pressure_rider_weight_kg_fmt">ライダー体重: %1$.1f kg</string>
+    <string name="pressure_rider_weight_lb_fmt">ライダー体重: %1$.0f lb</string>
+    <string name="pressure_bike_weight_kg_fmt">バイク + 装備: %1$.1f kg</string>
+    <string name="pressure_bike_weight_lb_fmt">バイク + 装備: %1$.0f lb</string>
+    <string name="pressure_tire_width_fmt">公称タイヤ幅: %1$.0f mm</string>
+    <string name="pressure_rim_width_fmt">リム内幅: %1$.0f mm</string>
+    <string name="pressure_hookless_label">フックレスリム (ETRTO 72.5 PSI / 5.0 Bar上限)</string>
+    <string name="pressure_hookless_sub">ISO/ETRTOフックレス上限および最小28mmタイヤチェックを適用</string>
+    <string name="etrto_safe">ETRTO空気圧は安全なリム上限内です</string>
+    <string name="etrto_near_ceiling">72.5 PSI (5.0 Bar) フックレス上限に近い値です</string>
+    <string name="etrto_clamped_fmt">フックレス上限の72.5 PSIに制限されました (理想値 %1$.1f PSI)</string>
+    <string name="etrto_narrow_tire">ETRTO警告: 28mm未満のタイヤはフックレスリムで安全ではありません</string>
+    <string name="pro_surface_locked_hint">ウェット舗装とマッドのプリセットにはProが必要です</string>
+
+    <!-- Discipline / Wheel / Casing / Surface labels -->
+    <string name="discipline_road">ロード</string>
+    <string name="discipline_gravel">グラベル</string>
+    <string name="discipline_mtb">MTB</string>
+    <string name="discipline_commuter">通勤・街乗り</string>
+    <string name="casing_tubeless">チューブレス</string>
+    <string name="casing_latex_tpu">TPU / ラテックス</string>
+    <string name="casing_butyl">ブチルチューブ</string>
+    <string name="casing_reinforced">Eバイク / 強化</string>
+    <string name="surface_smooth_tarmac">スムースアスファルト</string>
+    <string name="surface_worn_asphalt">荒れたアスファルト</string>
+    <string name="surface_wet_tarmac">ウェット舗装</string>
+    <string name="surface_fine_gravel">良質なグラベル</string>
+    <string name="surface_chunky_gravel">粗い砂利道</string>
+    <string name="surface_mud_trail">マッド / トレイル</string>
+
+    <!-- Drivetrain Matrix -->
+    <string name="drivetrain_title">ギアインチ・ケイデンス表</string>
+    <string name="drivetrain_preset_section">駆動系プリセット</string>
+    <string name="drivetrain_cadence_fmt">目標ケイデンス: %1$d RPM</string>
+    <string name="drivetrain_crank_fmt">クランク長: %1$.1f mm</string>
+    <string name="drivetrain_range_summary_fmt">ギア比 %1$.2f – %2$.2f · %3$.1f – %4$.1f km/h</string>
+    <string name="drivetrain_cross_chain_badge">クロス</string>
+    <string name="drivetrain_edit_custom">カスタム歯数を編集</string>
+    <string name="drivetrain_export_pdf">トップチューブPDF (Pro)</string>
+    <string name="drivetrain_export_pdf_ready">トップチューブ用チートシートPDF</string>
+    <string name="drivetrain_col_gear">ギア</string>
+    <string name="drivetrain_col_ratio">比率</string>
+    <string name="drivetrain_col_inches">ギア"</string>
+    <string name="drivetrain_col_gain">ゲイン</string>
+    <string name="drivetrain_col_speed">速度</string>
+    <string name="drivetrain_dialog_title">カスタムチェーンリングとカセット</string>
+    <string name="drivetrain_chainrings_label">チェーンリング (カンマ区切り、例: 50,34)</string>
+    <string name="drivetrain_cassette_label">カセットスプロケット (カンマ区切り)</string>
+
+    <!-- Wax & Log -->
+    <string name="wax_title">ホットメルトワックスオドメーター</string>
+    <string name="wax_remaining_km_fmt">再ワックスまで %1$.0f km</string>
+    <string name="wax_remaining_mi_fmt">再ワックスまで %1$.0f mi</string>
+    <string name="wax_overdue_label">再ワックス期限切れ — チェーンの洗浄と浸漬が必要です</string>
+    <string name="wax_due_soon_label">まもなく期限 — ワックスポットの準備をしてください</string>
+    <string name="wax_fresh_label">ワックス被膜は良好です</string>
+    <string name="wax_effective_vs_interval_fmt">%1$.0f / %2$.0f 有効km (実走 %3$.0f km)</string>
+    <string name="wax_total_bike_km_fmt">総記録走行距離: %1$.0f km</string>
+    <string name="wax_chain_slot_a">チェーン A</string>
+    <string name="wax_chain_slot_b">チェーン B</string>
+    <string name="wax_swap_chain_pro">チェーンローテーション (Pro)</string>
+    <string name="wax_quick_ride_section">クイックライド走行距離ログ</string>
+    <string name="wax_condition_dry">ドライ</string>
+    <string name="wax_condition_dusty">ダスキー (1.25x)</string>
+    <string name="wax_condition_wet">ウェット (1.65x)</string>
+    <string name="wax_condition_mud">マッド (2.1x)</string>
+    <string name="wax_btn_custom_ride">+ カスタムライド</string>
+    <string name="wax_btn_mark_rewaxed">再ワックス済みにする</string>
+    <string name="wax_btn_wear_check" formatted="false">摩耗度 % を記録</string>
+    <string name="wax_btn_export_csv">CSVエクスポート</string>
+    <string name="wax_history_section">メンテナンスと走行履歴</string>
+    <string name="wax_history_empty">ライドやワックスの記録がまだありません。上の距離チップをタップして最初のライドを記録しましょう。</string>
+    <string name="wax_custom_ride_title">ライド距離の記録</string>
+    <string name="wax_distance_input_label">距離</string>
+    <string name="wax_note_input_label">ライドまたはメンテナンスのメモ (任意)</string>
+    <string name="wax_wear_check_title">チェーンチェッカー数値の記録</string>
+    <string name="wax_wear_pct_label" formatted="false">伸び率 % (0.50% = 11/12速交換)</string>
+    <string name="wax_interval_fmt">ワックス間隔: %1$.0f km</string>
+
+    <!-- Garage Sheet -->
+    <string name="garage_title">マルチバイクガレージ</string>
+    <string name="garage_subtitle_free">無料版には1台のアクティブバイクが含まれます。Proにアップグレードして無制限のバイクとダブルチェーンローテーションを解放しましょう。</string>
+    <string name="garage_subtitle_pro">Proガレージ有効 — バキの切り替えや無制限の追加が可能です。</string>
+    <string name="garage_add_bike">バイクを追加</string>
+    <string name="garage_bike_name_label">バイク名 (例: Checkpoint Gravel)</string>
+    <string name="garage_delete_bike_cd">バイクを削除</string>
+    <string name="garage_delete_confirm_title">バイクを削除しますか？</string>
+    <string name="garage_delete_confirm_body_fmt">%1$s とその駆動系およびワックスログをこのデバイスから削除しますか？</string>
+
+    <!-- AI Sidewall Scanner Sheet -->
+    <string name="ai_scanner_title">AI タイヤ・駆動系リーダー</string>
+    <string name="ai_scanner_subtitle">Gemini 2.5 Flash搭載 — タイヤのサイドウォールやスプロケットの写真を取り込むことで、ETRTO幅、フックレス安全性、歯数を自動入力します。</string>
+    <string name="ai_pick_photo">サイドウォール / カセットの写真を選択</string>
+    <string name="ai_offline_samples">オフライン / クイックワークショッププリセット</string>
+    <string name="ai_sample_road">ロード 700x28c</string>
+    <string name="ai_sample_gravel">グラベル 700x40c</string>
+    <string name="ai_sample_mtb">MTB 29x2.35\"</string>
+    <string name="ai_scanning_progress">タイヤサイドウォールと駆動系を解析中...</string>
+    <string name="ai_apply_to_bike">スペックをアクティブバイクに適用</string>
+    <string name="ai_pro_gate_banner">ライブカメラ/写真AIスキャンはPro機能です。下のプリセットをお試しいただくか、Proをアンロックしてください。</string>
+
+    <!-- Pro Paywall Sheet -->
+    <string name="paywall_title">TreadPsi Proにアップグレード</string>
+    <string name="paywall_subtitle" formatted="false">広告なし、コア機能は永遠に100%オフライン対応。プロのワークショップツールを解放:</string>
+    <string name="paywall_benefit_ai">AI タイヤサイドウォール＆カセットスペックリーダー (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_garage">無制限のマルチバイクガレージ＆デュアルチェーンワックスローテーション</string>
+    <string name="paywall_benefit_pdf">印刷可能なトップチューブ ギア比・表面空気圧チートシートPDF</string>
+    <string name="paywall_benefit_sync">マルチデバイスガレージクラウド同期＆ウェット/マッド空気圧プリセット</string>
+    <string name="paywall_best_value">ベストバリュー</string>
+    <string name="paywall_restore">購入を復元</string>
+    <string name="paywall_active_pro">TreadPsi Proは有効です</string>
+    <string name="paywall_debug_preview">デバッグ/テストProプレビュー (オフラインQA)</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">設定とクラウド同期</string>
+    <string name="settings_units_section">単位と外観</string>
+    <string name="settings_use_bar">気圧をBARで表示 (PSIの代わりに)</string>
+    <string name="settings_use_imperial">重量と距離を lb / mi で表示</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_pro_section">サブスクリプションとライセンス</string>
+    <string name="settings_manage_pro">TreadPsi Proを管理</string>
+    <string name="settings_sync_section">オプショナル クラウド同期 (Pro)</string>
+    <string name="settings_sync_offline_note" formatted="false">コア計算機とログはアカウントなしで100%オフライン動作します。</string>
+    <string name="settings_sign_in_google">Googleでサインイン</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_sync_now">今すぐガレージを同期</string>
+    <string name="settings_backup_section">ローカルバックアップとプライバシー</string>
+    <string name="settings_export_json">JSONバックアップをエクスポート</string>
+    <string name="settings_import_json">JSONバックアップをインポート</string>
+    <string name="settings_privacy_note">アナリティクストラッカーなし、広告なし、機密権限なし。</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_save">保存</string>
+    <string name="action_delete">削除</string>
+    <string name="action_apply">適用</string>
+    <string name="action_close">閉じる</string>
+    <string name="msg_ride_logged_fmt">%1$.1f km のライドを記録しました</string>
+    <string name="msg_rewax_logged">チェーンを再ワックス済みとしてマークしました (0 km)</string>
+    <string name="msg_wear_logged_fmt">チェーンの伸び %1$.2f%% を記録しました</string>
+    <string name="msg_csv_exported">共有用のCSVメンテナンスログの準備ができました</string>
+    <string name="msg_pdf_exported">トップチューブPDFチートシートの準備ができました</string>
+    <string name="msg_backup_exported">JSONガレージバックアップの準備ができました</string>
+    <string name="msg_backup_restored_fmt">バックアップから %1$d 台のバイクを復元しました</string>
+    <string name="msg_ai_applied">スキャンしたスペックをアクティブバイクに適用しました</string>
+</resources>

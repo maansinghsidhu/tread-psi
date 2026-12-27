@@ -1,0 +1,6 @@
+Erstveröffentlichung von TreadPsi:
+- Taktiles Zweirad-Aufstandsflächen- & ETRTO-Hookless-Druckmessgerät
+- Offline-Druckphysik für Rennrad, Gravel, MTB und kleine Laufräder
+- 1x/2x Übersetzungs- und Trittfrequenzmatrix
+- Heißwachs-Kilometerzähler, CSV-Export & Jetpack Glance-Widget
+- Optionales Pro: KI-Flankenscanner, Multi-Bike-Garage, Oberrohr-PDF & Cloud-Sync

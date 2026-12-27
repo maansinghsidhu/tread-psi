@@ -1,0 +1,22 @@
+TreadPsi ist ein präziser, offline-fähiger Radsport-Arbeitsplatz für Reifendruckphysik, Übersetzungs- und Trittfrequenzmatrizen sowie Heißwachs-Wartung.
+
+REIFENDRUCK-ARBEITSPLATZ
+- Speichert Fahrergewicht, Radgewicht, Felgenmaulweite und Laufradgröße lokal – ohne Werbung und ohne Registrierungszwang.
+- Unterstützt alle Laufradgrößen einschließlich 700c, 650b, 29 Zoll, 27,5 Zoll, 26 Zoll und Folding/BMX.
+- Berücksichtigt Maulweiten-Karkassenerweiterung, Tubeless/TPU/Butyl und Untergrundrauheit.
+- Erzwingt ETRTO-Hookless-Sicherheitslimits (max. 72,5 PSI / 5,0 Bar) und Mindestbreitenwarnungen.
+
+ÜBERSETZUNGS- & TRITTFREQUENZ-MATRIX
+- Sofortige 1x- und 2x-Tabellen mit Übersetzung, Entfaltung, Sheldon Brown Gain Ratio und Geschwindigkeit nach Kadenz (km/h & mph).
+- Klare Kreuzketten-Warnungen.
+
+HEISSWACHS- & KETTEN-KILOMETERZÄHLER
+- Ein-Tipp-Kilometererfassung (+15, +30, +50, +100 km) mit Verschleißmultiplikatoren für trocken, staubig, nass und Schlamm.
+- Verfolgt die Reststrecke bis zum nächsten Heißwachsbad, protokolliert Kettenverschleiß und exportiert CSVs.
+- Inklusive Jetpack Glance-Widget und Kurzbefehl.
+
+TREADPSI PRO
+- KI-Reifenflanken- & Kassetten-Scanner (Gemini 2.5 Flash) über berechtigungsfreien Foto-Picker.
+- Unbegrenzte Multi-Bike-Garage & Doppelketten-Rotation (Kette A / Kette B).
+- Druckbares Oberrohr-Übersetzungs- & Druck-PDF.
+- Optionaler Cloud-Sync & Schlechtwetter-Voreinstellungen.

@@ -1,0 +1,6 @@
+Initial commercial release of TreadPsi:
+- Tactile dual-wheel contact patch & ETRTO hookless pressure gauge canvas
+- Offline road, gravel, MTB & small-wheel (650b/20") pressure physics
+- 1x/2x gear-inch, gain-ratio & cadence speed matrix
+- Hot-melt chain wax odometer, CSV export & Jetpack Glance home widget
+- Optional Pro: AI sidewall scanner, multi-bike garage, top-tube PDF & cloud sync

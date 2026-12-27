@@ -1,0 +1,6 @@
+Sortie initiale de TreadPsi :
+- Jauge tactile de surface de contact et pression hookless ETRTO
+- Physique de pression hors ligne pour route, gravel, VTT et petite roue
+- Matrice de braquets 1x/2x et vitesse par cadence
+- Odomètre de cire de chaîne, export CSV et widget Glance
+- Pro optionnel : scanner IA, garage multi-vélo, PDF tube horizontal et synchro cloud

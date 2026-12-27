@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TreadPsi</string>
+    <string name="app_tagline">Pression des pneus, braquets et suivi de cire</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="tab_pressure">Pression</string>
+    <string name="tab_drivetrain">Transmission</string>
+    <string name="tab_wax">Cire et journal</string>
+    <string name="cd_garage_switcher">Ouvrir le sélecteur de vélos du garage</string>
+    <string name="cd_ai_scanner">Ouvrir le scanner IA de flanc et transmission</string>
+    <string name="cd_settings_sync">Ouvrir les réglages, Pro et synchro cloud</string>
+    <string name="cd_pro_badge">Pro déverrouillé</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_bar">BAR</string>
+    <string name="pro_pill">PRO</string>
+
+    <!-- Widget & Shortcut -->
+    <string name="widget_name">Vélo actif TreadPsi</string>
+    <string name="widget_description">Affiche la pression cible avant/arrière et le compte à rebours de re-cire de chaîne.</string>
+    <string name="widget_wax_in_fmt">Cire dans %1$s</string>
+    <string name="widget_rewax_due_now">Re-cire de chaîne requise</string>
+    <string name="widget_wax_due_soon_fallback">Télémétrie de cire prête</string>
+    <string name="shortcut_quick_ride_short">Enregistrer sortie</string>
+    <string name="shortcut_quick_ride_long">Journal rapide de kilométrage</string>
+
+    <!-- Pressure Workbench -->
+    <string name="pressure_front_label">AVANT</string>
+    <string name="pressure_rear_label">ARRIÈRE</string>
+    <string name="pressure_canvas_cd_fmt">Jauge de surface de contact double roue : avant %1$s, arrière %2$s, largeur mesurée %3$.1f mm</string>
+    <string name="pressure_weight_split_fmt">Répartition %1$d%% A / %2$d%% R</string>
+    <string name="pressure_measured_width_fmt">Monté %1$.1f mm (%2$+.1f mm)</string>
+    <string name="pressure_deformation_fmt">Affaissement cible ~%1$.1f%%</string>
+    <string name="pressure_discipline_section">Discipline et charge</string>
+    <string name="pressure_wheel_tire_section">Géométrie roue et jante</string>
+    <string name="pressure_casing_surface_section">Carcasse et surface</string>
+    <string name="pressure_rider_weight_kg_fmt">Poids du cycliste : %1$.1f kg</string>
+    <string name="pressure_rider_weight_lb_fmt">Poids du cycliste : %1$.0f lb</string>
+    <string name="pressure_bike_weight_kg_fmt">Vélo + équipement : %1$.1f kg</string>
+    <string name="pressure_bike_weight_lb_fmt">Vélo + équipement : %1$.0f lb</string>
+    <string name="pressure_tire_width_fmt">Largeur nominale du pneu : %1$.0f mm</string>
+    <string name="pressure_rim_width_fmt">Largeur interne de jante : %1$.0f mm</string>
+    <string name="pressure_hookless_label">Jante Hookless (max ETRTO 72,5 PSI / 5,0 Bar)</string>
+    <string name="pressure_hookless_sub">Applique la limite hookless ISO/ETRTO et le contrôle min de 28 mm</string>
+    <string name="etrto_safe">Pression ETRTO dans la limite sécurisée de la jante</string>
+    <string name="etrto_near_ceiling">Proche de la limite hookless 72,5 PSI (5,0 Bar)</string>
+    <string name="etrto_clamped_fmt">Limité au plafond hookless 72,5 PSI (idéal %1$.1f PSI)</string>
+    <string name="etrto_narrow_tire">Alerte ETRTO : Les pneus de moins de 28 mm sont risqués sur jantes hookless</string>
+    <string name="pro_surface_locked_hint">Asphalte mouillé et boue nécessitent Pro</string>
+
+    <!-- Discipline / Wheel / Casing / Surface labels -->
+    <string name="discipline_road">Route</string>
+    <string name="discipline_gravel">Gravel</string>
+    <string name="discipline_mtb">VTT</string>
+    <string name="discipline_commuter">Urbain</string>
+    <string name="casing_tubeless">Tubeless</string>
+    <string name="casing_latex_tpu">TPU / Latex</string>
+    <string name="casing_butyl">Chambre butyle</string>
+    <string name="casing_reinforced">VAE / Lourd</string>
+    <string name="surface_smooth_tarmac">Asphalte lisse</string>
+    <string name="surface_worn_asphalt">Asphalte usé</string>
+    <string name="surface_wet_tarmac">Asphalte mouillé</string>
+    <string name="surface_fine_gravel">Gravier fin</string>
+    <string name="surface_chunky_gravel">Gravier grossier</string>
+    <string name="surface_mud_trail">Boue / Sentier</string>
+
+    <!-- Drivetrain Matrix -->
+    <string name="drivetrain_title">Matrice de braquets et cadence</string>
+    <string name="drivetrain_preset_section">Préréglages de transmission</string>
+    <string name="drivetrain_cadence_fmt">Cadence cible : %1$d RPM</string>
+    <string name="drivetrain_crank_fmt">Longueur de manivelle : %1$.1f mm</string>
+    <string name="drivetrain_range_summary_fmt">Rapport %1$.2f – %2$.2f · %3$.1f – %4$.1f km/h</string>
+    <string name="drivetrain_cross_chain_badge">CROISÉ</string>
+    <string name="drivetrain_edit_custom">Modifier les dents personnalisées</string>
+    <string name="drivetrain_export_pdf">PDF pour tube horizontal (Pro)</string>
+    <string name="drivetrain_export_pdf_ready">PDF antisèche tube horizontal</string>
+    <string name="drivetrain_col_gear">Vitesse</string>
+    <string name="drivetrain_col_ratio">Rapport</string>
+    <string name="drivetrain_col_inches">Pouces</string>
+    <string name="drivetrain_col_gain">Gain</string>
+    <string name="drivetrain_col_speed">Vitesse</string>
+    <string name="drivetrain_dialog_title">Plateaux et cassette personnalisés</string>
+    <string name="drivetrain_chainrings_label">Plateaux (séparés par virgule, ex. 50,34)</string>
+    <string name="drivetrain_cassette_label">Pignons de cassette (séparés par virgule)</string>
+
+    <!-- Wax & Log -->
+    <string name="wax_title">Odometre de cire fondue</string>
+    <string name="wax_remaining_km_fmt">%1$.0f km avant re-cire</string>
+    <string name="wax_remaining_mi_fmt">%1$.0f mi avant re-cire</string>
+    <string name="wax_overdue_label">Re-cire en retard — nettoyer et baigner la chaîne</string>
+    <string name="wax_due_soon_label">À faire bientôt — préparer la cire</string>
+    <string name="wax_fresh_label">Film de cire en bon état</string>
+    <string name="wax_effective_vs_interval_fmt">%1$.0f / %2$.0f km eff. (%3$.0f km réels)</string>
+    <string name="wax_total_bike_km_fmt">Total enregistré : %1$.0f km</string>
+    <string name="wax_chain_slot_a">Chaîne A</string>
+    <string name="wax_chain_slot_b">Chaîne B</string>
+    <string name="wax_swap_chain_pro">Rotation de chaîne (Pro)</string>
+    <string name="wax_quick_ride_section">Journal rapide de kilométrage</string>
+    <string name="wax_condition_dry">Sec</string>
+    <string name="wax_condition_dusty">Poussiéreux (1.25x)</string>
+    <string name="wax_condition_wet">Mouillé (1.65x)</string>
+    <string name="wax_condition_mud">Boue (2.1x)</string>
+    <string name="wax_btn_custom_ride">+ Sortie personnalisée</string>
+    <string name="wax_btn_mark_rewaxed">Marquer comme re-cirée</string>
+    <string name="wax_btn_wear_check" formatted="false">Enregistrer usure %</string>
+    <string name="wax_btn_export_csv">Exporter CSV</string>
+    <string name="wax_history_section">Historique d\'entretien et sorties</string>
+    <string name="wax_history_empty">Aucune sortie ni bain de cire enregistré. Appuyez ci-dessus pour consigner votre première sortie.</string>
+    <string name="wax_custom_ride_title">Enregistrer la distance de sortie</string>
+    <string name="wax_distance_input_label">Distance</string>
+    <string name="wax_note_input_label">Note de sortie ou d\'entretien (optionnel)</string>
+    <string name="wax_wear_check_title">Enregistrer la mesure d\'usure de chaîne</string>
+    <string name="wax_wear_pct_label" formatted="false">% d\'allongement (0,50% = changer 11/12v)</string>
+    <string name="wax_interval_fmt">Intervalle de cire : %1$.0f km</string>
+
+    <!-- Garage Sheet -->
+    <string name="garage_title">Garage multi-vélo</string>
+    <string name="garage_subtitle_free">La version gratuite inclut 1 vélo actif. Passez au Pro pour des vélos illimités et la rotation de double chaîne.</string>
+    <string name="garage_subtitle_pro">Garage Pro déverrouillé — changez ou ajoutez des vélos illimités.</string>
+    <string name="garage_add_bike">Ajouter un vélo</string>
+    <string name="garage_bike_name_label">Nom du vélo (ex. Checkpoint Gravel)</string>
+    <string name="garage_delete_bike_cd">Supprimer le vélo</string>
+    <string name="garage_delete_confirm_title">Supprimer le vélo ?</string>
+    <string name="garage_delete_confirm_body_fmt">Supprimer %1$s ainsi que sa transmission et ses suivis de cire de cet appareil ?</string>
+
+    <!-- AI Sidewall Scanner Sheet -->
+    <string name="ai_scanner_title">Lecteur IA pneu et transmission</string>
+    <string name="ai_scanner_subtitle">Propulsé par Gemini 2.5 Flash — importez une photo de flanc ou cassette pour renseigner largeur ETRTO, sécurité hookless et dentures.</string>
+    <string name="ai_pick_photo">Choisir photo de flanc / cassette</string>
+    <string name="ai_offline_samples">Préréglages d\'atelier hors ligne</string>
+    <string name="ai_sample_road">Route 700x28c</string>
+    <string name="ai_sample_gravel">Gravel 700x40c</string>
+    <string name="ai_sample_mtb">VTT 29x2.35\"</string>
+    <string name="ai_scanning_progress">Analyse du flanc et de la transmission...</string>
+    <string name="ai_apply_to_bike">Appliquer les specs au vélo actif</string>
+    <string name="ai_pro_gate_banner">Le scan IA par photo est une fonction Pro. Testez les préréglages ci-dessous ou déverrouillez Pro.</string>
+
+    <!-- Pro Paywall Sheet -->
+    <string name="paywall_title">Passer à TreadPsi Pro</string>
+    <string name="paywall_subtitle" formatted="false">Zéro publicité, cœur 100% hors ligne pour toujours. Déverrouillez les outils d\'atelier Pro :</string>
+    <string name="paywall_benefit_ai">Lecteur IA flanc et cassette (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_garage">Garage multi-vélo illimité et rotation de double chaîne</string>
+    <string name="paywall_benefit_pdf">PDF imprimable des rapports et PSI pour tube horizontal</string>
+    <string name="paywall_benefit_sync">Synchro cloud multi-appareil et préréglages boue/pluie</string>
+    <string name="paywall_best_value">MEILLEURE VALEUR</string>
+    <string name="paywall_restore">Restaurer les achats</string>
+    <string name="paywall_active_pro">TreadPsi Pro est actif</string>
+    <string name="paywall_debug_preview">Déboguer/Tester l\'aperçu Pro (QA hors ligne)</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Réglages et synchronisation cloud</string>
+    <string name="settings_units_section">Unités et apparences</string>
+    <string name="settings_use_bar">Pression en BAR (au lieu de PSI)</string>
+    <string name="settings_use_imperial">Poids et distance en lb / mi</string>
+    <string name="settings_dynamic_color">Couleurs dynamiques Material You</string>
+    <string name="settings_pro_section">Abonnement et droits</string>
+    <string name="settings_manage_pro">Gérer TreadPsi Pro</string>
+    <string name="settings_sync_section">Synchronisation cloud optionnelle (Pro)</string>
+    <string name="settings_sync_offline_note" formatted="false">Les calculs et journaux fonctionnent 100% hors ligne sans compte.</string>
+    <string name="settings_sign_in_google">Se connecter avec Google</string>
+    <string name="settings_sign_out">Se déconnecter</string>
+    <string name="settings_sync_now">Synchroniser le garage maintenant</string>
+    <string name="settings_backup_section">Sauvegarde locale et confidentialité</string>
+    <string name="settings_export_json">Exporter la sauvegarde JSON</string>
+    <string name="settings_import_json">Importer la sauvegarde JSON</string>
+    <string name="settings_privacy_note">Zéro traqueur, zéro pub et zéro permission sensible.</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_apply">Appliquer</string>
+    <string name="action_close">Fermer</string>
+    <string name="msg_ride_logged_fmt">Sortie de %1$.1f km enregistrée</string>
+    <string name="msg_rewax_logged">Chaîne marquée comme re-cirée (0 km)</string>
+    <string name="msg_wear_logged_fmt">Allongement de chaîne de %1$.2f%% enregistré</string>
+    <string name="msg_csv_exported">Fichier CSV prêt à être partagé</string>
+    <string name="msg_pdf_exported">PDF antisèche tube horizontal prêt</string>
+    <string name="msg_backup_exported">Sauvegarde JSON prête</string>
+    <string name="msg_backup_restored_fmt">%1$d vélo(s) restauré(s) depuis la sauvegarde</string>
+    <string name="msg_ai_applied">Spécifications appliquées au vélo actif</string>
+</resources>

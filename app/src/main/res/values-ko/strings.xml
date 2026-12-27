@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TreadPsi</string>
+    <string name="app_tagline">오프라인 타이어 공기압, 기어비 및 체인 왁스 기록</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="tab_pressure">공기압</string>
+    <string name="tab_drivetrain">구동계</string>
+    <string name="tab_wax">왁스 및 기록</string>
+    <string name="cd_garage_switcher">자전거 차고 전환기 열기</string>
+    <string name="cd_ai_scanner">AI 측벽 및 구동계 스캐너 열기</string>
+    <string name="cd_settings_sync">설정, Pro 및 클라우드 동기화 열기</string>
+    <string name="cd_pro_badge">Pro 활성화됨</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_bar">BAR</string>
+    <string name="pro_pill">PRO</string>
+
+    <!-- Widget & Shortcut -->
+    <string name="widget_name">TreadPsi 활성 자전거</string>
+    <string name="widget_description">현재 자전거의 전후방 목표 PSI/Bar 및 체인 재왁싱 카운트다운을 표시합니다.</string>
+    <string name="widget_wax_in_fmt">%1$s 후 왁싱</string>
+    <string name="widget_rewax_due_now">지금 재왁싱 필요</string>
+    <string name="widget_wax_due_soon_fallback">왁스 텔레메트리 준비됨</string>
+    <string name="shortcut_quick_ride_short">라이딩 기록</string>
+    <string name="shortcut_quick_ride_long">빠른 라이딩 주행 거리 기록</string>
+
+    <!-- Pressure Workbench -->
+    <string name="pressure_front_label">전방</string>
+    <string name="pressure_rear_label">후방</string>
+    <string name="pressure_canvas_cd_fmt">듀얼 휠 접지면 게이지: 전방 %1$s, 후방 %2$s, 측정된 폭 %3$.1f mm</string>
+    <string name="pressure_weight_split_fmt">하중 배분 %1$d%% 전 / %2$d%% 후</string>
+    <string name="pressure_measured_width_fmt">장착 폭 %1$.1f mm (%2$+.1f mm)</string>
+    <string name="pressure_deformation_fmt">목표 처짐 ~%1$.1f%%</string>
+    <string name="pressure_discipline_section">장르 및 하중</string>
+    <string name="pressure_wheel_tire_section">휠 및 림 지름</string>
+    <string name="pressure_casing_surface_section">카세싱 및 노면</string>
+    <string name="pressure_rider_weight_kg_fmt">라이더 체중: %1$.1f kg</string>
+    <string name="pressure_rider_weight_lb_fmt">라이더 체중: %1$.0f lb</string>
+    <string name="pressure_bike_weight_kg_fmt">자전거 + 장비: %1$.1f kg</string>
+    <string name="pressure_bike_weight_lb_fmt">자전거 + 장비: %1$.0f lb</string>
+    <string name="pressure_tire_width_fmt">공칭 타이어 폭: %1$.0f mm</string>
+    <string name="pressure_rim_width_fmt">림 내부 폭: %1$.0f mm</string>
+    <string name="pressure_hookless_label">훅리스 림 (ETRTO 72.5 PSI / 5.0 Bar 최대)</string>
+    <string name="pressure_hookless_sub">ISO/ETRTO 훅리스 상한선 및 최소 28mm 타이어 검사 강제 적용</string>
+    <string name="etrto_safe">ETRTO 공기압이 안전한 림 한도 내에 있습니다</string>
+    <string name="etrto_near_ceiling">72.5 PSI (5.0 Bar) 훅리스 상한선에 근접함</string>
+    <string name="etrto_clamped_fmt">72.5 PSI 훅리스 상한선으로 제한됨 (이상적 %1$.1f PSI)</string>
+    <string name="etrto_narrow_tire">ETRTO 경고: 28mm 미만의 타이어는 훅리스 림에서 안전하지 않습니다</string>
+    <string name="pro_surface_locked_hint">젖은 아스팔트 및 진흙 프리셋은 Pro가 필요합니다</string>
+
+    <!-- Discipline / Wheel / Casing / Surface labels -->
+    <string name="discipline_road">로드</string>
+    <string name="discipline_gravel">그래블</string>
+    <string name="discipline_mtb">MTB</string>
+    <string name="discipline_commuter">출퇴근 / 도심</string>
+    <string name="casing_tubeless">튜블리스</string>
+    <string name="casing_latex_tpu">TPU / 라텍스</string>
+    <string name="casing_butyl">부틸 튜브</string>
+    <string name="casing_reinforced">E-바이크 / 강화</string>
+    <string name="surface_smooth_tarmac">매끄러운 아스팔트</string>
+    <string name="surface_worn_asphalt">마모된 아스팔트</string>
+    <string name="surface_wet_tarmac">젖은 아스팔트</string>
+    <string name="surface_fine_gravel">다져진 자갈</string>
+    <string name="surface_chunky_gravel">거친 자갈</string>
+    <string name="surface_mud_trail">진흙 / 트레일</string>
+
+    <!-- Drivetrain Matrix -->
+    <string name="drivetrain_title">기어 인치 및 케이던스 표</string>
+    <string name="drivetrain_preset_section">구동계 프리셋</string>
+    <string name="drivetrain_cadence_fmt">목표 케이던스: %1$d RPM</string>
+    <string name="drivetrain_crank_fmt">크랭크 암 길이: %1$.1f mm</string>
+    <string name="drivetrain_range_summary_fmt">기어비 %1$.2f – %2$.2f · %3$.1f – %4$.1f km/h</string>
+    <string name="drivetrain_cross_chain_badge">크로스</string>
+    <string name="drivetrain_edit_custom">사용자 지정 톱니 수 편집</string>
+    <string name="drivetrain_export_pdf">탑튜브 PDF (Pro)</string>
+    <string name="drivetrain_export_pdf_ready">탑튜브 요약 치트시트 PDF</string>
+    <string name="drivetrain_col_gear">기어</string>
+    <string name="drivetrain_col_ratio">비율</string>
+    <string name="drivetrain_col_inches">기어"</string>
+    <string name="drivetrain_col_gain">게인</string>
+    <string name="drivetrain_col_speed">속도</string>
+    <string name="drivetrain_dialog_title">사용자 지정 체인링 및 카세트</string>
+    <string name="drivetrain_chainrings_label">체인링 (쉼표로 구분, 예: 50,34)</string>
+    <string name="drivetrain_cassette_label">카세트 코그 (쉼표로 구분)</string>
+
+    <!-- Wax & Log -->
+    <string name="wax_title">핫멜트 왁스 주행계</string>
+    <string name="wax_remaining_km_fmt">재왁싱까지 %1$.0f km 남음</string>
+    <string name="wax_remaining_mi_fmt">재왁싱까지 %1$.0f mi 남음</string>
+    <string name="wax_overdue_label">재왁싱 기한 초과 — 체인 세척 및 딥핑 필요</string>
+    <string name="wax_due_soon_label">기한 임박 — 왁스 포트 준비</string>
+    <string name="wax_fresh_label">왁스 코팅 양호</string>
+    <string name="wax_effective_vs_interval_fmt">%1$.0f / %2$.0f 유효 km (실제 %3$.0f km)</string>
+    <string name="wax_total_bike_km_fmt">총 기록 거리: %1$.0f km</string>
+    <string name="wax_chain_slot_a">체인 A</string>
+    <string name="wax_chain_slot_b">체인 B</string>
+    <string name="wax_swap_chain_pro">체인 교체 (Pro)</string>
+    <string name="wax_quick_ride_section">빠른 라이딩 주행 거리 기록</string>
+    <string name="wax_condition_dry">건조</string>
+    <string name="wax_condition_dusty">먼지 (1.25x)</string>
+    <string name="wax_condition_wet">젖음 (1.65x)</string>
+    <string name="wax_condition_mud">진흙 (2.1x)</string>
+    <string name="wax_btn_custom_ride">+ 사용자 지정 라이딩</string>
+    <string name="wax_btn_mark_rewaxed">재왁싱 완료로 표시</string>
+    <string name="wax_btn_wear_check" formatted="false">마모도 % 기록</string>
+    <string name="wax_btn_export_csv">CSV 내보내기</string>
+    <string name="wax_history_section">정비 및 라이딩 기록</string>
+    <string name="wax_history_empty">아직 기록된 라이딩이나 왁싱이 없습니다. 위 거리 칩을 터치하여 첫 라이딩을 기록하세요.</string>
+    <string name="wax_custom_ride_title">라이딩 거리 기록</string>
+    <string name="wax_distance_input_label">거리</string>
+    <string name="wax_note_input_label">라이딩 또는 정비 메모 (선택사항)</string>
+    <string name="wax_wear_check_title">체인 체커 측정값 기록</string>
+    <string name="wax_wear_pct_label" formatted="false">체인 늘어남 % (0.50% = 11/12단 교체)</string>
+    <string name="wax_interval_fmt">왁스 주기: %1$.0f km</string>
+
+    <!-- Garage Sheet -->
+    <string name="garage_title">멀티 바이크 차고</string>
+    <string name="garage_subtitle_free">무료 버전에는 1대의 활성 자전거가 포함됩니다. Pro로 업그레이드하여 무제한 자전거 및 듀얼 체인 로테이션을 이용하세요.</string>
+    <string name="garage_subtitle_pro">Pro 차고 잠금 해제됨 — 무제한 자전거 전환 및 추가 가능.</string>
+    <string name="garage_add_bike">자전거 추가</string>
+    <string name="garage_bike_name_label">자전거 이름 (예: Checkpoint Gravel)</string>
+    <string name="garage_delete_bike_cd">자전거 삭제</string>
+    <string name="garage_delete_confirm_title">자전거를 삭제하시겠습니까?</string>
+    <string name="garage_delete_confirm_body_fmt">이 기기에서 %1$s 및 구동계, 왁스 기록을 제거하시겠습니까?</string>
+
+    <!-- AI Sidewall Scanner Sheet -->
+    <string name="ai_scanner_title">AI 타이어 및 구동계 리더</string>
+    <string name="ai_scanner_subtitle">Gemini 2.5 Flash 탑재 — 타이어 측벽 또는 카세트 사진을 가져와 ETRTO 너비, 훅리스 안전성, 기어 톱니를 자동으로 입력합니다.</string>
+    <string name="ai_pick_photo">측벽 / 카세트 사진 선택</string>
+    <string name="ai_offline_samples">오프라인 / 빠른 워크숍 프리셋</string>
+    <string name="ai_sample_road">로드 700x28c</string>
+    <string name="ai_sample_gravel">그래블 700x40c</string>
+    <string name="ai_sample_mtb">MTB 29x2.35\"</string>
+    <string name="ai_scanning_progress">타이어 측벽 및 구동계 분석 중...</string>
+    <string name="ai_apply_to_bike">활성 자전거에 사양 적용</string>
+    <string name="ai_pro_gate_banner">실시간 카메라/사진 AI 스캔은 Pro 기능입니다. 아래 프리셋을 테스트하거나 Pro를 잠금 해제하세요.</string>
+
+    <!-- Pro Paywall Sheet -->
+    <string name="paywall_title">TreadPsi Pro로 업그레이드</string>
+    <string name="paywall_subtitle" formatted="false">광고 없음, 핵심 기능은 영구 100% 오프라인 지원. 프로 워크숍 도구 잠금 해제:</string>
+    <string name="paywall_benefit_ai">AI 타이어 측벽 및 카세트 사양 리더 (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_garage">무제한 멀티 바이크 차고 및 듀얼 체인 왁스 로테이션</string>
+    <string name="paywall_benefit_pdf">인쇄 가능한 탑튜브 기어비 및 노면 공기압 치트시트 PDF</string>
+    <string name="paywall_benefit_sync">멀티 디바이스 차고 클라우드 동기화 및 젖음/진흙 공기압 프리셋</string>
+    <string name="paywall_best_value">최고 가치</string>
+    <string name="paywall_restore">구매 복원</string>
+    <string name="paywall_active_pro">TreadPsi Pro가 활성화되었습니다</string>
+    <string name="paywall_debug_preview">디버그/테스트 Pro 미리보기 (오프라인 QA)</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">설정 및 클라우드 동기화</string>
+    <string name="settings_units_section">단위 및 외관</string>
+    <string name="settings_use_bar">공기압 단위를 PSI 대신 BAR로 표시</string>
+    <string name="settings_use_imperial">중량 및 거리를 lb / mi 로 표시</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_pro_section">구독 및 라이선스</string>
+    <string name="settings_manage_pro">TreadPsi Pro 관리</string>
+    <string name="settings_sync_section">선택적 클라우드 동기화 (Pro)</string>
+    <string name="settings_sync_offline_note" formatted="false">핵심 계산기와 기록은 계정 없이 100% 오프라인으로 작동합니다.</string>
+    <string name="settings_sign_in_google">Google로 로그인</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_sync_now">지금 차고 동기화</string>
+    <string name="settings_backup_section">로컬 백업 및 개인정보 보호</string>
+    <string name="settings_export_json">JSON 백업 내보내기</string>
+    <string name="settings_import_json">JSON 백업 가져오기</string>
+    <string name="settings_privacy_note">분석 트래커 없음, 광고 없음, 민감한 권한 없음.</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_cancel">취소</string>
+    <string name="action_save">저장</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_apply">적용</string>
+    <string name="action_close">닫기</string>
+    <string name="msg_ride_logged_fmt">%1$.1f km 라이딩 기록됨</string>
+    <string name="msg_rewax_logged">체인 재왁싱 완료로 표시됨 (0 km)</string>
+    <string name="msg_wear_logged_fmt">체인 늘어남 %1$.2f%% 기록됨</string>
+    <string name="msg_csv_exported">공유 가능한 CSV 정비 기록 준비됨</string>
+    <string name="msg_pdf_exported">탑튜브 PDF 치트시트 준비됨</string>
+    <string name="msg_backup_exported">JSON 차고 백업 준비됨</string>
+    <string name="msg_backup_restored_fmt">백업에서 자전거 %1$d대 복원됨</string>
+    <string name="msg_ai_applied">스캔한 사양을 활성 자전거에 적용했습니다</string>
+</resources>

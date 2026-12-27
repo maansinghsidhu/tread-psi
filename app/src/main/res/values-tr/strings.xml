@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TreadPsi</string>
+    <string name="app_tagline">Çevrimdışı Lastik Basıncı, Dişli Matrisi ve Wax Günlüğü</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="tab_pressure">Basınç</string>
+    <string name="tab_drivetrain">Aktarma</string>
+    <string name="tab_wax">Wax ve Günlük</string>
+    <string name="cd_garage_switcher">Bisiklet garajı seçicisini aç</string>
+    <string name="cd_ai_scanner">Yapay zeka yanak ve aktarma tarayıcısını aç</string>
+    <string name="cd_settings_sync">Ayarları, Pro\'yu ve bulut senkronizasyonunu aç</string>
+    <string name="cd_pro_badge">Pro etkinleştirildi</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_bar">BAR</string>
+    <string name="pro_pill">PRO</string>
+
+    <!-- Widget & Shortcut -->
+    <string name="widget_name">TreadPsi Aktif Bisiklet</string>
+    <string name="widget_description">Aktif bisikletinizin ön/arka hedef PSI/Bar değerlerini ve zincir yeniden wax geri sayımını gösterir.</string>
+    <string name="widget_wax_in_fmt">%1$s içinde waxla</string>
+    <string name="widget_rewax_due_now">Yeniden wax zamanı geldi</string>
+    <string name="widget_wax_due_soon_fallback">Wax telemetrisi hazır</string>
+    <string name="shortcut_quick_ride_short">Sürüş Kaydet</string>
+    <string name="shortcut_quick_ride_long">Hızlı Sürüş Mesafe Günlüğü</string>
+
+    <!-- Pressure Workbench -->
+    <string name="pressure_front_label">ÖN</string>
+    <string name="pressure_rear_label">ARKA</string>
+    <string name="pressure_canvas_cd_fmt">Çift tekerlek temas yaması ölçer: ön %1$s, arka %2$s, ölçülen genişlik %3$.1f mm</string>
+    <string name="pressure_weight_split_fmt">Dağılım %%%1$d Ö / %%%2$d A</string>
+    <string name="pressure_measured_width_fmt">Takılan %1$.1f mm (%2$+.1f mm)</string>
+    <string name="pressure_deformation_fmt">Hedef çökme ~%1$.1f%%</string>
+    <string name="pressure_discipline_section">Disiplin ve Yük</string>
+    <string name="pressure_wheel_tire_section">Tekerlek ve Jant Geometrisi</string>
+    <string name="pressure_casing_surface_section">Karkas ve Zemin</string>
+    <string name="pressure_rider_weight_kg_fmt">Sürücü Ağırlığı: %1$.1f kg</string>
+    <string name="pressure_rider_weight_lb_fmt">Sürücü Ağırlığı: %1$.0f lb</string>
+    <string name="pressure_bike_weight_kg_fmt">Bisiklet + Ekipman: %1$.1f kg</string>
+    <string name="pressure_bike_weight_lb_fmt">Bisiklet + Ekipman: %1$.0f lb</string>
+    <string name="pressure_tire_width_fmt">Nominal Lastik Genişliği: %1$.0f mm</string>
+    <string name="pressure_rim_width_fmt">Jant İç Genişliği: %1$.0f mm</string>
+    <string name="pressure_hookless_label">Hookless Jant (ETRTO 72.5 PSI / 5.0 Bar Maks)</string>
+    <string name="pressure_hookless_sub">ISO/ETRTO hookless tavanını ve minimum 28 mm lastik kontrolünü uygular</string>
+    <string name="etrto_safe">ETRTO basıncı güvenli jant sınırları içinde</string>
+    <string name="etrto_near_ceiling">72.5 PSI (5.0 Bar) hookless sınırına yakın</string>
+    <string name="etrto_clamped_fmt">72.5 PSI hookless sınırına sabitlendi (ideal %1$.1f PSI)</string>
+    <string name="etrto_narrow_tire">ETRTO Uyarısı: 28 mm altındaki lastikler hookless jantlarda güvensizdir</string>
+    <string name="pro_surface_locked_hint">Islak asfalt ve çamur ön ayarları Pro gerektirir</string>
+
+    <!-- Discipline / Wheel / Casing / Surface labels -->
+    <string name="discipline_road">Yol</string>
+    <string name="discipline_gravel">Gravel</string>
+    <string name="discipline_mtb">MTB</string>
+    <string name="discipline_commuter">Şehir</string>
+    <string name="casing_tubeless">Tubeless</string>
+    <string name="casing_latex_tpu">TPU / Lateks</string>
+    <string name="casing_butyl">Butaill İç Lastik</string>
+    <string name="casing_reinforced">E-Bisiklet / Ağır</string>
+    <string name="surface_smooth_tarmac">Düzgün Asfalt</string>
+    <string name="surface_worn_asphalt">Yıpranmış Asfalt</string>
+    <string name="surface_wet_tarmac">Islak Asfalt</string>
+    <string name="surface_fine_gravel">İnce Çakıl</string>
+    <string name="surface_chunky_gravel">İri Çakıl</string>
+    <string name="surface_mud_trail">Çamur / Patika</string> aynen
+
+    <!-- Drivetrain Matrix -->
+    <string name="drivetrain_title">Dişli İnci ve Kadans Matrisi</string>
+    <string name="drivetrain_preset_section">Aktarma Ön Ayarları</string>
+    <string name="drivetrain_cadence_fmt">Hedef Kadans: %1$d RPM</string>
+    <string name="drivetrain_crank_fmt">Krank Boyu: %1$.1f mm</string>
+    <string name="drivetrain_range_summary_fmt">Oran %1$.2f – %2$.2f · %3$.1f – %4$.1f km/s</string>
+    <string name="drivetrain_cross_chain_badge">ÇAPRAZ</string>
+    <string name="drivetrain_edit_custom">Özel Dişleri Düzenle</string>
+    <string name="drivetrain_export_pdf">Üst Boru PDF\'i (Pro)</string>
+    <string name="drivetrain_export_pdf_ready">Üst Boru Kopya Kağıdı PDF\'i</string>
+    <string name="drivetrain_col_gear">Vites</string>
+    <string name="drivetrain_col_ratio">Oran</string>
+    <string name="drivetrain_col_inches">İnç"</string>
+    <string name="drivetrain_col_gain">Kazanç</string>
+    <string name="drivetrain_col_speed">Hız</string>
+    <string name="drivetrain_dialog_title">Özel Ayna Kol ve Ruble</string>
+    <string name="drivetrain_chainrings_label">Ayna Kol Dişlileri (virgülle ayrılmış, örn. 50,34)</string>
+    <string name="drivetrain_cassette_label">Ruble Dişlileri (virgülle ayrılmış)</string>
+
+    <!-- Wax & Log -->
+    <string name="wax_title">Sıcak Wax Kilometre Sayacı</string>
+    <string name="wax_remaining_km_fmt">Yeniden wax\'a %1$.0f km kaldı</string>
+    <string name="wax_remaining_mi_fmt">Yeniden wax\'a %1$.0f mil kaldı</string>
+    <string name="wax_overdue_label">Yeniden wax zamanı geçti — zinciri temizleyin ve daldırın</string>
+    <string name="wax_due_soon_label">Yaklaşıyor — wax tenceresini hazırlayın</string>
+    <string name="wax_fresh_label">Wax tabakası sağlıklı</string>
+    <string name="wax_effective_vs_interval_fmt">%1$.0f / %2$.0f efektif km (%3$.0f ham km)</string>
+    <string name="wax_total_bike_km_fmt">Toplam kaydedilen: %1$.0f km</string>
+    <string name="wax_chain_slot_a">Zincir A</string>
+    <string name="wax_chain_slot_b">Zincir B</string>
+    <string name="wax_swap_chain_pro">Zincir Değiştir (Pro)</string>
+    <string name="wax_quick_ride_section">Hızlı Sürüş Mesafe Günlüğü</string>
+    <string name="wax_condition_dry">Kuru</string>
+    <string name="wax_condition_dusty">Tozlu (1.25x)</string>
+    <string name="wax_condition_wet">Islak (1.65x)</string>
+    <string name="wax_condition_mud">Çamurlu (2.1x)</string>
+    <string name="wax_btn_custom_ride">+ Özel Sürüş</string>
+    <string name="wax_btn_mark_rewaxed">Yeniden Wax\'landı İşaretle</string>
+    <string name="wax_btn_wear_check" formatted="false">Aşınma %% Logla</string>
+    <string name="wax_btn_export_csv">CSV Dışa Aktar</string>
+    <string name="wax_history_section">Servis ve Sürüş Geçmişi</string>
+    <string name="wax_history_empty">Henüz sürüş veya wax daldırması kaydedilmedi. İlk sürüşünüzü kaydetmek için yukarıdaki mesafe çipine dokunun.</string>
+    <string name="wax_custom_ride_title">Sürüş Mesafesini Kaydet</string>
+    <string name="wax_distance_input_label">Mesafe</string>
+    <string name="wax_note_input_label">Sürüş veya servis notu (isteğe bağlı)</string>
+    <string name="wax_wear_check_title">Zincir Aşınma Ölçer Okuması Kaydet</string>
+    <string name="wax_wear_pct_label" formatted="false">Uzatma % (%0.50 = 11/12s değiştir)</string>
+    <string name="wax_interval_fmt">Wax Aralığı: %1$.0f km</string>
+
+    <!-- Garage Sheet -->
+    <string name="garage_title">Çoklu Bisiklet Garajı</string>
+    <string name="garage_subtitle_free">Ücretsiz sürüm 1 aktif bisiklet içerir. Sınırsız bisiklet ve çift zincir rotasyonu için Pro\'ya yükseltin.</string>
+    <string name="garage_subtitle_pro">Pro Garaj açıldı — sınırsız bisiklet ekleyin veya geçiş yapın.</string>
+    <string name="garage_add_bike">Bisiklet Ekle</string>
+    <string name="garage_bike_name_label">Bisiklet Adı (örn. Checkpoint Gravel)</string>
+    <string name="garage_delete_bike_cd">Bisikleti sil</string>
+    <string name="garage_delete_confirm_title">Bisiklet Silinsin mi?</string>
+    <string name="garage_delete_confirm_body_fmt">%1$s ve buna ait aktarma ve wax günlükleri bu cihazdan kaldırılsın mı?</string>
+
+    <!-- AI Sidewall Scanner Sheet -->
+    <string name="ai_scanner_title">Yapay Zeka Lastik ve Aktarma Okuyucu</string>
+    <string name="ai_scanner_subtitle">Gemini 2.5 Flash tarafından desteklenmektedir — ETRTO genişliğini, hookless güvenliğini ve dişli sayılarını doldurmak için lastik yanağı veya ruble fotoğrafı yükleyin.</string>
+    <string name="ai_pick_photo">Yanak / Ruble Fotoğrafı Seç</string>
+    <string name="ai_offline_samples">Çevrimdışı / Hızlı Atölye Ön Ayarları</string>
+    <string name="ai_sample_road">Yol 700x28c</string>
+    <string name="ai_sample_gravel">Gravel 700x40c</string>
+    <string name="ai_sample_mtb">MTB 29x2.35\"</string>
+    <string name="ai_scanning_progress">Lastik yanağı ve aktarma analiz ediliyor...</string>
+    <string name="ai_apply_to_bike">Özellikleri Aktif Bisiklete Uygula</string>
+    <string name="ai_pro_gate_banner">Canlı kamera/fotoğraf yapay zeka taraması bir Pro özelliktir. Aşağıdaki ön ayarları test edin veya Pro\'yu açın.</string>
+
+    <!-- Pro Paywall Sheet -->
+    <string name="paywall_title">TreadPsi Pro\'ya Yükselt</string>
+    <string name="paywall_subtitle" formatted="false">Sıfır reklam, sonsuza dek %100 çevrimdışı çalışabilen çekirdek. Atölye Pro araçlarının kilidini açın:</string>
+    <string name="paywall_benefit_ai">Yapay Zeka Lastik Yanağı ve Ruble Özellik Okuyucu (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_garage">Sınırsız Çoklu Bisiklet Garajı ve Çift Zincir Wax Rotasyonu</string>
+    <string name="paywall_benefit_pdf">Yazdırılabilir Üst Boru Dişli Oranı ve Zemin PSI Kopya Kağıdı PDF\'i</string>
+    <string name="paywall_benefit_sync">Çoklu Cihaz Garaj Bulut Senkronizasyonu ve Islak/Çamur Zemin Ön Ayarları</string>
+    <string name="paywall_best_value">EN İYİ DEĞER</string>
+    <string name="paywall_restore">Satın Alımları Geri Yükle</string>
+    <string name="paywall_active_pro">TreadPsi Pro Aktif</string>
+    <string name="paywall_debug_preview">Hata Ayıklama/Test Pro Önizlemesi (Çevrimdışı QA)</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Ayarlar ve Bulut Senkronizasyonu</string>
+    <string name="settings_units_section">Birimler ve Görünüm</string>
+    <string name="settings_use_bar">BAR cinsinden basınç (PSI yerine)</string>
+    <string name="settings_use_imperial">lb / mi cinsinden ağırlık ve mesafe</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_pro_section">Abonelik ve Haklar</string>
+    <string name="settings_manage_pro">TreadPsi Pro\'yu Yönet</string>
+    <string name="settings_sync_section">İsteğe Bağlı Bulut Senkronizasyonu (Pro)</string>
+    <string name="settings_sync_offline_note" formatted="false">Çekirdek hesaplayıcılar ve günlükler hesap gerektirmeden %100 çevrimdışı çalışır.</string>
+    <string name="settings_sign_in_google">Google ile Oturum Aç</string>
+    <string name="settings_sign_out">Oturumu Kapat</string>
+    <string name="settings_sync_now">Garajı Şimdi Senkronize Et</string>
+    <string name="settings_backup_section">Yerel Yedekleme ve Gizlilik</string>
+    <string name="settings_export_json">JSON Yedeğini Dışa Aktar</string>
+    <string name="settings_import_json">JSON Yedeğini İçe Aktar</string>
+    <string name="settings_privacy_note">Sıfır analitik takipçi, sıfır reklam ve sıfır hassas izin.</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_apply">Uygula</string>
+    <string name="action_close">Kapat</string>
+    <string name="msg_ride_logged_fmt">%1$.1f km sürüş kaydedildi</string>
+    <string name="msg_rewax_logged">Zincir yeniden wax\'landı olarak işaretlendi (0 km)</string>
+    <string name="msg_wear_logged_fmt">Zincir uzaması %1$.2f%% kaydedildi</string>
+    <string name="msg_csv_exported">Paylaşılmaya hazır CSV bakım günlüğü</string>
+    <string name="msg_pdf_exported">Üst boru PDF kopya kağıdı hazır</string>
+    <string name="msg_backup_exported">JSON garaj yedeği hazır</string>
+    <string name="msg_backup_restored_fmt">Yedekten %1$d bisiklet geri yüklendi</string>
+    <string name="msg_ai_applied">Taranan özellikler aktif bisiklete uygulandı</string>
+</resources>

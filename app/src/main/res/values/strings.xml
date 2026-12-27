@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TreadPsi</string>
+    <string name="app_tagline">Offline Tire Pressure, Gear Matrix &amp; Wax Log</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="tab_pressure">Pressure</string>
+    <string name="tab_drivetrain">Drivetrain</string>
+    <string name="tab_wax">Wax &amp; Log</string>
+    <string name="cd_garage_switcher">Open bike garage switcher</string>
+    <string name="cd_ai_scanner">Open AI sidewall and drivetrain scanner</string>
+    <string name="cd_settings_sync">Open settings, Pro, and cloud sync</string>
+    <string name="cd_pro_badge">Pro unlocked</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_bar">BAR</string>
+    <string name="pro_pill">PRO</string>
+
+    <!-- Widget & Shortcut -->
+    <string name="widget_name">TreadPsi Active Bike</string>
+    <string name="widget_description">Shows your active bike front and rear target PSI/Bar and chain re-wax countdown.</string>
+    <string name="widget_wax_in_fmt">Wax in %1$s</string>
+    <string name="widget_rewax_due_now">Re-wax due now</string>
+    <string name="widget_wax_due_soon_fallback">Wax telemetry ready</string>
+    <string name="shortcut_quick_ride_short">Log Ride</string>
+    <string name="shortcut_quick_ride_long">Quick Ride Mileage Log</string>
+
+    <!-- Pressure Workbench -->
+    <string name="pressure_front_label">FRONT</string>
+    <string name="pressure_rear_label">REAR</string>
+    <string name="pressure_canvas_cd_fmt">Dual wheel contact patch gauge: front %1$s, rear %2$s, measured width %3$.1f mm</string>
+    <string name="pressure_weight_split_fmt">Split %1$d%% F / %2$d%% R</string>
+    <string name="pressure_measured_width_fmt">Mounted %1$.1f mm (%2$+.1f mm)</string>
+    <string name="pressure_deformation_fmt">Target drop ~%1$.1f%%</string>
+    <string name="pressure_discipline_section">Discipline &amp; Load</string>
+    <string name="pressure_wheel_tire_section">Wheel &amp; Rim Geometry</string>
+    <string name="pressure_casing_surface_section">Casing &amp; Surface</string>
+    <string name="pressure_rider_weight_kg_fmt">Rider Weight: %1$.1f kg</string>
+    <string name="pressure_rider_weight_lb_fmt">Rider Weight: %1$.0f lb</string>
+    <string name="pressure_bike_weight_kg_fmt">Bike + Gear: %1$.1f kg</string>
+    <string name="pressure_bike_weight_lb_fmt">Bike + Gear: %1$.0f lb</string>
+    <string name="pressure_tire_width_fmt">Nominal Tire Width: %1$.0f mm</string>
+    <string name="pressure_rim_width_fmt">Rim Internal Width: %1$.0f mm</string>
+    <string name="pressure_hookless_label">Hookless Rim (ETRTO 72.5 PSI / 5.0 Bar Max)</string>
+    <string name="pressure_hookless_sub">Enforces ISO/ETRTO hookless ceiling and minimum 28 mm tire check</string>
+    <string name="etrto_safe">ETRTO pressure within safe rim ceiling</string>
+    <string name="etrto_near_ceiling">Near 72.5 PSI (5.0 Bar) hookless ceiling</string>
+    <string name="etrto_clamped_fmt">Clamped to 72.5 PSI hookless ceiling (ideal %1$.1f PSI)</string>
+    <string name="etrto_narrow_tire">ETRTO Alert: Tires under 28 mm are unsafe on hookless rims</string>
+    <string name="pro_surface_locked_hint">Wet tarmac &amp; mud presets require Pro</string>
+
+    <!-- Discipline / Wheel / Casing / Surface labels -->
+    <string name="discipline_road">Road</string>
+    <string name="discipline_gravel">Gravel</string>
+    <string name="discipline_mtb">MTB</string>
+    <string name="discipline_commuter">Commuter</string>
+    <string name="casing_tubeless">Tubeless</string>
+    <string name="casing_latex_tpu">TPU / Latex</string>
+    <string name="casing_butyl">Butyl Tube</string>
+    <string name="casing_reinforced">E-Bike / Heavy</string>
+    <string name="surface_smooth_tarmac">Smooth Tarmac</string>
+    <string name="surface_worn_asphalt">Worn Asphalt</string>
+    <string name="surface_wet_tarmac">Wet Tarmac</string>
+    <string name="surface_fine_gravel">Fine Gravel</string>
+    <string name="surface_chunky_gravel">Chunky Gravel</string>
+    <string name="surface_mud_trail">Mud / Trail</string>
+
+    <!-- Drivetrain Matrix -->
+    <string name="drivetrain_title">Gear-Inch &amp; Cadence Matrix</string>
+    <string name="drivetrain_preset_section">Drivetrain Presets</string>
+    <string name="drivetrain_cadence_fmt">Target Cadence: %1$d RPM</string>
+    <string name="drivetrain_crank_fmt">Crank Length: %1$.1f mm</string>
+    <string name="drivetrain_range_summary_fmt">Ratio %1$.2f – %2$.2f · %3$.1f – %4$.1f km/h</string>
+    <string name="drivetrain_cross_chain_badge">CROSS</string>
+    <string name="drivetrain_edit_custom">Edit Custom Teeth</string>
+    <string name="drivetrain_export_pdf">Top-Tube PDF (Pro)</string>
+    <string name="drivetrain_export_pdf_ready">Top-Tube Cheat-Sheet PDF</string>
+    <string name="drivetrain_col_gear">Gear</string>
+    <string name="drivetrain_col_ratio">Ratio</string>
+    <string name="drivetrain_col_inches">Gear"</string>
+    <string name="drivetrain_col_gain">Gain</string>
+    <string name="drivetrain_col_speed">Speed</string>
+    <string name="drivetrain_dialog_title">Custom Chainrings &amp; Cassette</string>
+    <string name="drivetrain_chainrings_label">Chainrings (comma-separated, e.g. 50,34)</string>
+    <string name="drivetrain_cassette_label">Cassette Cogs (comma-separated)</string>
+
+    <!-- Wax & Log -->
+    <string name="wax_title">Hot-Melt Wax Odometer</string>
+    <string name="wax_remaining_km_fmt">%1$.0f km until re-wax</string>
+    <string name="wax_remaining_mi_fmt">%1$.0f mi until re-wax</string>
+    <string name="wax_overdue_label">Re-wax overdue — clean &amp; dip chain</string>
+    <string name="wax_due_soon_label">Due soon — prep wax pot</string>
+    <string name="wax_fresh_label">Wax film healthy</string>
+    <string name="wax_effective_vs_interval_fmt">%1$.0f / %2$.0f eff. km (%3$.0f raw km)</string>
+    <string name="wax_total_bike_km_fmt">Total logged: %1$.0f km</string>
+    <string name="wax_chain_slot_a">Chain A</string>
+    <string name="wax_chain_slot_b">Chain B</string>
+    <string name="wax_swap_chain_pro">Rotate Chain (Pro)</string>
+    <string name="wax_quick_ride_section">Quick Ride Mileage Log</string>
+    <string name="wax_condition_dry">Dry</string>
+    <string name="wax_condition_dusty">Dusty (1.25x)</string>
+    <string name="wax_condition_wet">Wet (1.65x)</string>
+    <string name="wax_condition_mud">Mud (2.1x)</string>
+    <string name="wax_btn_custom_ride">+ Custom Ride</string>
+    <string name="wax_btn_mark_rewaxed">Mark Re-Waxed</string>
+    <string name="wax_btn_wear_check" formatted="false">Log Wear %</string>
+    <string name="wax_btn_export_csv">Export CSV</string>
+    <string name="wax_history_section">Service &amp; Ride History</string>
+    <string name="wax_history_empty">No rides or wax dips logged yet. Tap a distance chip above to log your first ride.</string>
+    <string name="wax_custom_ride_title">Log Ride Distance</string>
+    <string name="wax_distance_input_label">Distance</string>
+    <string name="wax_note_input_label">Ride or service note (optional)</string>
+    <string name="wax_wear_check_title">Log Chain Checker Reading</string>
+    <string name="wax_wear_pct_label" formatted="false">Elongation % (0.50% = replace 11/12s)</string>
+    <string name="wax_interval_fmt">Wax Interval: %1$.0f km</string>
+
+    <!-- Garage Sheet -->
+    <string name="garage_title">Multi-Bike Garage</string>
+    <string name="garage_subtitle_free">Free tier includes 1 active bike. Upgrade to Pro for unlimited bikes &amp; dual-chain rotation.</string>
+    <string name="garage_subtitle_pro">Pro Garage unlocked — switch or add unlimited bikes.</string>
+    <string name="garage_add_bike">Add Bike</string>
+    <string name="garage_bike_name_label">Bike Name (e.g. Checkpoint Gravel)</string>
+    <string name="garage_delete_bike_cd">Delete bike</string>
+    <string name="garage_delete_confirm_title">Delete Bike?</string>
+    <string name="garage_delete_confirm_body_fmt">Remove %1$s and its drivetrain and wax logs from this device?</string>
+
+    <!-- AI Sidewall Scanner Sheet -->
+    <string name="ai_scanner_title">AI Tire &amp; Drivetrain Reader</string>
+    <string name="ai_scanner_subtitle">Powered by Gemini 2.5 Flash — import a tire sidewall or cassette photo to populate ETRTO width, hookless safety, and gear teeth.</string>
+    <string name="ai_pick_photo">Pick Sidewall / Cassette Photo</string>
+    <string name="ai_offline_samples">Offline / Quick Workshop Presets</string>
+    <string name="ai_sample_road">Road 700x28c</string>
+    <string name="ai_sample_gravel">Gravel 700x40c</string>
+    <string name="ai_sample_mtb">MTB 29x2.35\"</string>
+    <string name="ai_scanning_progress">Analyzing tire sidewall &amp; drivetrain...</string>
+    <string name="ai_apply_to_bike">Apply Specs to Active Bike</string>
+    <string name="ai_pro_gate_banner">Live camera/photo AI scan is a Pro feature. Test presets below or unlock Pro.</string>
+
+    <!-- Pro Paywall Sheet -->
+    <string name="paywall_title">Upgrade to TreadPsi Pro</string>
+    <string name="paywall_subtitle" formatted="false">Zero ads, 100% offline-capable core forever. Unlock workshop Pro tools:</string>
+    <string name="paywall_benefit_ai">AI Tire Sidewall &amp; Cassette Spec Reader (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_garage">Unlimited Multi-Bike Garage &amp; Dual-Chain Wax Rotation</string>
+    <string name="paywall_benefit_pdf">Printable Top-Tube Gear Ratio &amp; Surface PSI Cheat-Sheet PDF</string>
+    <string name="paywall_benefit_sync">Multi-Device Garage Cloud Sync &amp; Wet/Mud Pressure Presets</string>
+    <string name="paywall_best_value">BEST VALUE</string>
+    <string name="paywall_restore">Restore Purchases</string>
+    <string name="paywall_active_pro">TreadPsi Pro is Active</string>
+    <string name="paywall_debug_preview">Debug/Test Pro Preview (Offline QA)</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Settings &amp; Cloud Sync</string>
+    <string name="settings_units_section">Units &amp; Appearance</string>
+    <string name="settings_use_bar">Pressure in BAR (instead of PSI)</string>
+    <string name="settings_use_imperial">Weight &amp; Distance in lb / mi</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_pro_section">Subscription &amp; Entitlement</string>
+    <string name="settings_manage_pro">Manage TreadPsi Pro</string>
+    <string name="settings_sync_section">Optional Cloud Sync (Pro)</string>
+    <string name="settings_sync_offline_note" formatted="false">Core calculators &amp; logs work 100% offline without an account.</string>
+    <string name="settings_sign_in_google">Sign in with Google</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sync_now">Sync Garage Now</string>
+    <string name="settings_backup_section">Local Backup &amp; Privacy</string>
+    <string name="settings_export_json">Export JSON Backup</string>
+    <string name="settings_import_json">Import JSON Backup</string>
+    <string name="settings_privacy_note">Zero analytics trackers, zero ads, and zero sensitive permissions.</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_close">Close</string>
+    <string name="msg_ride_logged_fmt">Logged %1$.1f km ride</string>
+    <string name="msg_rewax_logged">Chain marked re-waxed (0 km)</string>
+    <string name="msg_wear_logged_fmt">Logged chain elongation %1$.2f%%</string>
+    <string name="msg_csv_exported">CSV maintenance log ready to share</string>
+    <string name="msg_pdf_exported">Top-Tube PDF cheat-sheet ready</string>
+    <string name="msg_backup_exported">JSON garage backup ready</string>
+    <string name="msg_backup_restored_fmt">Restored %1$d bike(s) from backup</string>
+    <string name="msg_ai_applied">Applied scanned specs to active bike</string>
+</resources>

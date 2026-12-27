@@ -1,0 +1,4 @@
+# Prevent CRLF from breaking gradlew and shell scripts on Ubuntu CI runners
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf

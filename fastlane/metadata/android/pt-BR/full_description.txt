@@ -1,0 +1,22 @@
+O TreadPsi é uma ferramenta ciclista de precisão offline para física de pressão de pneus, matriz de marchas e cadência, e manutenção de correntes enceradas.
+
+BANCO DE PRESSÃO DE PNEUS
+- Lembra o seu peso, o da bike, largura interna do aro e tamanho da roda localmente com zero anúncios e sem login obrigatório.
+- Compatível com todos os tamanhos de roda (700c, 650b, 29", 27.5", 26" e dobráveis/BMX).
+- Calcula a expansão da carcaça, montagem tubeless/TPU/butil e rugosidade do terreno.
+- Aplica limites de segurança ISO/ETRTO para aros hookless (máx. 72,5 PSI / 5,0 Bar) e alertas de largura mínima.
+
+MATRIZ DE MARCHAS E CADÊNCIA
+- Tabelas instantâneas 1x e 2x com relação, polegadas de desenvolvimento, ganho Sheldon Brown e velocidade por cadência.
+- Alertas claros de cruzamento de corrente.
+
+ODÔMETRO DE CERA E HISTÓRICO
+- Registro rápido de quilometragem com multiplicadores de desgaste ambiental (seco, poeira, molhado, lama).
+- Acompanhe a distância restante até o próximo banho de cera e exporte CSVs seguros.
+- Inclui widget de tela inicial e atalho.
+
+TREADPSI PRO
+- Leitor IA de flanco e cassete (Gemini 2.5 Flash) via seletor de fotos sem permissões.
+- Garagem multi-bike ilimitada e rodízio de correntes (Corrente A / Corrente B).
+- PDF imprimible para o tubo superior com tabela de pressões e marchas.
+- Sincronização opcional em nuvem e predefinições avançadas.

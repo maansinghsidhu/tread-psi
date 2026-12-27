@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TreadPsi</string>
+    <string name="app_tagline">离线胎压物理学、齿比矩阵与链条打蜡日志</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="tab_pressure">胎压</string>
+    <string name="tab_drivetrain">传动比</string>
+    <string name="tab_wax">打蜡与日志</string>
+    <string name="cd_garage_switcher">打开单车车库切换器</string>
+    <string name="cd_ai_scanner">打开AI胎侧与传动系统扫描器</string>
+    <string name="cd_settings_sync">打开设置、Pro及云同步</string>
+    <string name="cd_pro_badge">Pro已解锁</string>
+    <string name="unit_psi">PSI</string>
+    <string name="unit_bar">BAR</string>
+    <string name="pro_pill">PRO</string>
+
+    <!-- Widget & Shortcut -->
+    <string name="widget_name">TreadPsi 当前单车</string>
+    <string name="widget_description">显示您当前单车的前后目标PSI/Bar以及链条重新打蜡倒计时。</string>
+    <string name="widget_wax_in_fmt">%1$s后打蜡</string>
+    <string name="widget_rewax_due_now">需要立即打蜡</string>
+    <string name="widget_wax_due_soon_fallback">打蜡遥测就绪</string>
+    <string name="shortcut_quick_ride_short">记录骑行</string>
+    <string name="shortcut_quick_ride_long">快速骑行里程日志</string>
+
+    <!-- Pressure Workbench -->
+    <string name="pressure_front_label">前轮</string>
+    <string name="pressure_rear_label">后轮</string>
+    <string name="pressure_canvas_cd_fmt">双轮接地面积规：前轮 %1$s，后轮 %2$s，实测宽度 %3$.1f mm</string>
+    <string name="pressure_weight_split_fmt">重量分配 前 %1$d%% / 后 %2$d%%</string>
+    <string name="pressure_measured_width_fmt">安装宽度 %1$.1f mm (%2$+.1f mm)</string>
+    <string name="pressure_deformation_fmt">目标下沉率 ~%1$.1f%%</string>
+    <string name="pressure_discipline_section">骑行类型与载重</string>
+    <string name="pressure_wheel_tire_section">轮组与车圈几何</string>
+    <string name="pressure_casing_surface_section">胎体与路面</string>
+    <string name="pressure_rider_weight_kg_fmt">骑手体重: %1$.1f kg</string>
+    <string name="pressure_rider_weight_lb_fmt">骑手体重: %1$.0f lb</string>
+    <string name="pressure_bike_weight_kg_fmt">单车 + 装备: %1$.1f kg</string>
+    <string name="pressure_bike_weight_lb_fmt">单车 + 装备: %1$.0f lb</string>
+    <string name="pressure_tire_width_fmt">标称轮胎宽度: %1$.0f mm</string>
+    <string name="pressure_rim_width_fmt">车圈内宽: %1$.0f mm</string>
+    <string name="pressure_hookless_label">无钩车圈 (ETRTO 72.5 PSI / 5.0 Bar 上限)</string>
+    <string name="pressure_hookless_sub">强制执行 ISO/ETRTO 无钩气压上限及最小 28 mm 轮胎检查</string>
+    <string name="etrto_safe">ETRTO 气压在安全车圈上限内</string>
+    <string name="etrto_near_ceiling">接近 72.5 PSI (5.0 Bar) 无钩上限</string>
+    <string name="etrto_clamped_fmt">已限制至 72.5 PSI 无钩上限 (理想值 %1$.1f PSI)</string>
+    <string name="etrto_narrow_tire">ETRTO 警告：小于 28 mm 的轮胎在无钩车圈上不安全</string>
+    <string name="pro_surface_locked_hint">湿沥青与泥地预设需要 Pro 版本</string>
+
+    <!-- Discipline / Wheel / Casing / Surface labels -->
+    <string name="discipline_road">公路车</string>
+    <string name="discipline_gravel">砂石路 (Gravel)</string>
+    <string name="discipline_mtb">山地车 (MTB)</string>
+    <string name="discipline_commuter">通勤车</string>
+    <string name="casing_tubeless">真空胎 (Tubeless)</string>
+    <string name="casing_latex_tpu">TPU / 乳胶内胎</string>
+    <string name="casing_butyl">丁基内胎</string>
+    <string name="casing_reinforced">电助力车 / 加重胎</string>
+    <string name="surface_smooth_tarmac">平整柏油路</string>
+    <string name="surface_worn_asphalt">磨损沥青路</string>
+    <string name="surface_wet_tarmac">湿润柏油路</string>
+    <string name="surface_fine_gravel">细砂石路</string>
+    <string name="surface_chunky_gravel">粗砾石路</string>
+    <string name="surface_mud_trail">泥泞小径</string>
+
+    <!-- Drivetrain Matrix -->
+    <string name="drivetrain_title">齿寸与踏频矩阵</string>
+    <string name="drivetrain_preset_section">传动比预设</string>
+    <string name="drivetrain_cadence_fmt">目标踏频: %1$d RPM</string>
+    <string name="drivetrain_crank_fmt">曲柄长度: %1$.1f mm</string>
+    <string name="drivetrain_range_summary_fmt">齿比 %1$.2f – %2$.2f · %3$.1f – %4$.1f km/h</string>
+    <string name="drivetrain_cross_chain_badge">交叉链条</string>
+    <string name="drivetrain_edit_custom">编辑自定义齿数</string>
+    <string name="drivetrain_export_pdf">上管速查 PDF (Pro)</string>
+    <string name="drivetrain_export_pdf_ready">上管速查表 PDF</string>
+    <string name="drivetrain_col_gear">齿数</string>
+    <string name="drivetrain_col_ratio">比率</string>
+    <string name="drivetrain_col_inches">齿寸"</string>
+    <string name="drivetrain_col_gain">发展距</string>
+    <string name="drivetrain_col_speed">速度</string>
+    <string name="drivetrain_dialog_title">自定义牙盘与飞轮</string>
+    <string name="drivetrain_chainrings_label">牙盘齿数 (逗号分隔，例如 50,34)</string>
+    <string name="drivetrain_cassette_label">飞轮片数 (逗号分隔)</string>
+
+    <!-- Wax & Log -->
+    <string name="wax_title">热熔蜡链条里程计</string>
+    <string name="wax_remaining_km_fmt">距重新打蜡还剩 %1$.0f km</string>
+    <string name="wax_remaining_mi_fmt">距重新打蜡还剩 %1$.0f mi</string>
+    <string name="wax_overdue_label">打蜡已过期 — 请清洗并浸蜡链条</string>
+    <string name="wax_due_soon_label">即将到期 — 请准备融蜡锅</string>
+    <string name="wax_fresh_label">蜡膜状况良好</string>
+    <string name="wax_effective_vs_interval_fmt">%1$.0f / %2$.0f 有效公里 (实际 %3$.0f 公里)</string>
+    <string name="wax_total_bike_km_fmt">总记录里程: %1$.0f km</string>
+    <string name="wax_chain_slot_a">链条 A</string>
+    <string name="wax_chain_slot_b">链条 B</string>
+    <string name="wax_swap_chain_pro">轮换链条 (Pro)</string>
+    <string name="wax_quick_ride_section">快速骑行里程日志</string>
+    <string name="wax_condition_dry">干燥</string>
+    <string name="wax_condition_dusty">多尘 (1.25x)</string>
+    <string name="wax_condition_wet">潮湿 (1.65x)</string>
+    <string name="wax_condition_mud">泥泞 (2.1x)</string>
+    <string name="wax_btn_custom_ride">+ 自定义骑行</string>
+    <string name="wax_btn_mark_rewaxed">标记为已打蜡</string>
+    <string name="wax_btn_wear_check" formatted="false">记录磨损 %</string>
+    <string name="wax_btn_export_csv">导出 CSV</string>
+    <string name="wax_history_section">保养与骑行历史</string>
+    <string name="wax_history_empty">暂无骑行或打蜡记录。点击上方距离标签记录您的第一次骑行。</string>
+    <string name="wax_custom_ride_title">记录骑行距离</string>
+    <string name="wax_distance_input_label">距离</string>
+    <string name="wax_note_input_label">骑行或保养备注 (可选)</string>
+    <string name="wax_wear_check_title">记录链条尺读数</string>
+    <string name="wax_wear_pct_label" formatted="false">伸长率 % (0.50% = 需更换11/12速链条)</string>
+    <string name="wax_interval_fmt">打蜡周期: %1$.0f km</string>
+
+    <!-- Garage Sheet -->
+    <string name="garage_title">多单车车库</string>
+    <string name="garage_subtitle_free">免费版包含1辆活动单车。升级至 Pro 解锁无限单车与双链条轮换。</string>
+    <string name="garage_subtitle_pro">Pro 车库已解锁 — 切换或添加无限单车。</string>
+    <string name="garage_add_bike">添加单车</string>
+    <string name="garage_bike_name_label">单车名称 (例如 Checkpoint Gravel)</string>
+    <string name="garage_delete_bike_cd">删除单车</string>
+    <string name="garage_delete_confirm_title">删除单车？</string>
+    <string name="garage_delete_confirm_body_fmt">是否从该设备移除 %1$s 及其传动系统和打蜡日志？</string>
+
+    <!-- AI Sidewall Scanner Sheet -->
+    <string name="ai_scanner_title">AI 轮胎与传动系统读取器</string>
+    <string name="ai_scanner_subtitle">由 Gemini 2.5 Flash 驱动 — 导入轮胎胎侧或飞轮照片以自动填充 ETRTO 宽度、无钩安全性和齿数。</string>
+    <string name="ai_pick_photo">选择胎侧 / 飞轮照片</string>
+    <string name="ai_offline_samples">离线 / 快速工作坊预设</string>
+    <string name="ai_sample_road">公路车 700x28c</string>
+    <string name="ai_sample_gravel">砂石路 700x40c</string>
+    <string name="ai_sample_mtb">山地车 29x2.35\"</string>
+    <string name="ai_scanning_progress">正在分析轮胎胎侧与传动系统...</string>
+    <string name="ai_apply_to_bike">将规格应用于当前单车</string>
+    <string name="ai_pro_gate_banner">实时相机/照片 AI 扫描为 Pro 功能。请测试下方预设或解锁 Pro。</string>
+
+    <!-- Pro Paywall Sheet -->
+    <string name="paywall_title">升级至 TreadPsi Pro</string>
+    <string name="paywall_subtitle" formatted="false">无广告，核心功能永久 100% 离线可用。解锁专业工作坊工具：</string>
+    <string name="paywall_benefit_ai">AI 轮胎胎侧与飞轮规格读取器 (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_garage">无限多单车车库与双链条打蜡轮换</string>
+    <string name="paywall_benefit_pdf">可打印的上管齿比与路面胎压速查 PDF</string>
+    <string name="paywall_benefit_sync">多设备车库云同步及湿地/泥地胎压预设</string>
+    <string name="paywall_best_value">超值推荐</string>
+    <string name="paywall_restore">恢复购买</string>
+    <string name="paywall_active_pro">TreadPsi Pro 已激活</string>
+    <string name="paywall_debug_preview">调试/测试 Pro 预览 (离线QA)</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">设置与云同步</string>
+    <string name="settings_units_section">单位与外观</string>
+    <string name="settings_use_bar">气压单位使用 BAR (替代 PSI)</string>
+    <string name="settings_use_imperial">重量与距离使用 lb / mi</string>
+    <string name="settings_dynamic_color">Material You 动态壁纸配色</string>
+    <string name="settings_pro_section">订阅与权益</string>
+    <string name="settings_manage_pro">管理 TreadPsi Pro</string>
+    <string name="settings_sync_section">可选云同步 (Pro)</string>
+    <string name="settings_sync_offline_note" formatted="false">核心计算器与日志无需账户即可 100% 离线运行。</string>
+    <string name="settings_sign_in_google">使用 Google 账号登录</string>
+    <string name="settings_sign_out">退出登录</string>
+    <string name="settings_sync_now">立即同步车库</string>
+    <string name="settings_backup_section">本地备份与隐私</string>
+    <string name="settings_export_json">导出 JSON 备份</string>
+    <string name="settings_import_json">导入 JSON 备份</string>
+    <string name="settings_privacy_note">无分析追踪器，无广告，无敏感权限。</string>
+
+    <!-- Common Actions & Feedback -->
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存</string>
+    <string name="action_delete">删除</string>
+    <string name="action_apply">应用</string>
+    <string name="action_close">关闭</string>
+    <string name="msg_ride_logged_fmt">已记录 %1$.1f km 骑行</string>
+    <string name="msg_rewax_logged">链条已标记为重新打蜡 (0 km)</string>
+    <string name="msg_wear_logged_fmt">已记录链条伸长率 %1$.2f%%</string>
+    <string name="msg_csv_exported">CSV 保养日志已准备就绪可供分享</string>
+    <string name="msg_pdf_exported">上管 PDF 速查表已就绪</string>
+    <string name="msg_backup_exported">JSON 车库备份已就绪</string>
+    <string name="msg_backup_restored_fmt">已从备份恢复 %1$d 辆单车</string>
+    <string name="msg_ai_applied">已将扫描的规格应用至当前单车</string>
+</resources>

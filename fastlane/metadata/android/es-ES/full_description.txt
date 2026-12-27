@@ -1,0 +1,22 @@
+TreadPsi es un banco de trabajo de ciclismo sin conexión de precisión para la física de la presión de neumáticos, matrices de desarrollo y cadencia, y mantenimiento de cera fundida para cadenas.
+
+BANCO DE TRABAJO DE PRESIÓN
+- Recuerda tu peso, el de la bici, el ancho interno de llanta y el tamaño de rueda localmente con cero anuncios y sin inicio de sesión obligatorio.
+- Compatible con todas las ruedas (700c, 650b, 29", 27.5", 26" y plegables/BMX).
+- Calcula la expansión por ancho de llanta, montaje tubeless/TPU/butilo y rugosidad del terreno.
+- Aplica límites de seguridad ISO/ETRTO para llantas hookless (máx. 72,5 PSI / 5,0 Bar) y avisos de ancho mínimo.
+
+MATRIZ DE DESARROLLO Y CADENCIA
+- Tablas instantáneas de 1x y 2x con ratio, desarrollo en pulgadas, ganancia Sheldon Brown y velocidad a una cadencia dada (km/h y mph).
+- Alertas claras de cruce de cadena.
+
+ODÓMETRO DE CERA Y REGISTRO
+- Registro rápido de kilometraje con multiplicadores por condiciones (seco, polvo, mojado, barro).
+- Controla la distancia restante hasta el siguiente baño de cera y exporta CSV seguros.
+- Incluye widget de pantalla de inicio y acceso directo.
+
+TREADPSI PRO
+- Lector IA de flanco y transmisión (Gemini 2.5 Flash) mediante selector de fotos sin permisos.
+- Garaje multi-bici ilimitado y rotación de doble cadena (Cadena A / Cadena B).
+- PDF imprimible para el tubo superior con tabla de presiones y desarrollos.
+- Sincronización opcional en la nube y preajustes avanzados.
