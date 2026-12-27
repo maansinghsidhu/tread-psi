@@ -71,8 +71,10 @@ object TirePressureEngine {
             clampedMax = maxOf(clampedFront, clampedRear),
         )
 
-        val avgRatio = ((flooredRear / clampedRear.coerceAtLeast(1.0)) +
-            (flooredFront / clampedFront.coerceAtLeast(1.0))) / 2.0
+        val avgRatio = (
+            (flooredRear / clampedRear.coerceAtLeast(1.0)) +
+                (flooredFront / clampedFront.coerceAtLeast(1.0))
+            ) / 2.0
         val deformationPct = (15.0 * avgRatio).coerceIn(10.0, 26.0)
 
         val frontPsiRounded = roundOneDecimal(clampedFront)

@@ -1,5 +1,6 @@
 package com.northfield.treadpsi
 
+import android.app.Activity
 import android.app.Application
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
@@ -274,17 +275,14 @@ class EntitlementAndViewModelTest {
     }
 
     private class FakeAiAnalyzer : SidewallAiAnalyzer {
-        override suspend fun analyzeImageUri(uri: Uri): Result<SidewallScanResult> =
-            Result.success(SidewallScanResult())
-        override suspend fun analyzePresetSample(sampleIndex: Int): SidewallScanResult =
-            SidewallScanResult()
+        override suspend fun analyzeImageUri(uri: Uri): Result<SidewallScanResult> = Result.success(SidewallScanResult())
+        override suspend fun analyzePresetSample(sampleIndex: Int): SidewallScanResult = SidewallScanResult()
     }
 
     private class FakeCloudSync : CloudSyncController {
         override val syncState = MutableStateFlow(CloudSyncState())
         override fun refreshAuthState() = Unit
-        override suspend fun signInWithGoogle(activity: android.app.Activity): Result<String> =
-            Result.failure(IllegalStateException("Offline"))
+        override suspend fun signInWithGoogle(activity: Activity): Result<String> = Result.failure(IllegalStateException("Offline"))
         override suspend fun signOut() = Unit
         override suspend fun syncGarageToCloud(
             bikes: List<BikeProfileEntity>,
