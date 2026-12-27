@@ -28,7 +28,7 @@
     <string name="pressure_front_label">ÖN</string>
     <string name="pressure_rear_label">ARKA</string>
     <string name="pressure_canvas_cd_fmt">Çift tekerlek temas yaması ölçer: ön %1$s, arka %2$s, ölçülen genişlik %3$.1f mm</string>
-    <string name="pressure_weight_split_fmt">Dağılım %%1$d Ö / %%2$d A</string>
+    <string name="pressure_weight_split_fmt">Dağılım %%%1$d Ö / %%%2$d A</string>
     <string name="pressure_measured_width_fmt">Takılan %1$.1f mm (%2$+.1f mm)</string>
     <string name="pressure_deformation_fmt">Hedef çökme ~%1$.1f%%</string>
     <string name="pressure_discipline_section">Disiplin ve Yük</string>
@@ -110,7 +110,7 @@
     <string name="wax_distance_input_label">Mesafe</string>
     <string name="wax_note_input_label">Sürüş veya servis notu (isteğe bağlı)</string>
     <string name="wax_wear_check_title">Zincir Aşınma Ölçer Okuması Kaydet</string>
-    <string name="wax_wear_pct_label" formatted="false">Uzatma %% (%%0.50 = 11/12s değiştir)</string>
+    <string name="wax_wear_pct_label" formatted="false">Uzatma % (%0.50 = 11/12s değiştir)</string>
     <string name="wax_interval_fmt">Wax Aralığı: %1$.0f km</string>
 
     <!-- Garage Sheet -->
@@ -137,7 +137,7 @@
 
     <!-- Pro Paywall Sheet -->
     <string name="paywall_title">TreadPsi Pro\'ya Yükselt</string>
-    <string name="paywall_subtitle" formatted="false">Sıfır reklam, sonsuza dek %%100 çevrimdışı çalışabilen çekirdek. Atölye Pro araçlarının kilidini açın:</string>
+    <string name="paywall_subtitle" formatted="false">Sıfır reklam, sonsuza dek %100 çevrimdışı çalışabilen çekirdek. Atölye Pro araçlarının kilidini açın:</string>
     <string name="paywall_benefit_ai">Yapay Zeka Lastik Yanağı ve Ruble Özellik Okuyucu (Gemini 2.5 Flash)</string>
     <string name="paywall_benefit_garage">Sınırsız Çoklu Bisiklet Garajı ve Çift Zincir Wax Rotasyonu</string>
     <string name="paywall_benefit_pdf">Yazdırılabilir Üst Boru Dişli Oranı ve Zemin PSI Kopya Kağıdı PDF\'i</string>
@@ -156,7 +156,7 @@
     <string name="settings_pro_section">Abonelik ve Haklar</string>
     <string name="settings_manage_pro">TreadPsi Pro\'yu Yönet</string>
     <string name="settings_sync_section">İsteğe Bağlı Bulut Senkronizasyonu (Pro)</string>
-    <string name="settings_sync_offline_note" formatted="false">Çekirdek hesaplayıcılar ve günlükler hesap gerektirmeden %%100 çevrimdışı çalışır.</string>
+    <string name="settings_sync_offline_note" formatted="false">Çekirdek hesaplayıcılar ve günlükler hesap gerektirmeden %100 çevrimdışı çalışır.</string>
     <string name="settings_sign_in_google">Google ile Oturum Aç</string>
     <string name="settings_sign_out">Oturumu Kapat</string>
     <string name="settings_sync_now">Garajı Şimdi Senkronize Et</string>
@@ -173,7 +173,7 @@
     <string name="action_close">Kapat</string>
     <string name="msg_ride_logged_fmt">%1$.1f km sürüş kaydedildi</string>
     <string name="msg_rewax_logged">Zincir yeniden wax\'landı olarak işaretlendi (0 km)</string>
-    <string name="msg_wear_logged_fmt">Zincir uzaması %%1$.2f%% kaydedildi</string>
+    <string name="msg_wear_logged_fmt">Zincir uzaması %1$.2f%% kaydedildi</string>
     <string name="msg_csv_exported">Paylaşılmaya hazır CSV bakım günlüğü</string>
     <string name="msg_pdf_exported">Üst boru PDF kopya kağıdı hazır</string>
     <string name="msg_backup_exported">JSON garaj yedeği hazır</string>
