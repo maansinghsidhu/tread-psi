@@ -104,7 +104,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun shareFile(file: File, mimeType: String) {
-        val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", file)
+        val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = mimeType
             putExtra(Intent.EXTRA_STREAM, uri)
