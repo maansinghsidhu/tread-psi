@@ -105,31 +105,33 @@ class TreadPsiRepository(
                 timestampEpochMs = now - 86_400_000L * 2,
             ),
         )
-        dao.upsertBike(defaultBike)
-        dao.upsertDrivetrain(defaultGear)
+        dao.upsertBikes(listOf(defaultBike))
+        dao.upsertDrivetrains(listOf(defaultGear))
         dao.upsertWearLogs(initialLogs)
         refreshWidgetSafely()
         return DEFAULT_BIKE_ID
     }
 
     override suspend fun upsertBike(bike: BikeProfileEntity, drivetrain: DrivetrainGearEntity?) {
-        dao.upsertBike(bike.copy(updatedAtEpochMs = System.currentTimeMillis()))
+        dao.upsertBikes(listOf(bike.copy(updatedAtEpochMs = System.currentTimeMillis())))
         if (drivetrain != null) {
-            dao.upsertDrivetrain(drivetrain)
+            dao.upsertDrivetrains(listOf(drivetrain))
         } else if (dao.getDrivetrainForBike(bike.id) == null) {
             val preset = when (runCatching { BikeDiscipline.valueOf(bike.discipline) }.getOrDefault(BikeDiscipline.ROAD)) {
                 BikeDiscipline.GRAVEL -> DrivetrainEngine.presets[1]
                 BikeDiscipline.MTB -> DrivetrainEngine.presets[3]
                 else -> DrivetrainEngine.presets[0]
             }
-            dao.upsertDrivetrain(
-                DrivetrainGearEntity(
-                    bikeId = bike.id,
-                    presetName = preset.presetName,
-                    chainringsCsv = preset.chainrings.joinToString(","),
-                    cassetteCogsCsv = preset.cassetteCogs.joinToString(","),
-                    crankLengthMm = preset.crankLengthMm,
-                    defaultCadenceRpm = preset.cadenceRpm,
+            dao.upsertDrivetrains(
+                listOf(
+                    DrivetrainGearEntity(
+                        bikeId = bike.id,
+                        presetName = preset.presetName,
+                        chainringsCsv = preset.chainrings.joinToString(","),
+                        cassetteCogsCsv = preset.cassetteCogs.joinToString(","),
+                        crankLengthMm = preset.crankLengthMm,
+                        defaultCadenceRpm = preset.cadenceRpm,
+                    ),
                 ),
             )
         }
@@ -142,7 +144,7 @@ class TreadPsiRepository(
     }
 
     override suspend fun upsertDrivetrain(drivetrain: DrivetrainGearEntity) {
-        dao.upsertDrivetrain(drivetrain)
+        dao.upsertDrivetrains(listOf(drivetrain))
     }
 
     override suspend fun logRide(
@@ -153,36 +155,40 @@ class TreadPsiRepository(
         note: String,
     ) {
         val effective = WaxTrackerEngine.computeEffectiveKm(rawKm, condition)
-        dao.upsertWearLog(
-            ChainWearLogEntity(
-                id = UUID.randomUUID().toString(),
-                bikeId = bikeId,
-                chainSlot = chainSlot.name,
-                eventType = WaxEventType.RIDE.name,
-                rawKm = rawKm.coerceIn(0.1, 2000.0),
-                effectiveKm = effective,
-                condition = condition.name,
-                chainElongationPct = null,
-                note = note.trim().take(120),
-                timestampEpochMs = System.currentTimeMillis(),
+        dao.upsertWearLogs(
+            listOf(
+                ChainWearLogEntity(
+                    id = UUID.randomUUID().toString(),
+                    bikeId = bikeId,
+                    chainSlot = chainSlot.name,
+                    eventType = WaxEventType.RIDE.name,
+                    rawKm = rawKm.coerceIn(0.1, 2000.0),
+                    effectiveKm = effective,
+                    condition = condition.name,
+                    chainElongationPct = null,
+                    note = note.trim().take(120),
+                    timestampEpochMs = System.currentTimeMillis(),
+                ),
             ),
         )
         refreshWidgetSafely()
     }
 
     override suspend fun markRewax(bikeId: String, chainSlot: ChainSlot, note: String) {
-        dao.upsertWearLog(
-            ChainWearLogEntity(
-                id = UUID.randomUUID().toString(),
-                bikeId = bikeId,
-                chainSlot = chainSlot.name,
-                eventType = WaxEventType.REWAX.name,
-                rawKm = 0.0,
-                effectiveKm = 0.0,
-                condition = WearCondition.DRY.name,
-                chainElongationPct = null,
-                note = note.trim().take(120).ifEmpty { "Hot-melt re-wax" },
-                timestampEpochMs = System.currentTimeMillis(),
+        dao.upsertWearLogs(
+            listOf(
+                ChainWearLogEntity(
+                    id = UUID.randomUUID().toString(),
+                    bikeId = bikeId,
+                    chainSlot = chainSlot.name,
+                    eventType = WaxEventType.REWAX.name,
+                    rawKm = 0.0,
+                    effectiveKm = 0.0,
+                    condition = WearCondition.DRY.name,
+                    chainElongationPct = null,
+                    note = note.trim().take(120).ifEmpty { "Hot-melt re-wax" },
+                    timestampEpochMs = System.currentTimeMillis(),
+                ),
             ),
         )
         refreshWidgetSafely()
@@ -194,18 +200,20 @@ class TreadPsiRepository(
         elongationPct: Double,
         note: String,
     ) {
-        dao.upsertWearLog(
-            ChainWearLogEntity(
-                id = UUID.randomUUID().toString(),
-                bikeId = bikeId,
-                chainSlot = chainSlot.name,
-                eventType = WaxEventType.WEAR_CHECK.name,
-                rawKm = 0.0,
-                effectiveKm = 0.0,
-                condition = WearCondition.DRY.name,
-                chainElongationPct = elongationPct.coerceIn(0.0, 2.5),
-                note = note.trim().take(120).ifEmpty { "Gauge check" },
-                timestampEpochMs = System.currentTimeMillis(),
+        dao.upsertWearLogs(
+            listOf(
+                ChainWearLogEntity(
+                    id = UUID.randomUUID().toString(),
+                    bikeId = bikeId,
+                    chainSlot = chainSlot.name,
+                    eventType = WaxEventType.WEAR_CHECK.name,
+                    rawKm = 0.0,
+                    effectiveKm = 0.0,
+                    condition = WearCondition.DRY.name,
+                    chainElongationPct = elongationPct.coerceIn(0.0, 2.5),
+                    note = note.trim().take(120).ifEmpty { "Gauge check" },
+                    timestampEpochMs = System.currentTimeMillis(),
+                ),
             ),
         )
     }

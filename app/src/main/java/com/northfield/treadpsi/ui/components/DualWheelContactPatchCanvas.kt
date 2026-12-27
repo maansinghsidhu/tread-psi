@@ -105,45 +105,13 @@ fun DualWheelContactPatchCanvas(
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp))
             .padding(16.dp),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.pressure_front_label),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = "$frontText $unitLabel",
-                    style = MonoMetricStyle.copy(
-                        fontSize = MaterialTheme.typography.displaySmall.fontSize,
-                    ),
-                    color = primaryColor,
-                    modifier = Modifier.testTag("text_front_psi"),
-                )
-            }
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.End,
-            ) {
-                Text(
-                    text = stringResource(R.string.pressure_rear_label),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = "$rearText $unitLabel",
-                    style = MonoMetricStyle.copy(
-                        fontSize = MaterialTheme.typography.displaySmall.fontSize,
-                    ),
-                    color = secondaryColor,
-                    modifier = Modifier.testTag("text_rear_psi"),
-                )
-            }
-        }
+        PressureHeaderRow(
+            frontText = frontText,
+            rearText = rearText,
+            unitLabel = unitLabel,
+            primaryColor = primaryColor,
+            secondaryColor = secondaryColor,
+        )
 
         Spacer(modifier = Modifier.height(10.dp))
 
@@ -214,6 +182,55 @@ fun DualWheelContactPatchCanvas(
                     R.string.pressure_deformation_fmt,
                     result.estimatedDeformationPct,
                 ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun PressureHeaderRow(
+    frontText: String,
+    rearText: String,
+    unitLabel: String,
+    primaryColor: Color,
+    secondaryColor: Color,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.pressure_front_label),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = "$frontText $unitLabel",
+                style = MonoMetricStyle.copy(
+                    fontSize = MaterialTheme.typography.displaySmall.fontSize,
+                ),
+                color = primaryColor,
+                modifier = Modifier.testTag("text_front_psi"),
+            )
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            horizontalAlignment = Alignment.End,
+        ) {
+            Text(
+                text = stringResource(R.string.pressure_rear_label),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = "$rearText $unitLabel",
+                style = MonoMetricStyle.copy(
+                    fontSize = MaterialTheme.typography.displaySmall.fontSize,
+                ),
+                color = secondaryColor,
+                modifier = Modifier.testTag("text_rear_psi"),
             )
         }
     }

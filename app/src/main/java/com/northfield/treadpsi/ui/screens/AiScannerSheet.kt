@@ -146,13 +146,18 @@ fun AiScannerSheet(
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.primary,
                     )
+                    val tireSummary = "${scan.nominalTireWidthMm.toInt()} mm · " +
+                        "${scan.rimInternalWidthMm.toInt()} mm · ${scan.casingTpi} TPI · " +
+                        "Hookless=${scan.hooklessCompatible}"
                     Text(
-                        text = "${scan.nominalTireWidthMm.toInt()} mm tire · ${scan.rimInternalWidthMm.toInt()} mm rim · ${scan.casingTpi} TPI · Hookless=${scan.hooklessCompatible}",
+                        text = tireSummary,
                         style = MonoMetricStyle.copy(fontSize = MaterialTheme.typography.labelMedium.fontSize),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
+                    val gearSummary = "Rings: ${scan.chainrings.joinToString("/")}T · " +
+                        "Cassette: ${scan.cassetteCogs.first()}-${scan.cassetteCogs.last()}T"
                     Text(
-                        text = "Rings: ${scan.chainrings.joinToString("/")}T · Cassette: ${scan.cassetteCogs.first()}-${scan.cassetteCogs.last()}T",
+                        text = gearSummary,
                         style = MonoMetricStyle.copy(fontSize = MaterialTheme.typography.labelMedium.fontSize),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

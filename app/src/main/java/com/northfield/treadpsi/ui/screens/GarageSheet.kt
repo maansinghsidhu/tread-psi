@@ -50,7 +50,7 @@ import com.northfield.treadpsi.data.local.BikeProfileEntity
 import com.northfield.treadpsi.domain.model.BikeDiscipline
 import com.northfield.treadpsi.ui.TreadPsiUiState
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GarageSheet(
     state: TreadPsiUiState,
@@ -60,8 +60,6 @@ fun GarageSheet(
     onDeleteBike: (String) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var newBikeName by remember { mutableStateOf("") }
-    var newDiscipline by remember { mutableStateOf(BikeDiscipline.GRAVEL) }
     var pendingDeleteBike by remember { mutableStateOf<BikeProfileEntity?>(null) }
 
     ModalBottomSheet(
@@ -83,139 +81,169 @@ fun GarageSheet(
             )
             Text(
                 text = stringResource(
-                    if (state.entitlement.isPro) {
-                        R.string.garage_subtitle_pro
-                    } else {
-                        R.string.garage_subtitle_free
-                    },
+                    if (state.entitlement.isPro) R.string.garage_subtitle_pro else R.string.garage_subtitle_free,
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             state.bikes.forEach { bike ->
-                val isSelected = bike.id == state.activeBike?.id
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(
-                            if (isSelected) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerLow
-                            },
-                        )
-                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp))
-                        .clickable { onSelectBike(bike.id) }
-                        .padding(horizontal = 14.dp, vertical = 10.dp)
-                        .testTag("bike_row_${bike.id}"),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    if (isSelected) {
-                        Icon(
-                            imageVector = Icons.Outlined.CheckCircle,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                        Spacer(modifier = Modifier.padding(5.dp))
-                    }
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = bike.name,
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = "${bike.discipline} · ${bike.nominalTireWidthMm.toInt()} mm · ${bike.wheelSize}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    if (state.bikes.size > 1) {
-                        IconButton(onClick = { pendingDeleteBike = bike }) {
-                            Icon(
-                                imageVector = Icons.Outlined.DeleteOutline,
-                                contentDescription = stringResource(R.string.garage_delete_bike_cd),
-                            )
-                        }
-                    }
-                }
+                GarageBikeRow(
+                    bike = bike,
+                    isSelected = bike.id == state.activeBike?.id,
+                    canDelete = state.bikes.size > 1,
+                    onSelect = { onSelectBike(bike.id) },
+                    onRequestDelete = { pendingDeleteBike = bike },
+                )
             }
 
             HorizontalDivider()
-
-            OutlinedTextField(
-                value = newBikeName,
-                onValueChange = { newBikeName = it },
-                label = { Text(stringResource(R.string.garage_bike_name_label)) },
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_bike_name"),
-            )
-
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                BikeDiscipline.entries.forEach { discipline ->
-                    FilterChip(
-                        selected = newDiscipline == discipline,
-                        onClick = { newDiscipline = discipline },
-                        label = { Text(disciplineLabel(discipline)) },
-                    )
-                }
-            }
-
-            Button(
-                onClick = {
-                    onAddBike(newBikeName, newDiscipline)
-                    newBikeName = ""
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("btn_add_bike"),
-            ) {
-                Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
-                Spacer(modifier = Modifier.padding(4.dp))
-                Text(stringResource(R.string.garage_add_bike))
-            }
-
+            AddBikeForm(onAddBike = onAddBike)
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
 
     pendingDeleteBike?.let { target ->
-        AlertDialog(
-            onDismissRequest = { pendingDeleteBike = null },
-            title = {
-                Text(
-                    text = stringResource(R.string.garage_delete_confirm_title),
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.garage_delete_confirm_body_fmt, target.name),
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        onDeleteBike(target.id)
-                        pendingDeleteBike = null
-                    },
-                ) {
-                    Text(stringResource(R.string.action_delete))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { pendingDeleteBike = null }) {
-                    Text(stringResource(R.string.action_cancel))
-                }
+        DeleteBikeConfirmDialog(
+            targetName = target.name,
+            onDismiss = { pendingDeleteBike = null },
+            onConfirm = {
+                onDeleteBike(target.id)
+                pendingDeleteBike = null
             },
         )
     }
+}
+
+@Composable
+private fun GarageBikeRow(
+    bike: BikeProfileEntity,
+    isSelected: Boolean,
+    canDelete: Boolean,
+    onSelect: () -> Unit,
+    onRequestDelete: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(
+                if (isSelected) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerLow
+                },
+            )
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp))
+            .clickable(onClick = onSelect)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .testTag("bike_row_${bike.id}"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (isSelected) {
+            Icon(
+                imageVector = Icons.Outlined.CheckCircle,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
+            Spacer(modifier = Modifier.padding(5.dp))
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = bike.name,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = "${bike.discipline} · ${bike.nominalTireWidthMm.toInt()} mm · ${bike.wheelSize}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (canDelete) {
+            IconButton(onClick = onRequestDelete) {
+                Icon(
+                    imageVector = Icons.Outlined.DeleteOutline,
+                    contentDescription = stringResource(R.string.garage_delete_bike_cd),
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AddBikeForm(onAddBike: (String, BikeDiscipline) -> Unit) {
+    var newBikeName by remember { mutableStateOf("") }
+    var newDiscipline by remember { mutableStateOf(BikeDiscipline.GRAVEL) }
+
+    OutlinedTextField(
+        value = newBikeName,
+        onValueChange = { newBikeName = it },
+        label = { Text(stringResource(R.string.garage_bike_name_label)) },
+        singleLine = true,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("input_bike_name"),
+    )
+
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        BikeDiscipline.entries.forEach { discipline ->
+            FilterChip(
+                selected = newDiscipline == discipline,
+                onClick = { newDiscipline = discipline },
+                label = { Text(disciplineLabel(discipline)) },
+            )
+        }
+    }
+
+    Button(
+        onClick = {
+            onAddBike(newBikeName, newDiscipline)
+            newBikeName = ""
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("btn_add_bike"),
+    ) {
+        Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
+        Spacer(modifier = Modifier.padding(4.dp))
+        Text(stringResource(R.string.garage_add_bike))
+    }
+}
+
+@Composable
+private fun DeleteBikeConfirmDialog(
+    targetName: String,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = stringResource(R.string.garage_delete_confirm_title),
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            )
+        },
+        text = {
+            Text(
+                text = stringResource(R.string.garage_delete_confirm_body_fmt, targetName),
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            )
+        },
+        confirmButton = {
+            Button(onClick = onConfirm) {
+                Text(stringResource(R.string.action_delete))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
 }

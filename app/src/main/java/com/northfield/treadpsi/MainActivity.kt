@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.northfield.treadpsi.ui.SyncProEvent
 import com.northfield.treadpsi.ui.TreadPsiAppRoot
 import com.northfield.treadpsi.ui.TreadPsiViewModel
 import com.northfield.treadpsi.ui.UiEffect
@@ -27,7 +28,7 @@ class MainActivity : ComponentActivity() {
         ActivityResultContracts.PickVisualMedia(),
     ) { uri ->
         if (uri != null) {
-            viewModel.analyzePhotoWithAi(uri)
+            viewModel.onSyncProEvent(SyncProEvent.AnalyzePhoto(uri))
         }
     }
 
@@ -35,7 +36,7 @@ class MainActivity : ComponentActivity() {
         ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri != null) {
-            viewModel.importGarageJsonBackup(uri)
+            viewModel.onSyncProEvent(SyncProEvent.ImportJsonBackup(uri))
         }
     }
 

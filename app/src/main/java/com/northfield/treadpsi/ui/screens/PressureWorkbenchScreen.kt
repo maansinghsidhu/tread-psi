@@ -44,12 +44,12 @@ import com.northfield.treadpsi.domain.model.BikeDiscipline
 import com.northfield.treadpsi.domain.model.CasingSetup
 import com.northfield.treadpsi.domain.model.EtrtoSafetyStatus
 import com.northfield.treadpsi.domain.model.SurfaceCondition
+import com.northfield.treadpsi.domain.model.TirePressureInput
 import com.northfield.treadpsi.domain.model.WheelSize
 import com.northfield.treadpsi.ui.TreadPsiUiState
 import com.northfield.treadpsi.ui.components.DualWheelContactPatchCanvas
 import kotlin.math.roundToInt
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PressureWorkbenchScreen(
     state: TreadPsiUiState,
@@ -64,7 +64,6 @@ fun PressureWorkbenchScreen(
     onSelectSurface: (SurfaceCondition) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val haptic = LocalHapticFeedback.current
     val input = state.pressureInput
     val result = state.pressureResult
     val imperial = state.preferences.useImperialWeightDistance
@@ -93,179 +92,224 @@ fun PressureWorkbenchScreen(
         }
 
         item {
-            InstrumentCard(title = stringResource(R.string.pressure_discipline_section)) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    BikeDiscipline.entries.forEach { discipline ->
-                        FilterChip(
-                            selected = input.discipline == discipline,
-                            onClick = { onSelectDiscipline(discipline) },
-                            label = { Text(disciplineLabel(discipline)) },
-                            modifier = Modifier.testTag("chip_discipline_${discipline.name}"),
-                        )
-                    }
-                }
+            DisciplineLoadCard(
+                input = input,
+                imperial = imperial,
+                onSelectDiscipline = onSelectDiscipline,
+                onRiderWeightChange = onRiderWeightChange,
+                onBikeWeightChange = onBikeWeightChange,
+            )
+        }
 
-                Spacer(modifier = Modifier.height(10.dp))
+        item {
+            WheelGeometryCard(
+                input = input,
+                onSelectWheelSize = onSelectWheelSize,
+                onTireWidthChange = onTireWidthChange,
+                onRimWidthChange = onRimWidthChange,
+                onHooklessChange = onHooklessChange,
+            )
+        }
 
-                val riderLabel = if (imperial) {
-                    stringResource(
-                        R.string.pressure_rider_weight_lb_fmt,
-                        input.riderWeightKg / TirePressureEngine.KG_PER_LB,
-                    )
-                } else {
-                    stringResource(R.string.pressure_rider_weight_kg_fmt, input.riderWeightKg)
-                }
-                DetentSliderRow(
-                    label = riderLabel,
-                    value = input.riderWeightKg.toFloat(),
-                    valueRange = 40f..145f,
-                    testTag = "slider_rider_weight",
-                    onValueChange = { kg ->
-                        onRiderWeightChange(kg.toDouble())
-                    },
-                    onDetentTick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) },
-                )
+        item {
+            CasingSurfaceCard(
+                input = input,
+                isPro = state.entitlement.isPro,
+                onSelectCasing = onSelectCasing,
+                onSelectSurface = onSelectSurface,
+            )
+        }
+    }
+}
 
-                val bikeLabel = if (imperial) {
-                    stringResource(
-                        R.string.pressure_bike_weight_lb_fmt,
-                        input.bikeAndGearWeightKg / TirePressureEngine.KG_PER_LB,
-                    )
-                } else {
-                    stringResource(R.string.pressure_bike_weight_kg_fmt, input.bikeAndGearWeightKg)
-                }
-                DetentSliderRow(
-                    label = bikeLabel,
-                    value = input.bikeAndGearWeightKg.toFloat(),
-                    valueRange = 6f..30f,
-                    testTag = "slider_bike_weight",
-                    onValueChange = { kg ->
-                        onBikeWeightChange((kg * 2f).roundToInt() / 2.0)
-                    },
-                    onDetentTick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) },
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DisciplineLoadCard(
+    input: TirePressureInput,
+    imperial: Boolean,
+    onSelectDiscipline: (BikeDiscipline) -> Unit,
+    onRiderWeightChange: (Double) -> Unit,
+    onBikeWeightChange: (Double) -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    InstrumentCard(title = stringResource(R.string.pressure_discipline_section)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            BikeDiscipline.entries.forEach { discipline ->
+                FilterChip(
+                    selected = input.discipline == discipline,
+                    onClick = { onSelectDiscipline(discipline) },
+                    label = { Text(disciplineLabel(discipline)) },
+                    modifier = Modifier.testTag("chip_discipline_${discipline.name}"),
                 )
             }
         }
 
-        item {
-            InstrumentCard(title = stringResource(R.string.pressure_wheel_tire_section)) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    WheelSize.entries.forEach { size ->
-                        FilterChip(
-                            selected = input.wheelSize == size,
-                            onClick = { onSelectWheelSize(size) },
-                            label = { Text(size.label) },
-                            modifier = Modifier.testTag("chip_wheel_${size.name}"),
-                        )
-                    }
-                }
+        Spacer(modifier = Modifier.height(10.dp))
 
-                Spacer(modifier = Modifier.height(10.dp))
+        val riderLabel = if (imperial) {
+            stringResource(
+                R.string.pressure_rider_weight_lb_fmt,
+                input.riderWeightKg / TirePressureEngine.KG_PER_LB,
+            )
+        } else {
+            stringResource(R.string.pressure_rider_weight_kg_fmt, input.riderWeightKg)
+        }
+        DetentSliderRow(
+            label = riderLabel,
+            value = input.riderWeightKg.toFloat(),
+            valueRange = 40f..145f,
+            testTag = "slider_rider_weight",
+            onValueChange = { kg -> onRiderWeightChange(kg.toDouble()) },
+            onDetentTick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) },
+        )
 
-                DetentSliderRow(
-                    label = stringResource(R.string.pressure_tire_width_fmt, input.nominalTireWidthMm),
-                    value = input.nominalTireWidthMm.toFloat(),
-                    valueRange = 23f..68f,
-                    testTag = "slider_tire_width",
-                    onValueChange = { mm -> onTireWidthChange(mm.roundToInt().toDouble()) },
-                    onDetentTick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) },
+        val bikeLabel = if (imperial) {
+            stringResource(
+                R.string.pressure_bike_weight_lb_fmt,
+                input.bikeAndGearWeightKg / TirePressureEngine.KG_PER_LB,
+            )
+        } else {
+            stringResource(R.string.pressure_bike_weight_kg_fmt, input.bikeAndGearWeightKg)
+        }
+        DetentSliderRow(
+            label = bikeLabel,
+            value = input.bikeAndGearWeightKg.toFloat(),
+            valueRange = 6f..30f,
+            testTag = "slider_bike_weight",
+            onValueChange = { kg -> onBikeWeightChange((kg * 2f).roundToInt() / 2.0) },
+            onDetentTick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) },
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WheelGeometryCard(
+    input: TirePressureInput,
+    onSelectWheelSize: (WheelSize) -> Unit,
+    onTireWidthChange: (Double) -> Unit,
+    onRimWidthChange: (Double) -> Unit,
+    onHooklessChange: (Boolean) -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    InstrumentCard(title = stringResource(R.string.pressure_wheel_tire_section)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            WheelSize.entries.forEach { size ->
+                FilterChip(
+                    selected = input.wheelSize == size,
+                    onClick = { onSelectWheelSize(size) },
+                    label = { Text(size.label) },
+                    modifier = Modifier.testTag("chip_wheel_${size.name}"),
                 )
-
-                DetentSliderRow(
-                    label = stringResource(R.string.pressure_rim_width_fmt, input.rimInternalWidthMm),
-                    value = input.rimInternalWidthMm.toFloat(),
-                    valueRange = 15f..35f,
-                    testTag = "slider_rim_width",
-                    onValueChange = { mm -> onRimWidthChange(mm.roundToInt().toDouble()) },
-                    onDetentTick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) },
-                )
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 6.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                        Text(
-                            text = stringResource(R.string.pressure_hookless_label),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = stringResource(R.string.pressure_hookless_sub),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = input.hooklessRim,
-                        onCheckedChange = onHooklessChange,
-                        modifier = Modifier.testTag("switch_hookless_rim"),
-                    )
-                }
             }
         }
 
-        item {
-            InstrumentCard(title = stringResource(R.string.pressure_casing_surface_section)) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    CasingSetup.entries.forEach { casing ->
-                        FilterChip(
-                            selected = input.casingSetup == casing,
-                            onClick = { onSelectCasing(casing) },
-                            label = { Text(casingLabel(casing)) },
-                            modifier = Modifier.testTag("chip_casing_${casing.name}"),
-                        )
-                    }
-                }
+        Spacer(modifier = Modifier.height(10.dp))
 
-                Spacer(modifier = Modifier.height(10.dp))
+        DetentSliderRow(
+            label = stringResource(R.string.pressure_tire_width_fmt, input.nominalTireWidthMm),
+            value = input.nominalTireWidthMm.toFloat(),
+            valueRange = 23f..68f,
+            testTag = "slider_tire_width",
+            onValueChange = { mm -> onTireWidthChange(mm.roundToInt().toDouble()) },
+            onDetentTick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) },
+        )
 
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    SurfaceCondition.entries.forEach { surface ->
-                        val locked = surface.isProPreset && !state.entitlement.isPro
-                        FilterChip(
-                            selected = input.surface == surface,
-                            onClick = { onSelectSurface(surface) },
-                            leadingIcon = if (locked) {
-                                {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Lock,
-                                        contentDescription = null,
-                                    )
-                                }
-                            } else {
-                                null
-                            },
-                            label = { Text(surfaceLabel(surface)) },
-                            modifier = Modifier.testTag("chip_surface_${surface.name}"),
-                        )
-                    }
-                }
+        DetentSliderRow(
+            label = stringResource(R.string.pressure_rim_width_fmt, input.rimInternalWidthMm),
+            value = input.rimInternalWidthMm.toFloat(),
+            valueRange = 15f..35f,
+            testTag = "slider_rim_width",
+            onValueChange = { mm -> onRimWidthChange(mm.roundToInt().toDouble()) },
+            onDetentTick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) },
+        )
 
-                if (!state.entitlement.isPro) {
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = stringResource(R.string.pro_surface_locked_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                Text(
+                    text = stringResource(R.string.pressure_hookless_label),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                    text = stringResource(R.string.pressure_hookless_sub),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
+            Switch(
+                checked = input.hooklessRim,
+                onCheckedChange = onHooklessChange,
+                modifier = Modifier.testTag("switch_hookless_rim"),
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CasingSurfaceCard(
+    input: TirePressureInput,
+    isPro: Boolean,
+    onSelectCasing: (CasingSetup) -> Unit,
+    onSelectSurface: (SurfaceCondition) -> Unit,
+) {
+    InstrumentCard(title = stringResource(R.string.pressure_casing_surface_section)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            CasingSetup.entries.forEach { casing ->
+                FilterChip(
+                    selected = input.casingSetup == casing,
+                    onClick = { onSelectCasing(casing) },
+                    label = { Text(casingLabel(casing)) },
+                    modifier = Modifier.testTag("chip_casing_${casing.name}"),
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            SurfaceCondition.entries.forEach { surface ->
+                val locked = surface.isProPreset && !isPro
+                FilterChip(
+                    selected = input.surface == surface,
+                    onClick = { onSelectSurface(surface) },
+                    leadingIcon = if (locked) {
+                        { Icon(imageVector = Icons.Outlined.Lock, contentDescription = null) }
+                    } else {
+                        null
+                    },
+                    label = { Text(surfaceLabel(surface)) },
+                    modifier = Modifier.testTag("chip_surface_${surface.name}"),
+                )
+            }
+        }
+
+        if (!isPro) {
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = stringResource(R.string.pro_surface_locked_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

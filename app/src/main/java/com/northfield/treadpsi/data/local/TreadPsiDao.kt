@@ -14,12 +14,6 @@ interface TreadPsiDao {
     @Query("SELECT * FROM bike_profiles ORDER BY updatedAtEpochMs DESC")
     suspend fun getBikesOnce(): List<BikeProfileEntity>
 
-    @Query("SELECT * FROM bike_profiles WHERE id = :bikeId LIMIT 1")
-    suspend fun getBikeById(bikeId: String): BikeProfileEntity?
-
-    @Upsert
-    suspend fun upsertBike(bike: BikeProfileEntity)
-
     @Upsert
     suspend fun upsertBikes(bikes: List<BikeProfileEntity>)
 
@@ -36,9 +30,6 @@ interface TreadPsiDao {
     suspend fun getDrivetrainForBike(bikeId: String): DrivetrainGearEntity?
 
     @Upsert
-    suspend fun upsertDrivetrain(gear: DrivetrainGearEntity)
-
-    @Upsert
     suspend fun upsertDrivetrains(gears: List<DrivetrainGearEntity>)
 
     @Query("SELECT * FROM chain_wear_logs ORDER BY timestampEpochMs ASC")
@@ -49,9 +40,6 @@ interface TreadPsiDao {
 
     @Query("SELECT * FROM chain_wear_logs WHERE bikeId = :bikeId ORDER BY timestampEpochMs ASC")
     suspend fun getWearLogsForBikeOnce(bikeId: String): List<ChainWearLogEntity>
-
-    @Upsert
-    suspend fun upsertWearLog(log: ChainWearLogEntity)
 
     @Upsert
     suspend fun upsertWearLogs(logs: List<ChainWearLogEntity>)

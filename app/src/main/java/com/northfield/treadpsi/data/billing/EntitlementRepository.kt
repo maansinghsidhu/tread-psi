@@ -271,29 +271,7 @@ class EntitlementRepository(
     ) {
         when (billingResult.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
-                val list = purchases.orEmpty()
-                list.forEach { purchase ->
-                    when (purchase.purchaseState) {
-                        Purchase.PurchaseState.PURCHASED -> {
-                            acknowledgeIfNeeded(purchase)
-                            purchase.products.forEach { id ->
-                                pendingProducts.remove(id)
-                                if (id == PRODUCT_LIFETIME) {
-                                    ownedInAppProducts.add(id)
-                                } else {
-                                    ownedSubsProducts.add(id)
-                                }
-                            }
-                        }
-                        Purchase.PurchaseState.PENDING -> {
-                            pendingProducts.addAll(purchase.products)
-                            _entitlementState.update {
-                                it.copy(statusMessage = "Purchase is pending payment confirmation.")
-                            }
-                        }
-                        else -> Unit
-                    }
-                }
+                purchases.orEmpty().forEach { processSinglePurchase(it) }
                 publishUpdatedEntitlements()
             }
             BillingClient.BillingResponseCode.USER_CANCELED -> {
@@ -304,6 +282,29 @@ class EntitlementRepository(
                     it.copy(statusMessage = "Billing notice (${billingResult.responseCode}): ${billingResult.debugMessage}")
                 }
             }
+        }
+    }
+
+    private fun processSinglePurchase(purchase: Purchase) {
+        when (purchase.purchaseState) {
+            Purchase.PurchaseState.PURCHASED -> {
+                acknowledgeIfNeeded(purchase)
+                purchase.products.forEach { id ->
+                    pendingProducts.remove(id)
+                    if (id == PRODUCT_LIFETIME) {
+                        ownedInAppProducts.add(id)
+                    } else {
+                        ownedSubsProducts.add(id)
+                    }
+                }
+            }
+            Purchase.PurchaseState.PENDING -> {
+                pendingProducts.addAll(purchase.products)
+                _entitlementState.update {
+                    it.copy(statusMessage = "Purchase is pending payment confirmation.")
+                }
+            }
+            else -> Unit
         }
     }
 

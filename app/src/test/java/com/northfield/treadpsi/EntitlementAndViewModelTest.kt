@@ -25,6 +25,9 @@ import com.northfield.treadpsi.domain.model.SurfaceCondition
 import com.northfield.treadpsi.domain.model.WaxEventType
 import com.northfield.treadpsi.domain.model.WearCondition
 import com.northfield.treadpsi.domain.model.WheelSize
+import com.northfield.treadpsi.ui.BikeTuningEvent
+import com.northfield.treadpsi.ui.SheetKind
+import com.northfield.treadpsi.ui.SyncProEvent
 import com.northfield.treadpsi.ui.TreadPsiViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -115,16 +118,16 @@ class EntitlementAndViewModelTest {
             assertEquals(1, initial.bikes.size)
 
             // Free tier adding 2nd bike triggers paywall instead of adding
-            viewModel.addBike("Gravel Rig", BikeDiscipline.GRAVEL)
+            viewModel.onBikeEvent(BikeTuningEvent.AddBike("Gravel Rig", BikeDiscipline.GRAVEL))
             advanceUntilIdle()
             val afterFreeAdd = expectMostRecentItem()
             assertEquals(1, afterFreeAdd.bikes.size)
             assertTrue(afterFreeAdd.showPaywallSheet)
 
             // Enable debug Pro preview -> adding 2nd bike succeeds
-            viewModel.setDebugProPreview(true)
-            viewModel.setPaywallSheetVisible(false)
-            viewModel.addBike("Gravel Rig", BikeDiscipline.GRAVEL)
+            viewModel.onSyncProEvent(SyncProEvent.SetDebugProPreview(true))
+            viewModel.setSheetVisible(SheetKind.PAYWALL, false)
+            viewModel.onBikeEvent(BikeTuningEvent.AddBike("Gravel Rig", BikeDiscipline.GRAVEL))
             advanceUntilIdle()
             val afterProAdd = expectMostRecentItem()
             assertEquals(2, afterProAdd.bikes.size)

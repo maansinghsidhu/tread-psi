@@ -53,6 +53,7 @@ import com.northfield.treadpsi.data.local.ChainWearLogEntity
 import com.northfield.treadpsi.domain.engine.WaxTrackerEngine
 import com.northfield.treadpsi.domain.model.ChainSlot
 import com.northfield.treadpsi.domain.model.WaxServiceStatus
+import com.northfield.treadpsi.domain.model.WaxSummary
 import com.northfield.treadpsi.domain.model.WearCondition
 import com.northfield.treadpsi.ui.TreadPsiUiState
 import com.northfield.treadpsi.ui.theme.MonoMetricStyle
@@ -60,7 +61,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WaxLogScreen(
     state: TreadPsiUiState,
@@ -75,27 +75,8 @@ fun WaxLogScreen(
     onExportCsv: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val summary = state.waxSummary
     val imperial = state.preferences.useImperialWeightDistance
     var showWearDialog by remember { mutableStateOf(false) }
-
-    val remainingDisplay = if (imperial) {
-        stringResource(R.string.wax_remaining_mi_fmt, summary.remainingKm / WaxTrackerEngine.KM_PER_MILE)
-    } else {
-        stringResource(R.string.wax_remaining_km_fmt, summary.remainingKm)
-    }
-
-    val statusLabel = when (summary.status) {
-        WaxServiceStatus.FRESH -> stringResource(R.string.wax_fresh_label)
-        WaxServiceStatus.DUE_SOON -> stringResource(R.string.wax_due_soon_label)
-        WaxServiceStatus.OVERDUE -> stringResource(R.string.wax_overdue_label)
-    }
-
-    val progressColor = when (summary.status) {
-        WaxServiceStatus.FRESH -> MaterialTheme.colorScheme.primary
-        WaxServiceStatus.DUE_SOON -> MaterialTheme.colorScheme.secondary
-        WaxServiceStatus.OVERDUE -> MaterialTheme.colorScheme.error
-    }
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -103,167 +84,25 @@ fun WaxLogScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            InstrumentCard(title = stringResource(R.string.wax_title)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = if (summary.activeChainSlot == ChainSlot.CHAIN_A) {
-                            stringResource(R.string.wax_chain_slot_a)
-                        } else {
-                            stringResource(R.string.wax_chain_slot_b)
-                        },
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    TextButton(
-                        onClick = onRotateChain,
-                        modifier = Modifier.testTag("btn_swap_chain"),
-                    ) {
-                        Icon(imageVector = Icons.Outlined.Loop, contentDescription = null)
-                        Spacer(modifier = Modifier.padding(3.dp))
-                        Text(text = stringResource(R.string.wax_swap_chain_pro))
-                    }
-                }
-
-                Text(
-                    text = remainingDisplay,
-                    style = MonoMetricStyle.copy(fontSize = MaterialTheme.typography.headlineSmall.fontSize),
-                    color = progressColor,
-                    modifier = Modifier.testTag("text_wax_remaining"),
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                LinearProgressIndicator(
-                    progress = { summary.progressFraction.coerceIn(0f, 1f) },
-                    color = progressColor,
-                    trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(10.dp)
-                        .clip(RoundedCornerShape(6.dp)),
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = statusLabel,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = progressColor,
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = stringResource(
-                        R.string.wax_effective_vs_interval_fmt,
-                        summary.effectiveKmSinceWax,
-                        summary.serviceIntervalKm,
-                        summary.rawKmSinceWax,
-                    ),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = stringResource(R.string.wax_total_bike_km_fmt, summary.totalBikeKm),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = stringResource(R.string.wax_interval_fmt, summary.serviceIntervalKm),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    listOf(200.0, 250.0, 300.0, 400.0).forEach { interval ->
-                        FilterChip(
-                            selected = summary.serviceIntervalKm == interval,
-                            onClick = { onUpdateWaxIntervalKm(interval) },
-                            label = { Text("${interval.toInt()} km") },
-                        )
-                    }
-                }
-            }
+            WaxOdometerCard(
+                summary = state.waxSummary,
+                imperial = imperial,
+                onRotateChain = onRotateChain,
+                onUpdateWaxIntervalKm = onUpdateWaxIntervalKm,
+            )
         }
 
         item {
-            InstrumentCard(title = stringResource(R.string.wax_quick_ride_section)) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    WearCondition.entries.forEach { condition ->
-                        FilterChip(
-                            selected = state.selectedRideCondition == condition,
-                            onClick = { onSelectCondition(condition) },
-                            label = { Text(wearConditionLabel(condition)) },
-                            modifier = Modifier.testTag("chip_condition_${condition.name}"),
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    listOf(15.0, 30.0, 50.0, 100.0).forEach { km ->
-                        val chipLabel = if (imperial) {
-                            String.format(Locale.US, "+%.0f mi", km / WaxTrackerEngine.KM_PER_MILE)
-                        } else {
-                            "+${km.toInt()} km"
-                        }
-                        OutlinedButton(
-                            onClick = { onQuickRideKm(km, "") },
-                            modifier = Modifier.testTag("btn_quick_ride_${km.toInt()}"),
-                        ) {
-                            Text(chipLabel)
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Button(
-                        onClick = { onOpenCustomRideDialog(true) },
-                        modifier = Modifier.testTag("btn_custom_ride"),
-                    ) {
-                        Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
-                        Spacer(modifier = Modifier.padding(3.dp))
-                        Text(stringResource(R.string.wax_btn_custom_ride))
-                    }
-                    Button(
-                        onClick = onMarkRewaxed,
-                        modifier = Modifier.testTag("btn_mark_rewaxed"),
-                    ) {
-                        Icon(imageVector = Icons.Outlined.WaterDrop, contentDescription = null)
-                        Spacer(modifier = Modifier.padding(3.dp))
-                        Text(stringResource(R.string.wax_btn_mark_rewaxed))
-                    }
-                    OutlinedButton(
-                        onClick = { showWearDialog = true },
-                        modifier = Modifier.testTag("btn_log_wear_check"),
-                    ) {
-                        Text(stringResource(R.string.wax_btn_wear_check))
-                    }
-                    OutlinedButton(
-                        onClick = onExportCsv,
-                        modifier = Modifier.testTag("btn_export_csv"),
-                    ) {
-                        Icon(imageVector = Icons.Outlined.Download, contentDescription = null)
-                        Spacer(modifier = Modifier.padding(3.dp))
-                        Text(stringResource(R.string.wax_btn_export_csv))
-                    }
-                }
-            }
+            QuickRideLogCard(
+                selectedCondition = state.selectedRideCondition,
+                imperial = imperial,
+                onSelectCondition = onSelectCondition,
+                onQuickRideKm = onQuickRideKm,
+                onOpenCustomRide = { onOpenCustomRideDialog(true) },
+                onMarkRewaxed = onMarkRewaxed,
+                onOpenWearCheck = { showWearDialog = true },
+                onExportCsv = onExportCsv,
+            )
         }
 
         item {
@@ -313,6 +152,206 @@ fun WaxLogScreen(
                 showWearDialog = false
             },
         )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WaxOdometerCard(
+    summary: WaxSummary,
+    imperial: Boolean,
+    onRotateChain: () -> Unit,
+    onUpdateWaxIntervalKm: (Double) -> Unit,
+) {
+    val remainingDisplay = if (imperial) {
+        stringResource(R.string.wax_remaining_mi_fmt, summary.remainingKm / WaxTrackerEngine.KM_PER_MILE)
+    } else {
+        stringResource(R.string.wax_remaining_km_fmt, summary.remainingKm)
+    }
+
+    val statusLabel = when (summary.status) {
+        WaxServiceStatus.FRESH -> stringResource(R.string.wax_fresh_label)
+        WaxServiceStatus.DUE_SOON -> stringResource(R.string.wax_due_soon_label)
+        WaxServiceStatus.OVERDUE -> stringResource(R.string.wax_overdue_label)
+    }
+
+    val progressColor = when (summary.status) {
+        WaxServiceStatus.FRESH -> MaterialTheme.colorScheme.primary
+        WaxServiceStatus.DUE_SOON -> MaterialTheme.colorScheme.secondary
+        WaxServiceStatus.OVERDUE -> MaterialTheme.colorScheme.error
+    }
+
+    InstrumentCard(title = stringResource(R.string.wax_title)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = if (summary.activeChainSlot == ChainSlot.CHAIN_A) {
+                    stringResource(R.string.wax_chain_slot_a)
+                } else {
+                    stringResource(R.string.wax_chain_slot_b)
+                },
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            TextButton(
+                onClick = onRotateChain,
+                modifier = Modifier.testTag("btn_swap_chain"),
+            ) {
+                Icon(imageVector = Icons.Outlined.Loop, contentDescription = null)
+                Spacer(modifier = Modifier.padding(3.dp))
+                Text(text = stringResource(R.string.wax_swap_chain_pro))
+            }
+        }
+
+        Text(
+            text = remainingDisplay,
+            style = MonoMetricStyle.copy(fontSize = MaterialTheme.typography.headlineSmall.fontSize),
+            color = progressColor,
+            modifier = Modifier.testTag("text_wax_remaining"),
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        LinearProgressIndicator(
+            progress = { summary.progressFraction.coerceIn(0f, 1f) },
+            color = progressColor,
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(10.dp)
+                .clip(RoundedCornerShape(6.dp)),
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = statusLabel,
+            style = MaterialTheme.typography.bodySmall,
+            color = progressColor,
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = stringResource(
+                R.string.wax_effective_vs_interval_fmt,
+                summary.effectiveKmSinceWax,
+                summary.serviceIntervalKm,
+                summary.rawKmSinceWax,
+            ),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = stringResource(R.string.wax_total_bike_km_fmt, summary.totalBikeKm),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+        Text(
+            text = stringResource(R.string.wax_interval_fmt, summary.serviceIntervalKm),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            listOf(200.0, 250.0, 300.0, 400.0).forEach { interval ->
+                FilterChip(
+                    selected = summary.serviceIntervalKm == interval,
+                    onClick = { onUpdateWaxIntervalKm(interval) },
+                    label = { Text("${interval.toInt()} km") },
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuickRideLogCard(
+    selectedCondition: WearCondition,
+    imperial: Boolean,
+    onSelectCondition: (WearCondition) -> Unit,
+    onQuickRideKm: (Double, String) -> Unit,
+    onOpenCustomRide: () -> Unit,
+    onMarkRewaxed: () -> Unit,
+    onOpenWearCheck: () -> Unit,
+    onExportCsv: () -> Unit,
+) {
+    InstrumentCard(title = stringResource(R.string.wax_quick_ride_section)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            WearCondition.entries.forEach { condition ->
+                FilterChip(
+                    selected = selectedCondition == condition,
+                    onClick = { onSelectCondition(condition) },
+                    label = { Text(wearConditionLabel(condition)) },
+                    modifier = Modifier.testTag("chip_condition_${condition.name}"),
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            listOf(15.0, 30.0, 50.0, 100.0).forEach { km ->
+                val chipLabel = if (imperial) {
+                    String.format(Locale.US, "+%.0f mi", km / WaxTrackerEngine.KM_PER_MILE)
+                } else {
+                    "+${km.toInt()} km"
+                }
+                OutlinedButton(
+                    onClick = { onQuickRideKm(km, "") },
+                    modifier = Modifier.testTag("btn_quick_ride_${km.toInt()}"),
+                ) {
+                    Text(chipLabel)
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Button(
+                onClick = onOpenCustomRide,
+                modifier = Modifier.testTag("btn_custom_ride"),
+            ) {
+                Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
+                Spacer(modifier = Modifier.padding(3.dp))
+                Text(stringResource(R.string.wax_btn_custom_ride))
+            }
+            Button(
+                onClick = onMarkRewaxed,
+                modifier = Modifier.testTag("btn_mark_rewaxed"),
+            ) {
+                Icon(imageVector = Icons.Outlined.WaterDrop, contentDescription = null)
+                Spacer(modifier = Modifier.padding(3.dp))
+                Text(stringResource(R.string.wax_btn_mark_rewaxed))
+            }
+            OutlinedButton(
+                onClick = onOpenWearCheck,
+                modifier = Modifier.testTag("btn_log_wear_check"),
+            ) {
+                Text(stringResource(R.string.wax_btn_wear_check))
+            }
+            OutlinedButton(
+                onClick = onExportCsv,
+                modifier = Modifier.testTag("btn_export_csv"),
+            ) {
+                Icon(imageVector = Icons.Outlined.Download, contentDescription = null)
+                Spacer(modifier = Modifier.padding(3.dp))
+                Text(stringResource(R.string.wax_btn_export_csv))
+            }
+        }
     }
 }
 
