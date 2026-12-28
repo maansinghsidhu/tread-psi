@@ -1,0 +1,30 @@
+appId: com.northfield.treadpsi
+---
+- launchApp:
+    appId: com.northfield.treadpsi
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tab_drivetrain"
+    timeout: 15000
+- tapOn:
+    id: "tab_drivetrain"
+- extendedWaitUntil:
+    visible:
+      id: "drivetrain_matrix_list"
+    timeout: 10000
+- assertVisible:
+    id: "text_cadence_value"
+- tapOn:
+    id: "chip_preset_1"
+- tapOn:
+    id: "btn_custom_gears"
+- extendedWaitUntil:
+    visible:
+      id: "input_chainrings"
+    timeout: 5000
+- tapOn:
+    id: "btn_save_custom_gears"
+- assertVisible:
+    id: "drivetrain_matrix_list"
+- takeScreenshot: "02-drivetrain-matrix"

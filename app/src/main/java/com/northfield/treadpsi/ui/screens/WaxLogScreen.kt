@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,7 +77,7 @@ fun WaxLogScreen(
     modifier: Modifier = Modifier,
 ) {
     val imperial = state.preferences.useImperialWeightDistance
-    var showWearDialog by remember { mutableStateOf(false) }
+    var showWearDialog by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -410,22 +411,17 @@ private fun CustomRideDialog(
     onDismiss: () -> Unit,
     onSave: (Double, String) -> Unit,
 ) {
-    var distanceText by remember { mutableStateOf("45") }
-    var noteText by remember { mutableStateOf("") }
+    var distanceText by rememberSaveable { mutableStateOf("45") }
+    var noteText by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
-            Text(
-                text = stringResource(R.string.wax_custom_ride_title),
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-            )
+            Text(text = stringResource(R.string.wax_custom_ride_title))
         },
         text = {
-            Column(
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = distanceText,
                     onValueChange = { distanceText = it },
@@ -471,22 +467,17 @@ private fun WearCheckDialog(
     onDismiss: () -> Unit,
     onSave: (Double, String) -> Unit,
 ) {
-    var pctText by remember { mutableStateOf("0.25") }
-    var noteText by remember { mutableStateOf("") }
+    var pctText by rememberSaveable { mutableStateOf("0.25") }
+    var noteText by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
-            Text(
-                text = stringResource(R.string.wax_wear_check_title),
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-            )
+            Text(text = stringResource(R.string.wax_wear_check_title))
         },
         text = {
-            Column(
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = pctText,
                     onValueChange = { pctText = it },

@@ -35,7 +35,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,7 +60,8 @@ fun GarageSheet(
     onDeleteBike: (String) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var pendingDeleteBike by remember { mutableStateOf<BikeProfileEntity?>(null) }
+    var pendingDeleteBikeId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pendingDeleteBike = state.bikes.firstOrNull { it.id == pendingDeleteBikeId }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -93,7 +94,7 @@ fun GarageSheet(
                     isSelected = bike.id == state.activeBike?.id,
                     canDelete = state.bikes.size > 1,
                     onSelect = { onSelectBike(bike.id) },
-                    onRequestDelete = { pendingDeleteBike = bike },
+                    onRequestDelete = { pendingDeleteBikeId = bike.id },
                 )
             }
 
@@ -106,10 +107,10 @@ fun GarageSheet(
     pendingDeleteBike?.let { target ->
         DeleteBikeConfirmDialog(
             targetName = target.name,
-            onDismiss = { pendingDeleteBike = null },
+            onDismiss = { pendingDeleteBikeId = null },
             onConfirm = {
                 onDeleteBike(target.id)
-                pendingDeleteBike = null
+                pendingDeleteBikeId = null
             },
         )
     }
@@ -174,8 +175,10 @@ private fun GarageBikeRow(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AddBikeForm(onAddBike: (String, BikeDiscipline) -> Unit) {
-    var newBikeName by remember { mutableStateOf("") }
-    var newDiscipline by remember { mutableStateOf(BikeDiscipline.GRAVEL) }
+    var newBikeName by rememberSaveable { mutableStateOf("") }
+    var newDisciplineName by rememberSaveable { mutableStateOf(BikeDiscipline.GRAVEL.name) }
+    val newDiscipline = runCatching { BikeDiscipline.valueOf(newDisciplineName) }
+        .getOrDefault(BikeDiscipline.GRAVEL)
 
     OutlinedTextField(
         value = newBikeName,
@@ -194,7 +197,7 @@ private fun AddBikeForm(onAddBike: (String, BikeDiscipline) -> Unit) {
         BikeDiscipline.entries.forEach { discipline ->
             FilterChip(
                 selected = newDiscipline == discipline,
-                onClick = { newDiscipline = discipline },
+                onClick = { newDisciplineName = discipline.name },
                 label = { Text(disciplineLabel(discipline)) },
             )
         }
@@ -223,17 +226,12 @@ private fun DeleteBikeConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
-            Text(
-                text = stringResource(R.string.garage_delete_confirm_title),
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-            )
+            Text(text = stringResource(R.string.garage_delete_confirm_title))
         },
         text = {
-            Text(
-                text = stringResource(R.string.garage_delete_confirm_body_fmt, targetName),
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-            )
+            Text(text = stringResource(R.string.garage_delete_confirm_body_fmt, targetName))
         },
         confirmButton = {
             Button(onClick = onConfirm) {
